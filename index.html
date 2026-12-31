@@ -11,7 +11,375 @@
 <meta name="author" content="vida teria">
 <title>吃饱睡足等幸福 · 药膳手帖</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E7EDDF'/%3E%3Cpath d='M14 34h36c0 12-8 18-18 18s-18-6-18-18z' fill='%237E946B'/%3E%3Cpath d='M18 34c2-4 26-4 28 0' fill='none' stroke='%233B3A33' stroke-width='2'/%3E%3Cpath d='M26 25c-2-4 2-6 0-10M34 25c-2-4 2-6 0-10M42 25c-2-4 2-6 0-10' stroke='%23B99168' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<style>
+/* 吃饱睡足等幸福 · 药膳手帖 — iOS Safari 友好样式 */
+:root{
+  --paper:#F8F4EA;
+  --paper-2:#FFFDF7;
+  --ink:#3B3A33;
+  --ink-soft:#6B675C;
+  --ink-faint:#9B9486;
+  --wood:#B99168;
+  --wood-soft:#EADCC9;
+  --clay:#C27A58;
+  --clay-soft:#F6E6DC;
+  --line:rgba(122,103,78,.16);
+  --shadow:0 6px 24px rgba(94,76,52,.07);
+  --shadow-lg:0 18px 48px rgba(74,58,38,.16);
+  --season:#7E946B;
+  --season-soft:#E7EDDF;
+  --season-accent:#A9B892;
+  --radius:20px;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  line-height:1.75;letter-spacing:.01em;min-height:100vh;
+  padding-top:calc(58px + var(--safe-top));
+  padding-bottom:calc(82px + var(--safe-bottom));
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.032'/%3E%3C/svg%3E");
+}
+button,input,textarea{font-family:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+button:active{transform:scale(.97)}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:600;line-height:1.4}
+p{margin:0}
+a{color:var(--clay);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+/* 顶部栏 */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:40;height:calc(58px + var(--safe-top));
+  padding:var(--safe-top) 18px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(248,244,234,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{max-width:960px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:32px;height:32px;border-radius:50%;background:var(--season-soft);border:1px solid var(--season);display:flex;align-items:center;justify-content:center;flex:none;color:var(--season)}
+.brand-title{font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:10px;color:var(--ink-faint);letter-spacing:.14em;display:block;line-height:1.1}
+.top-actions{display:flex;gap:6px}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);background:rgba(255,253,247,.7);border:1px solid var(--line)}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn.on{color:var(--clay);background:var(--clay-soft);border-color:rgba(194,122,88,.3)}
+
+/* 底部导航 */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:6px 10px calc(6px + var(--safe-bottom));
+  background:rgba(255,253,247,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);
+}
+.tabbar-inner{max-width:560px;margin:0 auto;display:flex;justify-content:space-around;align-items:center}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:48px;min-height:50px;justify-content:center;color:var(--ink-faint);font-size:10.5px;transition:color .2s}
+.tab svg{width:21px;height:21px;stroke-width:1.6}
+.tab.active{color:var(--season);font-weight:600}
+.tab.active svg{stroke-width:2}
+
+/* 页面 */
+.page{display:none;animation:fadein .38s ease both}
+.page.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section.block{margin:26px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-title{font-size:20px;display:flex;align-items:center;gap:9px}
+.sec-title .num{font-family:var(--serif);font-size:12px;color:var(--season);border:1px solid var(--season);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;letter-spacing:0}
+.sec-sub{font-size:12px;color:var(--ink-faint);margin-top:2px}
+.sec-more{font-size:12px;color:var(--season);white-space:nowrap}
+
+/* Hero */
+.hero{position:relative;margin-top:14px;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,var(--season-soft) 0%,#FBF8F0 62%,#F3EADC 100%);border:1px solid var(--line);box-shadow:var(--shadow);min-height:290px}
+.hero-art{position:absolute;right:-18px;bottom:-6px;width:56%;max-width:320px;opacity:.95;pointer-events:none}
+.hero-body{position:relative;z-index:2;padding:30px 24px 26px;max-width:65%}
+.hero-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.16em;color:var(--season);background:rgba(255,253,247,.75);border:1px solid var(--line);border-radius:99px;padding:4px 11px;margin-bottom:14px}
+.hero h1{font-size:29px;letter-spacing:.06em;line-height:1.35}
+.hero h1 span{color:var(--season)}
+.hero-jp{font-size:11px;color:var(--ink-faint);letter-spacing:.1em;margin-top:5px}
+.hero-desc{font-size:13px;color:var(--ink-soft);margin-top:14px;line-height:1.8;max-width:320px}
+.hero-cta{display:inline-flex;align-items:center;gap:7px;margin-top:18px;background:var(--season);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;box-shadow:0 6px 16px rgba(90,105,76,.22)}
+.hero-cta svg{width:15px;height:15px}
+.hero-note{position:absolute;left:24px;bottom:14px;font-size:11px;color:var(--ink-faint);font-family:var(--serif);letter-spacing:.08em}
+
+/* 通用卡片 */
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card-flat{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.dashed{border-top:1px dashed var(--line);margin:14px 0}
+.hand{font-family:var(--serif);font-size:12px;color:var(--ink-faint);letter-spacing:.04em}
+.stamp{display:inline-block;font-size:10px;letter-spacing:.08em;padding:2px 8px;border-radius:6px;border:1px solid currentColor;color:var(--season);font-family:var(--serif)}
+.stamp.clay{color:var(--clay)}
+.stamp.wood{color:var(--wood)}
+
+/* 横滑 chips */
+.hscroll{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:7px 15px;border-radius:99px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.chip.active{background:var(--season);border-color:var(--season);color:#fff;box-shadow:0 4px 12px rgba(100,110,80,.18)}
+.chip.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--season))}
+.chip.dot.active::before{background:#fff}
+
+/* 快捷入口 */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;box-shadow:var(--shadow);min-height:88px;justify-content:center}
+.quick-icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--season-soft);color:var(--season)}
+.quick-icon svg{width:20px;height:20px}
+.quick span{font-size:12px;color:var(--ink);font-family:var(--serif)}
+
+/* 今日一膳 */
+.today-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#FFFDF7 0%,#F7F0E4 100%);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.today-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.today-label{font-size:11px;letter-spacing:.14em;color:var(--season);font-family:var(--serif)}
+.today-actions{display:flex;gap:8px}
+.mini-btn{font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);display:inline-flex;align-items:center;gap:5px;min-height:34px}
+.mini-btn svg{width:14px;height:14px}
+.mini-btn.saved{color:var(--clay);border-color:rgba(194,122,88,.35);background:var(--clay-soft)}
+.today-name{font-size:22px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.today-name small{font-size:12px;font-family:var(--sans);color:var(--ink-faint);font-weight:400}
+.today-story{font-size:13px;color:var(--ink-soft);margin-top:9px;line-height:1.8}
+.today-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meta-pill{font-size:11px;padding:3px 9px;border-radius:6px;background:rgba(185,145,104,.12);color:var(--wood)}
+.today-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.link-btn{font-size:13px;color:var(--season);display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.link-btn svg{width:14px;height:14px}
+
+/* 列表卡片 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.list-card{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);text-align:left;width:100%;display:block;position:relative;transition:transform .18s,border-color .18s}
+.list-card:hover{border-color:var(--season-accent)}
+.li-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.li-title{font-family:var(--serif);font-size:17px;line-height:1.4}
+.li-sub{font-size:12px;color:var(--ink-faint);margin-top:3px}
+.li-desc{font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:10.5px;padding:2px 8px;border-radius:6px;background:var(--season-soft);color:var(--season)}
+.tag.alt{background:var(--wood-soft);color:#8D6A45}
+.tag.clay{background:var(--clay-soft);color:var(--clay)}
+.li-arrow{position:absolute;right:14px;bottom:14px;color:var(--ink-faint);width:16px;height:16px}
+.fav-mark{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-faint);flex:none}
+.fav-mark.on{color:var(--clay)}
+.fav-mark svg{width:17px;height:17px}
+
+/* 季节面板 */
+.season-banner{border-radius:22px;padding:22px;background:linear-gradient(140deg,var(--season-soft),#FFFDF7 78%);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.season-banner::after{content:attr(data-kanji);position:absolute;right:14px;top:-16px;font-family:var(--serif);font-size:120px;color:var(--season);opacity:.09;line-height:1;pointer-events:none}
+.season-banner h2{font-size:25px;color:var(--season)}
+.season-jp{font-size:11px;letter-spacing:.2em;color:var(--ink-faint);margin-top:2px}
+.season-mood{font-size:13.5px;color:var(--ink-soft);margin-top:12px;max-width:88%}
+.season-basis{font-size:12.5px;color:var(--ink-soft);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);line-height:1.85}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pair-box{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pair-box h4{font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.food-list{list-style:none;margin:0;padding:0}
+.food-list li{font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.food-list li:last-child{border-bottom:0}
+.food-list b{font-family:var(--serif);font-weight:600;white-space:nowrap;color:var(--ink)}
+.food-list em{font-style:normal;color:var(--ink-faint);font-size:11.5px;text-align:right}
+.avoid-list{list-style:none;margin:0;padding:0}
+.avoid-list li{font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.avoid-list li:last-child{border-bottom:0}
+.avoid-list b{color:var(--clay)}
+.drama-quote{margin-top:12px;background:#FCF7EC;border-left:3px solid var(--wood);border-radius:0 14px 14px 0;padding:13px 15px;font-family:var(--serif);font-size:13px;color:var(--ink-soft);line-height:1.85}
+.terms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-top:12px}
+.term{background:var(--paper-2);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.term b{font-family:var(--serif);color:var(--season);font-size:14px}
+.term p{font-size:11.5px;color:var(--ink-soft);margin-top:3px;line-height:1.6}
+
+/* 情况专章 */
+.alert-box{background:#FFF8F1;border:1px solid rgba(194,122,88,.28);border-left:3px solid var(--clay);border-radius:0 14px 14px 0;padding:13px 14px;margin-top:14px;font-size:12.5px;line-height:1.85;color:#6A4A38}
+.alert-box b{color:var(--clay);display:block;margin-bottom:3px;font-family:var(--serif);font-size:13.5px}
+.cond-card{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:15px;text-align:left;width:100%;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start}
+.cond-ico{width:40px;height:40px;border-radius:12px;background:var(--season-soft);color:var(--season);display:flex;align-items:center;justify-content:center;flex:none}
+.cond-ico svg{width:21px;height:21px}
+
+/* 图鉴 */
+.ing-card{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);text-align:left;width:100%;display:block}
+.ing-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ing-name{font-family:var(--serif);font-size:17px}
+.ing-nature{font-size:11px;color:var(--wood)}
+.ing-effect{font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+.ing-cat{font-size:10px;padding:2px 7px;border-radius:5px;background:var(--season-soft);color:var(--season);white-space:nowrap}
+
+/* 食谱 */
+.recipe-card{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);text-align:left;width:100%;display:block;position:relative}
+.recipe-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.recipe-name{font-family:var(--serif);font-size:18px}
+.recipe-jp{font-size:11px;color:var(--ink-faint);margin-top:1px}
+.recipe-info{font-size:11px;color:var(--ink-faint);display:flex;gap:10px;margin-top:8px}
+
+/* 详情抽屉 */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(48,42,32,.36);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;-webkit-backdrop-filter:blur(2px)}
+.overlay.show{opacity:1;visibility:visible}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:88vh;max-height:88dvh;
+  background:var(--paper);border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);
+  transform:translateY(102%);transition:transform .32s cubic-bezier(.22,.9,.28,1);
+  display:flex;flex-direction:column;padding-bottom:var(--safe-bottom);
+}
+.sheet.show{transform:translateY(0)}
+.sheet-grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:10px auto 4px;flex:none}
+.sheet-bar{display:flex;justify-content:space-between;align-items:center;padding:4px 20px 8px;flex:none}
+.sheet-close{width:34px;height:34px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+.sheet-close svg{width:17px;height:17px}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 20px 28px}
+.sheet-title{font-size:24px;margin-bottom:4px}
+.sheet-sub{font-size:12px;color:var(--ink-faint)}
+.sheet-section{margin-top:20px}
+.sheet-section h4{font-size:15px;color:var(--season);display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.sheet-section h4::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--season)}
+.sheet-p{font-size:13.5px;color:var(--ink-soft);line-height:1.9}
+.info-row{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:12.5px;line-height:1.8;color:var(--ink-soft)}
+.info-row b{color:var(--ink);font-family:var(--serif);font-size:13.5px;display:block;margin-bottom:2px}
+.eat-grid{display:grid;gap:8px}
+.eat-item{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:baseline}
+.eat-item b{font-family:var(--serif);font-size:14px;white-space:nowrap;color:var(--ink)}
+.eat-item span{font-size:12px;color:var(--ink-soft)}
+.eat-item.avoid b{color:var(--clay)}
+.step-list{list-style:none;margin:0;padding:0;counter-reset:step}
+.step-list li{counter-increment:step;position:relative;padding:8px 0 8px 32px;font-size:13px;color:var(--ink-soft);border-bottom:1px dashed var(--line)}
+.step-list li:last-child{border-bottom:0}
+.step-list li::before{content:counter(step);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--season-soft);color:var(--season);font-family:var(--serif);font-size:12px;display:flex;align-items:center;justify-content:center}
+.ing-list{list-style:none;margin:0;padding:0}
+.ing-list li{font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.ing-list li:last-child{border-bottom:0}
+.sheet-actions{display:flex;gap:9px;margin-top:22px}
+.btn-main{flex:1;background:var(--season);color:#fff;border-radius:99px;min-height:44px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-sub{background:var(--paper-2);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 18px;font-size:13px;color:var(--ink-soft)}
+.btn-main svg,.btn-sub svg{width:16px;height:16px}
+
+/* 一日节律 */
+.rhythm{position:relative;padding-left:18px}
+.rhythm::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;border-left:1px dashed var(--wood)}
+.rhythm-item{position:relative;padding:0 0 16px 12px}
+.rhythm-item::before{content:"";position:absolute;left:-17px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--season)}
+.rhythm-time{font-size:11px;color:var(--season);letter-spacing:.1em;font-weight:600}
+.rhythm-title{font-family:var(--serif);font-size:15px;margin-top:1px}
+.rhythm-text{font-size:12px;color:var(--ink-soft);margin-top:3px;line-height:1.75}
+
+/* 手账 */
+.mood-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.field{width:100%;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:16px;line-height:1.6;margin-top:8px;outline:none;-webkit-appearance:none}
+.field:focus{border-color:var(--season);box-shadow:0 0 0 3px var(--season-soft)}
+textarea.field{min-height:92px;resize:vertical}
+.field-label{font-size:12px;color:var(--ink-faint);display:block;margin-top:12px}
+.diary-item{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.diary-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.diary-date{font-size:11px;color:var(--ink-faint)}
+.diary-text{font-size:13px;color:var(--ink-soft);margin-top:6px;white-space:pre-wrap;line-height:1.8}
+.del-btn{font-size:11px;color:var(--ink-faint);padding:4px 8px;border-radius:8px}
+.empty{text-align:center;padding:34px 16px;color:var(--ink-faint);font-size:13px}
+.empty svg{width:42px;height:42px;margin:0 auto 12px;color:var(--wood)}
+
+/* 搜索 */
+.search-box{display:flex;align-items:center;gap:8px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:44px}
+.search-box svg{width:18px;height:18px;color:var(--ink-faint);flex:none}
+.search-box input{border:0;background:none;outline:none;flex:1;min-width:0;font-size:16px}
+.result-group{margin-top:16px}
+.result-group h4{font-size:13px;color:var(--season);margin-bottom:8px;letter-spacing:.06em}
+
+/* 温柔提醒 */
+.notice{background:#F2ECE0;border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:12px;color:var(--ink-soft);line-height:1.9}
+.notice b{font-family:var(--serif);color:var(--ink);display:block;font-size:14px;margin-bottom:5px}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.notice li{margin:3px 0}
+footer{padding:26px 0 10px;text-align:center;color:var(--ink-faint);font-size:11px;line-height:1.9}
+footer .footer-quote{font-family:var(--serif);font-size:14px;color:var(--wood);margin-bottom:8px}
+footer .footer-author{font-family:var(--serif);font-size:12px;color:var(--ink-soft);letter-spacing:.06em}
+
+/* 今日一膳 · 每日更新 */
+.week-strip{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.week-strip::-webkit-scrollbar{display:none}
+.week-cell{flex:0 0 92px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 9px;text-align:center;min-height:64px;display:flex;flex-direction:column;justify-content:center}
+.week-cell.today{background:var(--season-soft);border-color:var(--season-accent)}
+.week-day{font-size:10px;color:var(--ink-faint);letter-spacing:.06em}
+.week-cell.today .week-day{color:var(--season);font-weight:600}
+.week-name{font-family:var(--serif);font-size:12px;margin-top:3px;line-height:1.35;color:var(--ink)}
+.week-cell.dim{opacity:.62}
+
+/* 药膳小助手 */
+.assistant-card{background:var(--paper-2);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.assistant-banner{display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(120deg,var(--season-soft),#FFFDF7 80%);border-bottom:1px solid var(--line)}
+.assistant-avatar{width:36px;height:36px;border-radius:12px;background:var(--season);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.assistant-avatar svg{width:19px;height:19px}
+.chat-log{padding:16px 14px;min-height:280px;max-height:56vh;max-height:56dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:8px;align-items:flex-start;animation:fadein .25s ease both}
+.msg.user{flex-direction:row-reverse}
+.msg-ico{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--season-soft);color:var(--season);font-size:12px}
+.msg.user .msg-ico{background:var(--wood-soft);color:var(--wood);font-family:var(--serif)}
+.msg-bubble{max-width:82%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.85;color:var(--ink-soft);background:#F7F2E8;border:1px solid var(--line);word-break:break-word}
+.msg.user .msg-bubble{background:var(--season);color:#fff;border-color:var(--season)}
+.msg-bubble b{font-family:var(--serif);color:var(--ink);font-size:13.5px}
+.msg.user .msg-bubble b{color:#fff}
+.msg-bubble .chat-line{margin:6px 0}
+.msg-bubble .chat-line:first-child{margin-top:0}
+.msg-bubble .chat-line:last-child{margin-bottom:0}
+.msg-bubble .mini-list{margin:4px 0;padding-left:17px}
+.msg-bubble .mini-list li{margin:3px 0}
+.msg-bubble .chat-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.msg-bubble .chat-action{font-size:11.5px;padding:5px 10px;border-radius:99px;background:var(--paper-2);border:1px solid var(--season-accent);color:var(--season);display:inline-flex;align-items:center;gap:4px;min-height:30px}
+.msg-bubble .chat-action svg{width:12px;height:12px}
+.msg-bubble .disclaimer{font-size:11px;color:var(--ink-faint);margin-top:8px;line-height:1.6}
+.typing{display:inline-flex;gap:4px;align-items:center;padding:4px 2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--season);opacity:.4;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:.9;transform:translateY(-3px)}}
+.chat-quick{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-top:1px dashed var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chat-quick::-webkit-scrollbar{display:none}
+.chat-quick .chip{min-height:32px;font-size:11.5px;padding:5px 11px;flex:none}
+.chat-input-row{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#FCF9F1}
+.chat-input{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:99px;background:var(--paper-2);padding:0 14px;font-size:16px;outline:none;-webkit-appearance:none}
+.chat-input:focus{border-color:var(--season)}
+/* 发送按钮：安卓 Chrome 的中文字体比 iOS 略宽，固定胶囊最小宽度并禁止换行，避免「发送」被挤成两行 */
+.chat-send{min-width:74px;height:42px;padding:0 14px;border-radius:99px;background:var(--season);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;white-space:nowrap;font-size:13px;font-family:var(--serif)}
+.chat-send svg{width:15px;height:15px;flex:none}
+.chat-send:disabled{opacity:.5}
+.chat-foot{display:flex;justify-content:space-between;align-items:center;padding:7px 14px 9px;font-size:10.5px;color:var(--ink-faint);background:#FCF9F1}
+.setting-field{margin-top:12px}
+.setting-field label{font-size:12px;color:var(--ink-soft);display:block;margin-bottom:5px}
+.setting-note{font-size:11.5px;color:var(--ink-faint);line-height:1.8;margin-top:10px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-bottom));transform:translateX(-50%) translateY(12px);z-index:80;background:var(--ink);color:#FFFDF7;padding:9px 18px;border-radius:99px;font-size:12.5px;opacity:0;pointer-events:none;transition:all .25s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:.94;transform:translateX(-50%) translateY(0)}
+
+/* 热气动画 */
+.steam{animation:rise 4.5s ease-in-out infinite;transform-origin:center bottom}
+.steam:nth-of-type(2){animation-delay:1.3s}
+.steam:nth-of-type(3){animation-delay:2.6s}
+@keyframes rise{0%,100%{opacity:.25;transform:translateY(2px)}50%{opacity:.75;transform:translateY(-7px)}}
+
+@media(max-width:600px){
+  .hero-art{width:62%;right:-28px;opacity:.85}
+  .hero-body{max-width:78%}
+  .hero h1{font-size:25px}
+  .hero-note{display:none}
+  .pair-grid{grid-template-columns:1fr}
+  .quick-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+  .quick{padding:11px 4px;min-height:84px}
+  .quick span{font-size:11px}
+  .tab{min-width:46px;font-size:10px}
+  .tab svg{width:19px;height:19px}
+  .tabbar-inner{justify-content:space-between}
+}
+@media(min-width:720px){
+  body{padding-top:calc(64px + var(--safe-top))}
+  .topbar{height:calc(64px + var(--safe-top))}
+  .hero{min-height:310px}
+  .hero-body{padding:38px 36px}
+  .hero h1{font-size:34px}
+  .sheet{left:50%;transform:translate(-50%,102%);width:min(640px,100%);border-radius:26px 26px 0 0}
+  .sheet.show{transform:translate(-50%,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+</style>
 </head>
 <body>
 
@@ -250,7 +618,7 @@
           · NHK《しあわせは食べて寝て待て》官方食谱公开资料与相关报道
         </p>
         <div class="dashed"></div>
-        <p class="hand">本页内容在 iOS Safari 及主流浏览器中均可使用；收藏与手账仅保存在你本机浏览器中，不会上传。</p>
+        <p class="hand">本页内容在 iPhone Safari 与安卓 Chrome 等主流浏览器中均可使用；收藏与手账仅保存在你本机浏览器中，不会上传。</p>
         <div class="dashed"></div>
         <p class="hand" style="color:var(--wood)">作者：vida teria</p>
       </div>
@@ -283,10 +651,2297 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="data.js"></script>
-<script src="data-food.js"></script>
-<script src="data-shanghai-ing.js"></script>
-<script src="data-shanghai-rec.js"></script>
-<script src="app.js"></script>
+<script>
+/* 季节食养、身心调理与生活节律数据 */
+window.YS = window.YS || {};
+
+window.YS.seasons = [
+  {
+    id: 'spring', name: '春', jp: 'はる', label: '春 · 疏肝升发',
+    period: '立春 — 谷雨', months: '2月 — 5月',
+    color: '#7E946B', soft: '#E7EDDF', accent: '#A9B892',
+    principle: '省酸增甘，清淡升发',
+    mood: '风一动，身体也跟着醒过来；肝气像新芽，需要舒展，不需要压抑。',
+    basis: '中医讲春属木、应肝，阳气升发，宜少酸多甘以养脾气；现代营养上，换季时蔬果增多，适合用轻盈、少油的饮食给肠胃「减负」，补足维生素与膳食纤维。',
+    good: [
+      ['春笋', '清鲜助消化，纤维柔和'], ['荠菜', '春季时蔬，清香开胃'],
+      ['菠菜', '柔肝养血，叶酸丰富'], ['山药', '健脾不腻，稳住胃口'],
+      ['大枣', '甘温补中，调和味道'], ['小米', '温和养胃，好入睡'],
+      ['蚕豆', '当季鲜豆，利水轻身'], ['香椿', '升发阳气，少量尝鲜'],
+      ['玫瑰花', '疏肝解郁，泡茶闻香']
+    ],
+    limit: [['过于酸涩', '收敛太过，不利阳气舒展'], ['油炸厚腻', '易困脾生湿，人更昏沉'], ['过早大量冷饮', '脾胃刚醒，经不起冰镇']],
+    tea: ['陈皮玫瑰茶', '玫瑰 3 朵 + 陈皮 2 克，温水冲泡，香气舒展胸口'],
+    recipeId: 'sora-bean-rice',
+    dramaNote: '剧里聪子第一道认真做的饭，是蚕豆饭。用煮豆的水来煮米，颜色淡淡的，像把整个春天盛进碗里。',
+    terms: [
+      ['立春', '咬一口春咬春饼，萝卜、春卷都好'], ['雨水', '湿气渐起，山药小米粥暖脾胃'],
+      ['惊蛰', '梨与百合润一润，少辣少炸'], ['春分', '寒热平分，饭菜求个「平衡」'],
+      ['清明', '荠菜、春笋尝鲜，清淡为上'], ['谷雨', '薏米、赤小豆，替梅雨季先铺路']
+    ]
+  },
+  {
+    id: 'summer', name: '夏', jp: 'なつ', label: '夏 · 清暑生津',
+    period: '立夏 — 大暑', months: '5月 — 8月',
+    color: '#5F8C86', soft: '#E1EFEA', accent: '#8CBAB1',
+    principle: '清而不寒，养心祛湿',
+    mood: '日头长，出汗多，心也容易浮躁。允许自己慢一点，喝口温水，别跟暑气较劲。',
+    basis: '中医讲夏属火、应心，暑热耗气伤津，且常夹湿；宜清热生津、健脾化湿。现代营养强调补水与电解质，冰饮虽痛快却易刺激胃肠，反而更渴、更累。',
+    good: [
+      ['冬瓜', '清暑利水，汤里最温柔'], ['苦瓜', '清心除烦，少量搭配'],
+      ['绿豆', '解暑止渴，不必煮到冰镇'], ['莲子', '清心安神，带芯更清'],
+      ['荷叶', '清暑升清，煮茶或包饭'], ['薏苡仁', '怕湿重时炒用更温和'],
+      ['番茄', '生津开胃，补水好帮手'], ['玉米须', '利水消肿，煮水当日常茶'],
+      ['鲷鱼', '清淡高蛋白，潮汁最相宜']
+    ],
+    limit: [['冰镇甜饮', '一时爽，脾胃受寒、血糖波动'], ['重油烧烤', '助湿热，皮肤与肠胃都累'], ['过量生冷瓜果', '易腹胀腹泻，虚寒体质尤甚']],
+    tea: ['玉米须冬瓜茶', '玉米须 5 克 + 冬瓜皮少许，小火煮 10 分钟，温饮'],
+    recipeId: 'chaojiru',
+    dramaNote: '一碗鲷鱼骨熬的潮汁，清得能看见碗底。夏天不需要浓汤，一点盐、一点葱，身体就安静了。',
+    terms: [
+      ['立夏', '尝新果、喝清茶，养心安神'], ['小满', '苦菜与冬瓜，清热不寒凉'],
+      ['芒种', '薏米、扁豆，忙着祛湿'], ['夏至', '一碗温热面，冬病夏养别贪凉'],
+      ['小暑', '莲子百合羹，睡得安稳些'], ['大暑', '绿豆汤温喝，补水补气']
+    ]
+  },
+  {
+    id: 'late-summer', name: '长夏', jp: 'なつおわり', label: '长夏 · 健脾化湿',
+    period: '大暑 — 白露', months: '7月 — 9月',
+    color: '#A08857', soft: '#F1EAD8', accent: '#C5AD7C',
+    principle: '运脾化湿，清淡易消化',
+    mood: '闷、黏、懒，不是你不够勤快，是湿气缠人。把饭煮软一点，把节奏放慢一点。',
+    basis: '中医把夏秋之交称为「长夏」，湿邪最重，脾主运化最易被困。饮食宜少甜少油、温软易消化，用清淡的谷豆与辛香之品帮身体「松开」。',
+    good: [
+      ['山药', '健脾第一温柔食材'], ['茯苓', '健脾利湿，粉质温和'],
+      ['赤小豆', '利水祛湿，配薏米更稳'], ['白扁豆', '化湿和中，煮粥极佳'],
+      ['陈皮', '理气醒脾，去腻增香'], ['生姜', '少量入菜，温中散寒'],
+      ['南瓜', '甘温补中，软糯好消化'], ['芡实', '健脾固摄，不湿不燥'],
+      ['丝瓜', '清润通络，时令好菜']
+    ],
+    limit: [['奶茶甜点', '甘能助湿，越吃越困'], ['冰水果当饭', '伤脾阳，湿更难化'], ['重口味夜宵', '脾胃夜里还要加班']],
+    tea: ['陈皮茯苓炒米茶', '陈皮 2 克 + 茯苓 5 克 + 炒米一小把，煮水温饮'],
+    recipeId: 'yimi-redbean',
+    dramaNote: '梅雨季的团地走廊有潮味，屋里却总有一锅咕嘟咕嘟的粥。湿漉漉的日子，靠一碗热饭把自己烘干。',
+    terms: [
+      ['立秋', '暑气未尽，先健脾再谈贴秋膘'], ['处暑', '早晚转凉，姜枣茶温一温'],
+      ['白露', '露重湿凉，少食生冷']
+    ]
+  },
+  {
+    id: 'autumn', name: '秋', jp: 'あき', label: '秋 · 滋阴润燥',
+    period: '白露 — 立冬', months: '9月 — 11月',
+    color: '#C17850', soft: '#F5E8DC', accent: '#D9A984',
+    principle: '少辛增酸，润燥养肺',
+    mood: '风一吹，喉咙和皮肤先知道。秋日适合把自己炖得软软的、热热的。',
+    basis: '中医讲秋属金、应肺，燥邪伤津，宜滋阴润燥、少辛辣煎炸。现代生活里空调与干燥空气也会加重口鼻干，规律补水、适量优质脂肪与蔬果更关键。',
+    good: [
+      ['梨', '生津润燥，蒸熟更温和'], ['银耳', '胶质润泽，慢炖出温柔'],
+      ['百合', '润肺宁心，秋夜好眠'], ['莲藕', '生津健脾，煲汤粉糯'],
+      ['黑芝麻', '润燥养发，磨糊最暖'], ['蜂蜜', '温水冲服，润而不燥'],
+      ['山药', '平补脾肺肾，不挑人'], ['栗子', '甘温软糯，适量最好'],
+      ['金柑', '理气生津，剧中同款温柔']
+    ],
+    limit: [['辛辣烧烤', '助燥上火，咽干更明显'], ['过度「贴秋膘」', '大鱼大肉反增脾胃负担'], ['冰镇水果', '润燥不成，先伤肠胃']],
+    tea: ['银耳雪梨百合饮', '银耳半朵 + 雪梨半个 + 干百合 6 克，小火炖 40 分钟'],
+    recipeId: 'pear-tremella',
+    dramaNote: '第六集里被婉拒回礼的金柑，酸酸甜甜地放在桌角。秋天的幸福，有时就是一枚不用还礼的小果子。',
+    terms: [
+      ['秋分', '昼夜等长，润燥与健脾并重'], ['寒露', '脚踝别受凉，黑芝麻糊暖起来'],
+      ['霜降', '柿子、栗子应季，补而不燥']
+    ]
+  },
+  {
+    id: 'winter', name: '冬', jp: 'ふゆ', label: '冬 · 温补潜藏',
+    period: '立冬 — 大寒', months: '11月 — 2月',
+    color: '#8C6B5D', soft: '#EFE5DE', accent: '#B8947F',
+    principle: '温补有度，早睡晚起',
+    mood: '天黑得早，正是把热量与心力都收回来的时候。冬不急着发力，养足了，春天自然会来。',
+    basis: '中医讲冬属水、应肾，主闭藏，宜温补散寒但不燥热。现代营养上冬季活动少，进补要注意总热量、盐与油脂，配萝卜、菌菇和绿叶菜，补得踏实不积食。',
+    good: [
+      ['羊肉', '温中补虚，配生姜当归'], ['牛肉', '补气养血，炖烂易消化'],
+      ['白萝卜', '顺气消食，配肉最解腻'], ['黑豆', '补肾益精，煮粥或煲汤'],
+      ['核桃', '温润补足，每日两三颗'], ['栗子', '健脾补肾，甜而不腻'],
+      ['山药', '温平不燥，久吃也安稳'], ['红枣', '补中养血，配姜更暖'],
+      ['香菇', '鲜味提气，菌菇汤清甜']
+    ],
+    limit: [['盲目大补', '体质偏热者易上火、口疮'], ['高盐腌腊', '血压与水肿负担'], ['夜里过饱', '睡不安稳，脾胃不休息']],
+    tea: ['姜枣桂圆茶', '生姜 2 片 + 大枣 3 枚 + 桂圆 3 颗，煮 10 分钟，上午饮'],
+    recipeId: 'lamb-ginger',
+    dramaNote: '团地的窗玻璃起了雾，锅里的肉团子蔬菜汤冒着白气。冬天最好的药，是一顿有人等你回来吃的饭。',
+    terms: [
+      ['立冬', '补冬但不猛补，温软为先'], ['小雪', '山药燕麦粥，暖胃不燥'],
+      ['大雪', '羊肉萝卜汤，温中散寒'], ['冬至', '一碗热汤或饺子，团圆也养身'],
+      ['小寒', '早睡晚起，黑芝麻核桃糊'], ['大寒', '渐渐转清淡，为春天留余地']
+    ]
+  }
+];
+
+window.YS.conditions = [
+  {
+    id: 'stress', icon: 'wind', title: '压力过大 · 紧绷焦虑',
+    subtitle: '胸口像压着一块石头，肩颈一直松不下来',
+    tags: ['疏肝解郁', '安神', '镁与B族'],
+    badge: '最常遇见',
+    intro: '持续紧张时，身体会一直处在「备战」状态：心跳快、胃口乱、睡不沉。先别急着责备自己不够松弛，吃饭和睡觉就是最实在的着陆点。',
+    why: [
+      ['现代视角', '长期压力激活下丘脑—垂体—肾上腺轴（HPA 轴），皮质醇偏高，会影响睡眠、血糖、胃口与激素节律；镁、B 族维生素与充足水分有助于神经系统的正常功能。'],
+      ['药膳视角', '传统多归为「肝气郁结」「心神不宁」，食养重在理气解郁、养心安神，常用陈皮、玫瑰、百合、莲子、小米等温和之品，不追求猛补。']
+    ],
+    eat: [
+      ['小米', '色黄入脾，晚餐一碗温粥，安稳好睡'], ['香蕉', '含维生素B6与钾，是情绪的温柔补给'],
+      ['玫瑰花', '芳香理气，泡一杯给胸口松松绑'], ['陈皮', '理气健脾，闷胀没胃口时泡水'],
+      ['菠菜', '叶酸与镁丰富，焯水后凉拌或煮汤'], ['燕麦', '复合碳水，稳住血糖起伏带来的心慌'],
+      ['莲子', '养心安神，配百合煮汤'], ['坚果', '核桃、腰果含镁与不饱和脂肪酸，一小把即可']
+    ],
+    avoid: [
+      ['酒精「助眠」', '起初困，后半夜易醒，还会扰乱激素'], ['过量咖啡因', '下午之后尽量不喝，避免心慌与入睡困难'],
+      ['高糖零食续命', '血糖过山车，情绪跟着一起晃']
+    ],
+    recipeId: 'rose-chenpi',
+    lifestyle: [
+      '每天留 10 分钟「什么都不做」：4 秒吸气、6 秒呼气，重复即可。',
+      '把晚饭提前一点、吃热一点，给肠胃一个「今天可以下班了」的信号。',
+      '睡前 30 分钟放下手机，灯光调暗，让身体自己分泌困意。'
+    ],
+    doctor: '若焦虑持续数周、明显影响工作生活，或伴随胸闷心悸、惊恐发作，请寻求心理科/精神科帮助；不要把食养当作心理治疗的替代。'
+  },
+  {
+    id: 'prolactin', icon: 'drop', title: '泌乳素偏高 · 高泌乳素血症',
+    subtitle: '不只是「压力大」，更需要先把病因查清楚',
+    tags: ['就医优先', '维B6食补', '少酒少糖', '睡够'],
+    badge: '内分泌 · 生活辅助',
+    isFeature: true,
+    intro: '泌乳素（催乳素，PRL）由垂体分泌，受睡眠、应激、药物与甲状腺等多重因素影响。非哺乳期偏高常表现为月经稀少或停经、溢乳、不孕、性欲下降；长期偏高还需关注骨密度。',
+    important: '先说最重要的一句：高泌乳素血症是医学诊断，不是靠「吃什么」就能治好的病。请到内分泌科 / 妇科就诊，按医嘱复查血清泌乳素、甲状腺功能，必要时做垂体 MRI；药物治疗（如溴隐亭、卡麦角林）不可自行停用或减量。下面的食养只做生活辅助，不替代正规诊疗。',
+    why: [
+      ['常见原因', '①生理性：睡眠、应激、哺乳、性交等；②病理性：垂体泌乳素瘤、原发性甲减、多囊卵巢综合征、慢性肾病、肝硬化等；③药源性：部分抗精神病药、止吐药（甲氧氯普胺）、三环类抗抑郁药、部分避孕药与阿片类药物。'],
+      ['现代视角', '多巴胺是抑制泌乳素分泌的关键信号；酒精可抑制多巴胺能调控并升高泌乳素，长期睡眠不足与慢性应激也会推高数值。维生素B6参与多巴胺合成，食物补充安全温和；高剂量 B6 用于药物性高泌乳素血症的临床研究存在，但必须遵医嘱，切勿自行大剂量服用补充剂。'],
+      ['药膳视角', '传统食养会以「疏肝解郁、宁心安神、健脾化痰」为方向，用玫瑰、陈皮、百合、莲子、小米、山药等帮助改善情绪与睡眠，属于舒缓身心的配合，不宣称直接降低泌乳素；也不建议自行大量进补，或随意服用活血、丰胸类草药。']
+    ],
+    eat: [
+      ['香蕉', '维生素B6与钾的日常来源，温和不刺激'], ['菠菜', '叶酸、镁与B6兼具，焯水后食用'],
+      ['燕麦 / 全谷物', '低升糖、高纤维，帮助代谢与体重平稳'], ['三文鱼 / 鸡胸肉', '优质蛋白与B6，清蒸水煮更清爽'],
+      ['核桃 / 腰果', '含镁、B6与不饱和脂肪，每日一小把'], ['低脂奶 / 酸奶 / 豆制品', '补钙与蛋白；豆制品不必一刀切禁食，观察自身反应即可'],
+      ['深绿叶菜', '镁、钙与膳食纤维，关节与骨骼的长期底子'], ['南瓜子', '镁与锌的来源，作加餐很方便']
+    ],
+    avoid: [
+      ['酒精', '证据较明确：乙醇可升高泌乳素，建议尽量不饮'], ['过量咖啡因', '每日控制在 200mg 以内（约 1–2 杯咖啡），敏感者更少'],
+      ['高糖高脂', '甜饮、油炸、奶油易扰乱代谢与胰岛素敏感性'], ['过度辛辣刺激', '可能加重胃肠不适与交感兴奋'],
+      ['自行服药 / 停换药', '包括大剂量B6补充剂、丰胸或活血类草药，务必先问医生']
+    ],
+    recipeId: 'banana-oat-porridge',
+    lifestyle: [
+      '尽量固定 23 点前入睡、保证 7–8 小时睡眠；抽血查泌乳素前，前一晚避免熬夜、剧烈运动与房事，晨起静息状态采血更准确。',
+      '把压力管理当成「处方的一部分」：每日 10 分钟呼吸练习、散步或正念，必要时做心理咨询。',
+      '每周 3–5 次中等强度有氧（快走、游泳等），避免久坐；衣领与内衣以舒适、不压迫乳房为宜。',
+      '按医嘱定期复查泌乳素与垂体影像；若出现视野缺损、持续头痛，请及时复诊。'
+    ],
+    doctor: '非哺乳期溢乳、月经稀少或停经、备孕困难、头痛或视野异常、男性乳房发育或性欲减退，请前往内分泌科 / 妇科；若正在服用抗精神病药、抗抑郁药或胃复安，不要自行停药，先与处方医生讨论。'
+  },
+  {
+    id: 'sleep', icon: 'moon', title: '入睡困难 · 多梦易醒',
+    subtitle: '身体很累，脑子却还在开会',
+    tags: ['养心安神', '睡前温热', '少咖啡因'],
+    intro: '睡眠不是战斗，越用力逼自己睡，越清醒。把晚餐、灯光与体温安排得温柔一点，困意会自己慢慢靠过来。',
+    why: [
+      ['现代视角', '咖啡因半衰期长、晚餐过饱、睡前蓝光与室温过高都会延迟入睡；规律作息比偶尔的助眠偏方更有效。'],
+      ['药膳视角', '传统讲「胃不和则卧不安」「心神失养」，晚餐宜七分饱、温和易消化，常用酸枣仁、百合、莲子、小米、龙眼肉等做汤粥。']
+    ],
+    eat: [
+      ['小米', '温软好消化，晚餐主食的好选择'], ['莲子', '养心安神，配百合更柔和'],
+      ['百合', '清润宁心，秋夜尤其合适'], ['酸枣仁', '药食同源，煮水或入粥，用量宜小'],
+      ['温牛奶', '含色氨酸，睡前小杯温饮'], ['龙眼肉', '气血不足、劳心过度时少量配粥']
+    ],
+    avoid: [['下午后的咖啡浓茶', '至少睡前 8 小时停'], ['睡前酒', '破坏后半夜深睡眠'], ['夜宵与过饱', '肠胃加班，人难入睡']],
+    recipeId: 'suanzaoren-lianzi',
+    lifestyle: ['固定起床时间比固定入睡时间更重要。', '睡前泡脚 10 分钟或洗个温水澡，利用体温回落带来的困意。', '卧室只留给睡觉，灯调暗，手机放远一点。'],
+    doctor: '失眠每周 ≥3 晚、持续 3 个月以上，或伴随明显情绪低落、打鼾憋醒，建议到睡眠门诊 / 精神心理科评估。'
+  },
+  {
+    id: 'fatigue', icon: 'leaf', title: '疲惫乏力 · 气血不足',
+    subtitle: '什么都没做，也已用尽全力',
+    tags: ['健脾益气', '优质蛋白', '铁与B12'],
+    intro: '累不一定是全靠「补」，有时是吃得不够规律、吸收跟不上。先把一日三餐吃踏实，再谈温和进补。',
+    why: [
+      ['现代视角', '长期疲劳需排查贫血、甲状腺功能异常、维生素D/B12缺乏、睡眠不足与慢性疾病；均衡蛋白、铁、B族与规律进食是基础。'],
+      ['药膳视角', '多从「脾胃虚弱、气血不足」入手，山药、大枣、莲子、小米、黄芪（需辨体质）等常被提及，强调「补而不腻、先健脾胃」。']
+    ],
+    eat: [
+      ['山药', '平补脾肺肾，不燥不腻'], ['小米 / 粳米', '温和打底，给脾胃减负'],
+      ['大枣', '甘温补中，配小米生姜'], ['鸡蛋 / 鱼肉', '优质蛋白，修复身体的原料'],
+      ['菠菜 / 红肉', '补铁来源，搭配维C更好吸收'], ['莲子 / 芡实', '健脾固摄，煮粥软糯']
+    ],
+    avoid: [['跳过早餐', '上午血糖与精力更容易塌'], ['生冷沙拉当正餐', '脾胃弱时更觉腹胀'], ['浓茶配饭', '鞣酸影响铁吸收']],
+    recipeId: 'shanyao-millet',
+    lifestyle: ['先把三餐时间固定下来，比买补品更有效。', '疲惫日选蒸、煮、炖，少油少煎炸。', '连续两周仍无改善，去做一次基础化验。'],
+    doctor: '若乏力伴头晕心慌、面色苍白、体重明显下降、低热或关节痛，请及时就医排查贫血、甲减、胶原病等器质性问题。'
+  },
+  {
+    id: 'spleen', icon: 'pot', title: '胃口差 · 湿气重',
+    subtitle: '舌头胖、身体沉，吃一点就胀',
+    tags: ['健脾化湿', '温软', '少甜少油'],
+    intro: '湿气不是「多喝水」能解决的，反而是吃得太甜太油、动得太少时最容易缠上身。让脾胃轻轻松松干活就好。',
+    why: [
+      ['现代视角', '高糖高脂与久坐会让代谢变慢、餐后困倦；规律进食、足量蔬菜与适度活动比「红豆薏米水」更根本。'],
+      ['药膳视角', '脾主运化，湿困则腹胀便溏；宜清淡温软、少甘腻，常用山药、茯苓、白扁豆、陈皮、薏苡仁（炒用更温和）、赤小豆。']
+    ],
+    eat: [
+      ['山药', '健脾而不滋腻'], ['茯苓', '健脾利湿，煮粥或煲汤'],
+      ['陈皮', '理气醒脾，化解油腻感'], ['炒薏米', '炒后寒性减，祛湿更温和'],
+      ['白扁豆', '化湿和中'], ['南瓜', '甘温软烂，好消化']
+    ],
+    avoid: [['奶茶甜点', '甘助湿，越吃越困'], ['冰饮与生冷', '脾阳受困，腹胀易泻'], ['重油夜宵', '加重胃肠负担']],
+    recipeId: 'yimi-redbean',
+    lifestyle: ['每餐七八分饱，细嚼慢咽。', '每天散步 20–30 分钟，微微出汗即可。', '薏苡仁性偏凉，孕妇及脾胃虚寒者慎用，炒制并少量更稳妥。'],
+    doctor: '长期腹胀、腹泻、便血或体重不明原因下降，请到消化内科检查。'
+  },
+  {
+    id: 'cold', icon: 'flame', title: '手脚冰凉 · 经期不适',
+    subtitle: '一到换季就缩成一团，小腹总想捂着',
+    tags: ['温中散寒', '暖而不燥', '经期温和'],
+    intro: '暖身不是一味吃辣，而是让核心温起来、下肢循环顺起来。一碗热汤、一条围巾，都很实在。',
+    why: [
+      ['现代视角', '女性手脚冰凉与末梢循环、低血压、缺铁、甲状腺功能与肌肉量有关；规律运动与充足铁蛋白比单纯「驱寒」更要紧。'],
+      ['药膳视角', '多属「阳虚内寒」或「寒凝血瘀」，宜温经散寒、暖宫和血，常用生姜、大枣、桂圆、羊肉、当归（药食目录之外需辨体质并咨询专业人士）、核桃；经期避免过寒与过度活血。']
+    ],
+    eat: [
+      ['生姜', '温中散寒，晨起两三片即可'], ['大枣', '补中养血，配姜枣茶'],
+      ['桂圆', '养血安神，少量不腻'], ['羊肉', '冬日温补，配白萝卜解腻'],
+      ['核桃 / 栗子', '温润甘香，能量温和'], ['热汤热粥', '比任何「暖宝宝」都从里面暖']
+    ],
+    avoid: [['经期大量冷饮与生冷', '易加重腹部不适'], ['过度辛辣', '上火、焦躁，并不真正暖身'], ['空腹浓咖啡', '血管收缩，手更凉']],
+    recipeId: 'ginger-jujube',
+    lifestyle: ['护住腰腹与脚踝，比多穿一件外套更关键。', '每周 3 次快走或深蹲，肌肉是天然的「产热炉」。', '经量过大、剧烈痛经需就医，不靠红糖姜水硬扛。'],
+    doctor: '痛经进行性加重、月经量异常、经期外出血或贫血，请到妇科排查子宫内膜异位症、肌瘤等问题。'
+  },
+  {
+    id: 'dry', icon: 'droplet', title: '眼干 · 皮肤干',
+    subtitle: '对着屏幕一整天，喉咙和眼睛都发紧',
+    tags: ['滋阴润燥', '补水', '叶黄素'],
+    intro: '房间里太干、眨眼太少、水喝得太急都会让人发紧。除了喝够水，也给眼睛一点「看得见远处」的休息。',
+    why: [
+      ['现代视角', '长时间盯屏会减少眨眼次数，导致干眼；空气湿度、隐形眼镜与部分药物也会加重。深绿叶菜中的叶黄素、玉米黄质与足量饮水有帮助。'],
+      ['药膳视角', '秋燥或阴虚津亏时宜清润，常用银耳、百合、梨、黑芝麻、枸杞、菊花；脾胃虚寒者把梨蒸熟、银耳炖烂再吃。']
+    ],
+    eat: [
+      ['银耳', '慢炖出胶，温润不腻'], ['雪梨', '蒸熟更柔和，生津润喉'],
+      ['百合', '润肺宁心'], ['黑芝麻', '润燥养发，磨粉冲糊'],
+      ['枸杞 + 菊花', '泡水温润，久看屏幕时的陪伴'], ['菠菜 / 羽衣甘蓝', '叶黄素来源，焯水少油']
+    ],
+    avoid: [['辛辣烧烤油炸', '助燥，咽干更重'], ['含糖饮料代替白水', '越喝越渴'], ['熬夜', '最费「津液」的一件事']],
+    recipeId: 'pear-tremella',
+    lifestyle: ['20-20-20 法则：每 20 分钟看 6 米外 20 秒，顺便多眨几下眼。', '室内湿度保持在 40%–60%。', '温水小口多次，别等口渴才猛灌。'],
+    doctor: '眼干伴眼红、畏光、视力下降，或口干眼干持续并伴关节痛，请到眼科 / 风湿免疫科评估。'
+  },
+  {
+    id: 'gut', icon: 'bowl', title: '便秘 · 肠道不畅',
+    subtitle: '节奏乱了，身体也跟着卡住',
+    tags: ['膳食纤维', '温和补水', '规律'],
+    intro: '肠道喜欢规律：固定的吃饭时间、足够的水、慢慢增加的纤维，比「一下子喝一大杯通便茶」更可靠。',
+    why: [
+      ['现代视角', '纤维不足、饮水少、久坐、旅行与作息改变都会让排便变慢；可溶性 + 不溶性纤维搭配、足量饮水与活动最关键。'],
+      ['药膳视角', '多属「肠燥津亏」或「气机不畅」，宜润肠理气，常用燕麦、火龙果、梨、黑芝麻、蜂蜜水、陈皮；老年人或体虚者慎用猛烈的番泻叶等刺激性泻药。']
+    ],
+    eat: [
+      ['燕麦', '可溶性纤维温和软化'], ['梨 / 火龙果', '果香与纤维兼具'],
+      ['黑芝麻', '润燥滑肠，一小勺即可'], ['蜂蜜温水', '温水冲，别用滚水'],
+      ['绿叶菜', '纤维与镁，每天一大盘'], ['陈皮水', '理气，胀气时喝一点']
+    ],
+    avoid: [['长期依赖刺激性通便茶', '可能引起依赖与电解质紊乱'], ['精制主食吃太多', '纤维不够'], ['憋便与久坐', '让节律越来越乱']],
+    recipeId: 'banana-oat-porridge',
+    lifestyle: ['晨起一杯温水，给身体一个温柔的「开机」信号。', '每天固定一个时段如厕，不强求、不久蹲。', '纤维要逐步增加，同时把水喝够，否则反而胀气。'],
+    doctor: '便血、黑便、体重下降、腹痛，或便秘超过两周伴腹胀，请到消化内科检查。'
+  },
+  {
+    id: 'immunity', icon: 'sun', title: '换季易感 · 咽喉干痒',
+    subtitle: '身边一有人感冒，自己先中招',
+    tags: ['温润', '优质蛋白', '休息'],
+    intro: '换季时，比起找「提高免疫力的神物」，把睡眠、蛋白与温热饮食这三件小事做好，更贴近身体的需要。',
+    why: [
+      ['现代视角', '免疫需要优质蛋白、维生素A/C/D、锌与充足睡眠；规律饮食与洗手通风比单一补品更稳妥。'],
+      ['药膳视角', '中医讲「正气存内，邪不可干」，换季宜温润平和，常用白萝卜、葱白、生姜、梨、百合、山药；出现明显发热咽痛时应停补、清淡饮食并及时就医。']
+    ],
+    eat: [
+      ['白萝卜', '剧中铃奶奶的头痛小灵感，清润顺气'], ['梨', '蒸熟润喉，温和不凉'],
+      ['山药', '平补脾胃，病后调养也好'], ['鸡蛋 / 鱼 / 豆腐', '好消化的优质蛋白'],
+      ['葱白 / 生姜', '入汤驱寒，少量即可'], ['百合', '咽干时煮羹']
+    ],
+    avoid: [['发高热时强行温补', '羊肉、桂圆一类先放放'], ['冰饮与甜腻', '咽喉更不舒服'], ['带病硬撑熬夜', '恢复拖得更久']],
+    recipeId: 'radish-soup',
+    lifestyle: ['回家先洗手、换外套，开窗通风。', '随身带保温杯，温水比冰水对咽喉更友好。', '病中吃软烂清淡，食欲回来再逐步加量。'],
+    doctor: '高热不退、呼吸困难、咽痛剧烈或症状超过一周加重，请及时就医；剧里「生白萝卜缓解头痛」是作者的真实小经验，不能替代头痛的医学评估。'
+  },
+  {
+    id: 'hair', icon: 'leaf', title: '掉发 · 发缝变宽',
+    subtitle: '洗头时地漏里多了几根，先别急着买生发液',
+    tags: ['养血益肾', '铁与蛋白', '减压睡眠', '先查原因'],
+    intro: '健康人每天脱落 50–100 根头发本属正常代谢。真正需要留意的，是短期内明显变多、发缝变宽、发际线后移，或梳头洗头时成把掉。头发是身体状态的「慢镜头」：往往在压力、节食、发热或产后 2–3 个月后才集中体现。',
+    important: '先分清类型，再谈怎么吃：雄激素性脱发与遗传和双氢睾酮相关，靠黑芝麻、何首乌之类「以形补形」无法逆转毛囊萎缩；休止期脱发常由压力、快速减重、缺铁、甲状腺异常、产后或某些药物诱发，去除诱因后通常 3–6 个月逐渐恢复。食养能为头发生长补足原料，但不能替代诊断；明显脱发请到皮肤科查血常规、铁蛋白、甲功与维生素D。',
+    why: [
+      ['现代视角', '毛发的主要成分是角蛋白，生长需要充足优质蛋白、铁（尤其是铁蛋白）、锌、维生素B12、维D、生物素与必需脂肪酸。过度节食、断碳、缺铁、甲减/甲亢、慢性睡眠不足与长期精神压力，会让更多毛囊提前进入休止期；雄激素性脱发则是遗传相关的毛囊微型化，需要正规皮肤科评估。'],
+      ['药膳视角', '传统有「发为血之余」「肾其华在发」之说，日常食养多从养血益肾、健脾益气入手：黑芝麻、黑豆、核桃、桑葚、山药、大枣、龙眼肉都是常见温和之品。关键在「脾胃能吸收」，先吃够三餐与蛋白，再谈黑色食物，油腻滋腻反会碍胃。'],
+      ['掉发量自查', '连续 2–4 周记录每日掉发大致数量与发缝变化，同时回想 2–3 个月前是否有节食、熬夜、发热、生产、换药或重大压力；把「时间差」告诉医生，比只说「最近掉很多」更有用。']
+    ],
+    eat: [
+      ['黑芝麻', '传统养血润燥，含钙、维E与不饱和脂肪，每天一小勺'], ['黑豆', '植物蛋白与花青素，煮烂入粥更好吸收'],
+      ['核桃', 'ω-3 系脂肪酸与锌，每日 2–3 颗'], ['桑葚', '滋阴养血生津，新鲜或干品煮水均可'],
+      ['瘦牛肉 / 猪瘦肉', '血红素铁与优质蛋白，补铁效率高于植物'], ['菠菜 + 彩椒 / 猕猴桃', '叶酸与维C搭配，帮助植物性铁吸收'],
+      ['鸡蛋', '完全蛋白与B族，每天一颗打底'], ['三文鱼 / 沙丁鱼', 'Omega-3、维D与蛋白，抗炎滋养'],
+      ['牡蛎 / 南瓜子', '锌的优质来源，参与毛囊代谢与修复'], ['山药 / 大枣', '健脾养胃，让营养真正吸收得进去']
+    ],
+    avoid: [
+      ['极端节食与断碳', '能量与蛋白不足时，身体会优先「保命」而停掉头发'], ['高糖奶茶与油炸', '血糖波动、炎症与皮脂负担都不友好'],
+      ['长期熬夜', '修复激素与生长节律被打乱'], ['自行大剂量补铁 / 生物素', '先查铁蛋白等指标；过量补充剂有风险，生物素还会干扰部分化验'],
+      ['何首乌等偏方', '存在肝损伤风险，非食药同源之品请勿自行服用']
+    ],
+    recipeId: 'sesame-blackbean-paste',
+    lifestyle: [
+      '先保证「每餐有蛋白」：蛋、奶、鱼、肉、豆制品轮换，别只吃主食和青菜。',
+      '洗护温和，避免频繁烫染、紧扎高马尾与长时间牵拉；头皮发红瘙痒先停换洗护产品。',
+      '把睡眠与减压当成治疗计划的一部分，压力型休止期脱发恢复需要耐心，通常要等 3–6 个月。',
+      '若正在服药（如维A酸类、抗凝药、部分抗抑郁药）后开始掉发，请与处方医生沟通，不要自行停药。'
+    ],
+    doctor: '短期内大量脱发、斑片状秃斑、头皮红肿疼痛或瘙痒、发际线明显后移、头发变细伴月经紊乱或乏力怕冷，请到皮肤科就诊；必要时加查血常规、铁蛋白、TSH、维生素D与性激素。'
+  },
+  {
+    id: 'mood', icon: 'wind', title: '情绪不稳定 · 易怒想哭',
+    subtitle: '一点小事就绷不住，不是「矫情」，是身心都在超载',
+    tags: ['疏肝理气', '安神', '稳血糖', '镁与B族'],
+    badge: '情绪照顾',
+    intro: '明明没发生什么大事，却突然想哭、莫名烦躁，或一会儿亢奋一会儿低落。情绪起伏往往不是单一原因：睡眠债、长期压力、三餐不规律带来的血糖波动、经前与围绝经期激素变化、甲状腺异常、过量咖啡因与酒精，都会把「情绪阈值」压低。',
+    important: '情绪波动是身心信号，不是性格缺陷。但如果低落、焦虑或易怒持续两周以上、明显影响工作与关系，或出现兴趣减退、自伤念头，请到精神心理科评估；食养与花茶只能温和配合，不能替代心理治疗或规范用药，正在服药者切勿自行停药。',
+    why: [
+      ['现代视角', '长期压力使 HPA 轴持续激活、皮质醇紊乱，直接影响睡眠与情绪；漏餐或高糖饮食造成血糖过山车，容易心慌手抖、莫名发火；镁、B6、B12、Omega-3 与维生素D 不足也与情绪调节相关。经前综合征（PMS/PMDD）与围绝经期激素波动，同样会让情绪像坐过山车。'],
+      ['药膳视角', '传统多从「肝主疏泄」切入：肝气郁结则胸闷叹气、情志不舒，郁久化火则急躁易怒、口干头胀，心脾两虚则多思易倦、睡不踏实。日常食养以理气解郁、清润安神、健脾稳中为要，常用玫瑰、陈皮、佛手、金柑、百合、莲子、酸枣仁、小米，贵在温和持续，不追求「一味猛药」。'],
+      ['情绪与身体对照', '记录 2 周「情绪 + 睡眠时长 + 经期阶段 + 咖啡/酒精 + 三餐时间」，常常能看出自己的触发规律；这份记录带给医生看，也很有价值。']
+    ],
+    eat: [
+      ['小米', '温软稳胃，晚餐一碗让身心都慢下来'], ['燕麦', '复合碳水缓释能量，减少血糖起伏带来的心慌'],
+      ['香蕉', 'B6、镁与钾，情绪紧绷时的温柔加餐'], ['菠菜', '叶酸、镁与B6，焯水后入汤或凉拌'],
+      ['核桃 / 腰果', '镁、B6与好脂肪，原味一小把'], ['三文鱼', 'Omega-3 与维D，支持神经与情绪稳态'],
+      ['玫瑰花', '芳香疏解，闷住时泡一杯闻香'], ['佛手 / 陈皮', '理气和胃，胸胁胀闷、没胃口时更合适'],
+      ['百合 / 莲子', '清润宁心，烦躁难眠时煮羹'], ['金柑', '酸甜理气，剧里那枚让人安静的小果子'],
+      ['温牛奶', '色氨酸与温热感，睡前小杯']
+    ],
+    avoid: [
+      ['酒精「解压」', '短暂麻痹后是更浅的睡眠与更敏感的神经'], ['过量咖啡因', '下午之后尽量停，敏感者减到每日一杯以内'],
+      ['高糖零食续命', '甜完更崩，情绪跟着血糖晃'], ['跳过正餐', '空腹是易怒与心慌最容易被忽略的诱因'],
+      ['过度辛辣刺激', '加重燥热与睡眠不安']
+    ],
+    recipeId: 'rose-fohand-tea',
+    lifestyle: [
+      '情绪涌上来时先做 6 轮「吸 4 秒、呼 6 秒」，呼气比吸气长，副交感才有机会接管。',
+      '把三餐与睡眠固定住，是稳住情绪最朴素的地基；千万别用「不吃饭」换效率。',
+      '每周保留 2–3 次中等强度运动，但情绪已透支时优先散步与拉伸，不再加码。',
+      '允许自己向信任的人或专业人士求助，说出来本身就是一种疏解。'
+    ],
+    doctor: '情绪低落或易怒持续 ≥2 周、影响工作学习或人际关系、出现惊恐发作、自伤念头，或伴明显心悸手抖、怕热消瘦、产后情绪剧烈波动，请到精神心理科 / 内分泌科评估（必要时查甲状腺功能与激素）。'
+  },
+  {
+    id: 'menopause', icon: 'sun', title: '更年期 · 围绝经期',
+    subtitle: '潮热、盗汗、睡不好、心慌，身体正在慢慢换挡',
+    tags: ['护骨', '钙与维D', '优质蛋白', '大豆异黄酮'],
+    badge: '45–55 岁常见',
+    intro: '更年期不是某一天突然开始：绝经前数年卵巢功能逐渐波动，医学上称「围绝经期」，常见月经变乱、阵发性潮热盗汗、夜间醒来、心悸、情绪起伏、阴道干涩、皮肤变干，以及骨量流失悄悄加速。它属于自然的生命阶段，但不等于「只能忍着」。',
+    important: '更年期症状是可以科学管理的。妇科 / 更年期门诊会结合症状、骨密度、血脂、乳腺与子宫内膜情况，评估激素补充治疗（MHT）或非激素方案的获益与风险；尤其绝经后出血、经量骤增或月经紊乱，必须先排查子宫内膜病变，不要自行服用「调经保健品」或高剂量植物雌激素。',
+    why: [
+      ['现代视角', '雌激素波动与下降会影响下丘脑体温调节中枢（潮热盗汗）、睡眠结构、骨代谢（破骨细胞活跃、骨量加速流失）、血脂分布与泌尿生殖道黏膜。日常重点：每日钙约 1000–1200mg（优先食物）、充足维D、每餐优质蛋白、每周 2–3 次抗阻训练 + 有氧、控盐控糖戒烟限酒；适量豆制品中的大豆异黄酮是温和的膳食补充，不等同于激素药。'],
+      ['药膳视角', '传统多归于「天癸渐竭、肝肾阴虚、冲任亏虚」，也常兼脾虚或肝郁。食养宜滋阴养血、柔肝安神、健脾和胃：山药、百合、银耳、桑葚、黑芝麻、枸杞、莲子、豆制品都是温和底子；不必盲目温燥大补（如大量羊肉、桂圆、人参），以免加重潮热心烦。'],
+      ['潮热小记录', '记下潮热发生的时间、诱因（热饮、辛辣、酒精、咖啡、情绪、室温）与持续时长，复诊时告诉医生，也方便自己调整衣着与饮食。']
+    ],
+    eat: [
+      ['豆腐 / 无糖豆浆 / 纳豆', '优质植物蛋白与适量大豆异黄酮，日常温和'], ['低脂牛奶 / 无糖酸奶', '钙与蛋白，护骨基础；乳糖不耐可选酸奶或强化豆奶'],
+      ['深绿叶菜（芥蓝、小松菜、菠菜）', '钙、镁、叶酸与维生素K'], ['三文鱼 / 沙丁鱼', '维D与Omega-3，兼顾骨骼与心血管'],
+      ['黑芝麻', '钙、维E与润燥，磨糊更易吸收'], ['核桃 / 亚麻籽', '好脂肪与木脂素，控量一小把'],
+      ['山药', '平补脾肺肾，不燥不腻'], ['百合 / 银耳', '滋阴润燥，夜间潮热心烦时煮羹'],
+      ['桑葚', '滋阴养血生津，酸甜不腻'], ['燕麦 / 全谷物', '稳血糖、护心血管与肠道']
+    ],
+    avoid: [
+      ['酒精与过量咖啡因', '容易诱发潮热、盗汗与夜间醒来'], ['辛辣热汤、滚烫饮品', '不是不能吃，而是观察自己是否一动就脸红出汗'],
+      ['高盐腌制与甜饮', '加重水肿、血压与骨钙负担'], ['盲目「补雌激素」保健品', '成分不明，有血栓或激素敏感肿瘤风险'],
+      ['一味温燥大补', '口干、潮热、口疮时尤其不合适']
+    ],
+    recipeId: 'soy-sesame-yam',
+    lifestyle: [
+      '分层穿衣、随身带温水与一小把坚果，潮热来时慢慢深呼吸，别硬扛着闷热。',
+      '每周 2–3 次抗阻训练（深蹲、弹力带、靠墙俯卧撑）配合快走，是最实在的「护骨处方」。',
+      '固定睡眠时段，卧室稍微凉一点；睡前少看让人紧绷的内容。',
+      '定期做骨密度、血压血脂、乳腺与妇科检查；和伴侣、家人聊聊这个阶段，不必独自硬撑。'
+    ],
+    doctor: '绝经后任何阴道出血、经量骤然增多或经期明显紊乱、潮热盗汗严重影响睡眠工作、反复心悸、骨密度明显下降或情绪低落，请到妇科 / 更年期门诊；有乳腺癌、血栓病史或不明原因阴道出血者，激素治疗务必由专科医生评估。'
+  },
+  {
+    id: 'overtraining', icon: 'flame', title: '运动过量 · 越练越累',
+    subtitle: '练得越多反而睡不沉、状态往下掉，身体需要的是恢复',
+    tags: ['补回能量', '碳水 + 蛋白', '电解质', '主动休息'],
+    badge: '恢复比加量重要',
+    intro: '运动本身很好，但当训练量或强度涨得太快，又吃不够、睡不足时，可能出现持续疲惫、成绩停滞甚至下滑、静息心率升高、睡眠变浅、易怒、食欲改变、反复小伤，女性还可能月经推迟甚至停经。这不是「不够自律」，而是恢复没跟上。',
+    important: '女性出现月经停止或明显稀少、反复应力性损伤、头晕心悸、持续失眠或体重快速下降，要警惕「相对能量不足（RED-S）」与过度训练综合征：低能量可用性会影响骨密度、免疫与生育功能，需要运动医学科 / 内分泌科 / 妇科共同评估。食养的原则是「吃回消耗」，不是靠补剂硬顶，更不能用极端节食配合高强度训练。',
+    why: [
+      ['现代视角', '高强度训练消耗肌糖原、造成肌肉微损伤，修复需要碳水与蛋白质；大量出汗会带走钠、钾、镁与水分。若长期「摄入 < 消耗」，下丘脑—垂体—性腺轴会被抑制，女性雌激素下降、月经紊乱，骨形成也受影响。恢复不足时交感神经持续偏亢，于是越累越兴奋、越兴奋越睡不好。'],
+      ['药膳视角', '传统讲「劳则气耗」「肝主筋、脾主肌肉」，运动后宜益气养阴、健脾生津、柔肝舒筋：山药、大枣、莲子、百合、小米、银耳、生姜搭配瘦肉、鸡蛋与谷薯，温软好消化。练后别立刻冰镇猛灌或吃油腻大补，先补水、再吃一顿踏实的饭。'],
+      ['恢复红绿灯', '绿灯：练后精神清爽、睡眠好、心率平稳；黄灯：连续 2–3 天疲惫、睡眠质量下降、肌肉酸痛不退，应减量；红灯：静息心率持续比平时高 5–10 次/分、月经异常、反复受伤，请停训评估。']
+    ],
+    eat: [
+      ['米饭 / 燕麦 / 红薯', '练后补回肌糖原，别把主食当敌人'], ['鸡蛋 / 牛奶 / 无糖酸奶', '优质蛋白与钙，肌肉修复与骨骼基础'],
+      ['鸡胸 / 鱼 / 瘦牛肉', '完全蛋白与铁、B12，按体重每公斤约 1.2–1.6g/日更稳妥'], ['豆腐 / 豆浆', '植物蛋白与恢复期轻负担加餐'],
+      ['香蕉 / 土豆', '钾与易消化碳水，训练前后都友好'], ['深绿叶菜', '镁、钾与叶酸，帮助神经肌肉放松'],
+      ['樱桃 / 蓝莓 / 番茄', '花青素与多酚，应对运动后氧化压力'], ['山药 / 大枣 / 小米', '温软养脾胃，长距离或大强度后的一碗热粥'],
+      ['原味坚果', '镁与好脂肪，运动后加餐一小把'], ['淡盐温水 / 电解质水', '大量出汗或超过 1 小时训练时补钠钾，别只猛灌白水']
+    ],
+    avoid: [
+      ['练后长时间空腹', '肌肉修复缺原料，还更容易掉肌肉与免疫力'], ['只喝白水不补电解质', '大量出汗时可能稀释血钠，引起乏力头晕'],
+      ['把高糖运动饮料当日常水', '非长时间训练其实不需要那么多糖'], ['睡前高强度冲刺', '核心体温与交感兴奋难降，深睡被打断'],
+      ['用酒精「放松」或安眠药硬压兴奋', '影响肌肉修复与睡眠质量']
+    ],
+    recipeId: 'recovery-beef-porridge',
+    lifestyle: [
+      '训练量每 1–2 周增幅尽量不超过约 10%，每周安排 1–2 天主动恢复（散步、拉伸、瑜伽）。',
+      '练后 30–60 分钟内吃一顿「碳水 + 蛋白」：如香蕉配酸奶、米饭配鱼、山药牛肉粥。',
+      '睡眠 7–9 小时是训练计划的一部分；早晨测一测静息心率，比只看配速更诚实。',
+      '女性请留意月经周期变化：连续 3 个周期推迟或停经，不是「练得狠」的勋章。'
+    ],
+    doctor: '月经停止 ≥3 个周期、疲劳持续超过 2 周且休息不缓解、反复应力性骨折或关节伤、静息心率持续升高、伴头晕心悸胸闷或体重快速下降，请到运动医学科 / 内分泌科 / 妇科就诊。'
+  },
+  {
+    id: 'daytime-sleepy', icon: 'moon', title: '白天嗜睡 · 总也睡不醒',
+    subtitle: '明明睡了够久，白天还是像被按了静音键',
+    tags: ['先分「睡不够」与「睡不好」', '早餐蛋白', '稳血糖', '查打鼾'],
+    intro: '白天犯困有两种很不同的底子：一种是夜里根本没睡够或睡眠质量差（入睡晚、夜醒、打鼾憋醒），另一种是睡够了时间却依然困倦，常和餐后血糖大幅波动、缺铁、甲状腺功能减退、维生素D不足、缺乏光照与长期久坐有关。',
+    important: '如果睡够 7–8 小时仍几乎每天白天难以保持清醒、影响开车或工作，尤其伴响亮打鼾、夜间憋醒、晨起头痛、白天突然「断电」式入睡，请到睡眠门诊 / 呼吸科评估睡眠呼吸暂停；也建议查血常规、铁蛋白、甲功与维D。嗜睡不是靠浓咖啡硬撑就能解决的事。',
+    why: [
+      ['现代视角', '睡眠时长与睡眠结构（深睡、REM）都影响清醒度；睡眠呼吸暂停会让整夜反复微觉醒，第二天再困也补不回来。精制碳水早餐 → 血糖骤升骤降，则容易在上午 10 点或午后「饭气攻心」。铁、B12、维D不足与甲减也会让人昏沉。'],
+      ['药膳视角', '传统多从「脾虚湿困」「阳气不升」看：清阳不升则头重如裹、倦怠嗜睡。食养宜健脾升清、温软有节，早餐有一碗温热谷粥配蛋白，少甜腻、少冰凉，常用山药、小米、燕麦、生姜、大枣、陈皮、茯苓；不必用浓茶咖啡强提阳气。'],
+      ['咖啡因小账本', '咖啡因半衰期约 5–6 小时，建议睡前 8 小时停饮；起床后先晒 10–15 分钟自然光、喝温水，往往比第二杯咖啡更能把生物钟「叫醒」。']
+    ],
+    eat: [
+      ['鸡蛋 / 温牛奶 / 无糖豆浆', '早餐配足蛋白，上午血糖更平稳'], ['燕麦 / 糙米', '低升糖复合碳水，缓慢释放能量'],
+      ['山药 / 小米', '温软健脾，早上胃也容易接受'], ['生姜 / 陈皮', '少量入粥或泡水，醒脾升清'],
+      ['菠菜 / 瘦牛肉', '铁与B12，排查缺铁后的日常底料'], ['三文鱼 / 蛋黄 / 晒干香菇', '维D来源，配合户外日照'],
+      ['深绿叶菜', '镁与叶酸，神经肌肉的温和支撑'], ['坚果一小把', '好脂肪与镁，上午加餐替代甜点'],
+      ['淡温水', '脱水本身就会让人昏沉，起床先补水']
+    ],
+    avoid: [
+      ['高糖早餐与甜饮', '血糖过山车是上午犯困最常见的推手'], ['下午后咖啡浓茶', '当下提神，夜里欠账，第二天更困'],
+      ['酒精助眠', '破坏后半夜睡眠结构'], ['午餐吃到过饱', '血液集中于消化，午后更难清醒'],
+      ['靠「再赖 20 分钟」补觉', '打乱节律，醒后反而更沉']
+    ],
+    recipeId: 'brown-rice-yam-porridge',
+    lifestyle: [
+      '固定起床时间（包括周末），起床后立刻拉开窗帘或到窗边晒 10 分钟光。',
+      '早餐尽量在起床后 1 小时内吃，且一定带蛋白质；午餐七分饱。',
+      '午后困意来袭时，起身走 5 分钟或做几次深呼吸，比硬扛或灌咖啡更管用。',
+      '记录两周「上床时间 / 夜醒 / 打鼾 / 白天困意 1–10 分」，就诊时带给医生。'
+    ],
+    doctor: '睡足仍每日嗜睡、开车或操作时难以保持清醒、伴响亮打鼾与夜间憋醒、晨起头痛、情绪明显低落或体重骤变，请到睡眠门诊 / 呼吸科 / 内分泌科检查。'
+  },
+  {
+    id: 'listless', icon: 'sun', title: '萎靡不振 · 提不起劲',
+    subtitle: '不是累到崩溃，只是整个人蔫蔫的、什么都提不起兴致',
+    tags: ['温养脾胃', '蛋白与铁', '维D与光照', '小步启动'],
+    intro: '这种状态常像电量长期停在 15%：不想说话、动作慢、对喜欢的事也淡淡的，连洗个澡都要鼓起勇气。它和「忙到透支」不同，更像身体与心力的整体低潮，有时出现在病后、长期节食、换季、冬季日照变少，或一段漫长的压抑之后。',
+    important: '如果「提不起劲」持续两周以上、兴趣与愉悦感明显减退，或伴随睡眠和食欲的大幅改变，请不要只当作「懒」或「体质虚」，建议到全科 / 精神心理科做一次评估，并查血常规、铁蛋白、甲功与维D。食养能托住身体底子，不能替代对抑郁或内分泌问题的诊治。',
+    why: [
+      ['现代视角', '长期能量摄入不足、蛋白质或铁/B12/维D缺乏、甲状腺功能减退、慢性炎症、冬季光照减少与活动量下降，都会让「动力系统」低转速运转。行为上越不动越没劲，形成低能量循环，需要从「吃够 + 晒光 + 极小活动量」三个口子慢慢撬开。'],
+      ['药膳视角', '传统讲「脾胃为气血生化之源」「阳气者，精则养神」，萎靡多从气虚、阳虚或脾虚湿困入手，宜温平易消化、少生冷、不猛补：小米、山药、大枣、莲子、生姜、龙眼肉、鸡肉、鲫鱼，先让胃口回来，再谈滋养。'],
+      ['病后调养', '发热、手术或一场大病后的 2–4 周乏力萎靡很常见，饮食宜软烂、少量多餐，蛋白质要跟上；若持续加重或伴低热、关节痛、明显消瘦，请复诊排查。']
+    ],
+    eat: [
+      ['小米 / 粳米粥', '最不费力的温热打底，胃口差也吃得下'], ['山药', '平补脾胃，久吃也不燥'],
+      ['大枣 / 桂圆（少量）', '甘温养血安神，配粥或煮水'], ['生姜 2 片', '晨起温中，把「寒蔫」慢慢烘暖'],
+      ['鸡蛋 / 鸡肉 / 鱼', '优质蛋白，身体修复与精力的原料'], ['瘦牛肉 / 菠菜', '铁与B12，尤其适合节食后或女性'],
+      ['三文鱼 / 蛋黄 / 晒干香菇', '维D与Omega-3，冬季尤其要顾及'], ['莲子 / 芡实', '健脾固摄，煮粥软糯好消化'],
+      ['温热汤水', '比冰饮更省脾胃力气']
+    ],
+    avoid: [
+      ['靠甜食咖啡硬撑', '短暂抬升后是更深的低落'], ['生冷沙拉当正餐', '脾胃再受一层负担'],
+      ['跳过早餐', '上午本就低电量，空腹更没劲'], ['强迫自己「立刻振作」', '自责会消耗更多心力'],
+      ['大鱼大肉猛补', '胃口没回来时反而更困更胀']
+    ],
+    recipeId: 'yam-lotus-chicken',
+    lifestyle: [
+      '把目标缩到「今天只做一件很小的事」：晒 10 分钟太阳、洗个碗、下楼走 5 分钟，完成就算数。',
+      '三餐先规律起来，晚餐吃热、吃软，给身体一个稳定的节奏。',
+      '白天开窗见光，傍晚适度散步；不必一上来就立下「每天运动一小时」的目标。',
+      '允许自己告诉亲近的人「我最近状态不好」，被接住也是恢复的一部分。'
+    ],
+    doctor: '萎靡持续 ≥2 周、兴趣或愉悦感明显下降、伴失眠或嗜睡、食欲体重明显变化、自责无望感或自伤念头，请到精神心理科评估；若伴怕冷、便秘、脱发、月经紊乱或低热关节痛，请查甲功与风湿免疫相关指标。'
+  },
+  {
+    id: 'sluggish', icon: 'pot', title: '疏懒 · 什么都不想动',
+    subtitle: '脑子不闹，身体却像浸在温水里，懒得抬手',
+    tags: ['健脾化湿', '少甜少油', '温软轻食', '五分钟起步'],
+    badge: '湿困与低代谢',
+    intro: '「疏懒」既可能是久坐、天气闷湿、作息松散带来的身体惯性，也可能是脾胃运化跟不上、湿气困住四肢时的信号：头重、身体沉、饭后更不想动、舌苔厚腻、大便黏滞。它和「想做却做不动」的疲惫不同，更像「启动钮」生锈了。',
+    important: '如果疏懒伴随明显情绪低落、兴趣减退或持续乏力，需一并考虑抑郁、甲减、贫血与睡眠问题，不要全部归因于「湿气」而只喝祛湿茶。薏苡仁偏凉，孕妇慎用；长期单靠红豆薏米水并不能替代规律饮食与活动。',
+    why: [
+      ['现代视角', '久坐会让肌肉泵与代谢放缓，餐后高糖高油又加重困倦与炎症；夏日高湿、空调环境与饮水不足也会让人发沉。最有效的「启动」往往不是意志力，而是极低门槛的身体活动 + 稳定三餐 + 足够饮水。'],
+      ['药膳视角', '中医讲「脾主四肢」「湿性重着」，四肢困懒、头重如裹多从健脾运湿、温通阳气入手：山药、茯苓、白扁豆、陈皮、炒薏米、生姜、南瓜、芡实，烹调宜蒸煮炖、温热清淡，少甜腻、少冰饮。'],
+      ['与「萎靡」的分别', '萎靡更偏「心力与兴致低、整个人蔫」，疏懒更偏「沉重、黏滞、启动困难」；前者重在温养与光照，后者重在健脾化湿与轻活动，两者也常同时出现。']
+    ],
+    eat: [
+      ['山药', '健脾不腻，日日可食的底子'], ['陈皮', '理气醒脾，煮水温热喝，饭菜也增香'],
+      ['茯苓 / 炒薏米', '健脾渗湿，炒薏米寒性更缓'], ['白扁豆', '化湿和中，务必彻底煮熟'],
+      ['南瓜 / 小米', '甘温软糯，给脾胃减负'], ['生姜 2 片', '晨起温中，别在夜里吃'],
+      ['冬瓜 / 丝瓜', '清利不腻，闷湿天煮汤'], ['芡实 / 莲子', '健脾固摄，少量煮粥'],
+      ['温白开水', '少喝甜饮，水喝够反而不易发沉']
+    ],
+    avoid: [
+      ['奶茶、蛋糕与含糖饮料', '甘能助湿，越吃越黏越困'], ['冰镇水果与冷饮', '脾阳受困，四肢更沉'],
+      ['重油外卖与夜宵', '消化负担重，第二天起不来'], ['一坐一整天', '越不动越不想动，循环会锁死'],
+      ['把祛湿茶当水猛灌', '体质偏寒或孕妇尤其要谨慎']
+    ],
+    recipeId: 'chenpi-fuling-soup',
+    lifestyle: [
+      '设一个「五分钟启动」：先站起来倒杯温水、开窗或换双鞋，动起来之后往往就没那么懒了。',
+      '每坐 45–60 分钟起身走 3–5 分钟，饭后散步 10 分钟比午后咖啡更解沉。',
+      '把房间收拾出一小块清爽的桌面，环境松了，身体也更容易跟着松开。',
+      '闷湿天选温热清淡的饭菜，衣服与被子保持干爽。'
+    ],
+    doctor: '疏懒伴持续情绪低落、兴趣丧失、体重明显变化、自责或自伤念头，或伴长期低热、关节痛、明显浮肿、月经紊乱，请到全科 / 精神心理科 / 风湿免疫科评估。'
+  },
+  {
+    id: 'sensitivity', icon: 'wind', title: '敏感 · 易受惊、容易过载',
+    subtitle: '声音、光线、别人的一句话，都比别人多响一点',
+    tags: ['安神定志', '镁与B族', '减少刺激', '不是缺点'],
+    badge: '高敏感与神经易激惹',
+    intro: '有人天生神经系统对刺激加工得更细：灯光、噪音、人群、语气变化、织物触感，都会被更认真地登记，容易受惊、容易累、需要更多独处恢复。这本身是一种气质特质，不是病；但如果「最近突然变得格外敏感、一点就炸或动不动想哭」，则常与睡眠不足、长期压力、咖啡因、经前/围绝经期激素变化或甲状腺功能异常有关。',
+    important: '高敏感特质不需要被「治好」，需要的是更友好的环境与边界。但若是短期内突然出现的敏感易激惹，伴心慌手抖、怕热多汗、体重下降、失眠或情绪低落，请查甲状腺功能并到精神心理科评估；这不是「想太多」，也不必靠硬扛。',
+    why: [
+      ['现代视角', '感觉处理敏感度与神经系统唤醒水平有关；睡眠不足、长期应激、过量咖啡因与酒精会让唤醒阈值变低，于是「一点就过载」。镁、B6、Omega-3 与规律进食支持神经稳定；减少同时涌入的刺激，比事后补救更有效。'],
+      ['药膳视角', '传统多从「心神不宁」「肝气不舒」「阴虚火旺」看，食养重在养心安神、清润平肝、少刺激：小米、莲子、百合、酸枣仁、龙眼肉、温牛奶、金柑、玫瑰、合欢花，温热、清淡、规律，避开浓茶烈酒与过辣。'],
+      ['与「情绪不稳定」的分别', '情绪不稳定重在情绪起伏与爆发，敏感重在「输入阈值低、容易被刺激淹没」；前者学疏解，后者除了食养，更需要主动降低环境负荷与留出恢复时间。']
+    ],
+    eat: [
+      ['小米', '温和养胃安神，晚餐一碗很稳'], ['莲子 / 百合', '清润宁心，煮羹或入粥'],
+      ['酸枣仁', '传统安神，少量煮水，睡前 1 小时温饮'], ['温牛奶', '色氨酸与温热感，睡前小杯'],
+      ['香蕉 / 燕麦', 'B6、镁与稳定碳水，减少心慌感'], ['菠菜', '叶酸与镁，焯水后食用'],
+      ['核桃 / 腰果 / 南瓜子', '镁与好脂肪，原味一小把'], ['三文鱼', 'Omega-3 与维D，神经稳态的底子'],
+      ['合欢花 / 玫瑰', '解郁安神的温和代用茶，香气舒缓'], ['金柑', '酸甜理气，安静地含一片']
+    ],
+    avoid: [
+      ['浓咖啡与能量饮料', '直接抬高神经唤醒水平，更容易受惊'], ['酒精', '麻痹之后是更浅的睡眠与更敏感的次日'],
+      ['过辣与重口味夜宵', '刺激肠胃与睡眠'], ['同时开多个屏幕与消息提醒', '输入过载比「性格」更常是元凶'],
+      ['强行挤满社交行程', '敏感的人需要更多独处充电，这不是退缩']
+    ],
+    recipeId: 'hehuan-rose-tea',
+    lifestyle: [
+      '给自己设「低刺激时段」：回家后先关掉消息提醒、调暗灯光、换舒服的衣服，静坐 10 分钟。',
+      '日程之间留白，连续高强度社交后安排一段独处恢复，不把「需要安静」当成浪费时间。',
+      '把感受说清楚：「这里有点吵，我坐靠窗可以吗？」温和的边界比忍耐更省力。',
+      '规律睡眠与三餐，是对神经系统最基础的体贴。'
+    ],
+    doctor: '突然变得明显敏感易激惹，伴持续失眠、心慌手抖、怕热消瘦、情绪低落或惊恐发作，请到内分泌科（查甲功）与精神心理科评估；敏感特质本身若未影响生活，无需用药或「矫正」。'
+  },
+  {
+    id: 'brain-fog', icon: 'sparkle', title: '脑雾 · 想不清、记不住',
+    subtitle: '像隔着一层毛玻璃看世界，话到嘴边忽然没了',
+    tags: ['稳血糖', 'B族与Omega-3', '补水', '规律用脑'],
+    intro: '脑雾不是一种独立疾病，而是描述性的状态：注意力涣散、回忆词句变慢、读同一段话要读三遍、决策变费劲。它常在睡眠不足、压力过载、长时间盯屏、漏餐或血糖大幅波动后出现，也可见于缺铁、B12/维D不足、甲减、脱水，或感染恢复期。',
+    important: '如果脑雾突然出现且伴剧烈头痛、言语不清、单侧无力、意识混乱或发热，请立即就医排除急性神经系统问题；若持续数周以上、明显影响生活，建议到全科 / 神经内科查血常规、铁蛋白、B12、维D、甲功与血糖，别只靠「补脑保健品」。',
+    why: [
+      ['现代视角', '大脑高度依赖稳定供能与睡眠清除代谢废物；高糖餐饮后的血糖波动、脱水、久坐缺氧、多任务切换与睡眠债，都会让认知像「掉帧」。缺铁、B12、维D与甲状腺异常则是可查可纠的常见生理原因。'],
+      ['药膳视角', '传统多归「心脾两虚」「痰湿蒙窍」「肝肾不足」，食养讲「五谷为养」，以温和稳中、健脾化湿、养血宁心为主：燕麦、糙米、山药、茯苓、莲子、核桃、黑芝麻、深海鱼、鸡蛋、深绿叶菜，忌过甜过油与暴饮暴食。'],
+      ['用脑节律', '把最需要专注的事放在起床后 2–4 小时，45 分钟一段、起身活动 5 分钟；一次只做一件事，比「同时开八个标签」更省脑。']
+    ],
+    eat: [
+      ['燕麦 / 糙米', '低升糖主食，给大脑平稳供能'], ['鸡蛋', '胆碱与B12，早餐的清晰打底'],
+      ['三文鱼 / 沙丁鱼', 'DHA 与EPA，神经系统结构支持'], ['核桃 / 亚麻籽', 'α-亚麻酸与维E，一小把即可'],
+      ['菠菜 / 深绿叶菜', '叶酸、镁与叶黄素'], ['瘦牛肉 / 贝类', '铁、B12与锌，尤其适合素食者以外人群排查缺乏'],
+      ['山药 / 茯苓', '健脾化湿，饭后不昏沉'], ['蓝莓', '花青素，作为加餐替代甜点'],
+      ['温水', '轻度脱水就会影响注意力，桌上常备一杯']
+    ],
+    avoid: [
+      ['精制糖与含糖饮料', '醒得快、掉得也快，脑雾更明显'], ['长时间空腹后暴食', '血糖大起大落'],
+      ['熬夜与碎片化睡眠', '记忆巩固主要在夜里完成'], ['多任务并行与无休止通知', '切换成本比想象中高得多'],
+      ['盲目「补脑」高剂量补充剂', '先查指标，缺什么补什么']
+    ],
+    recipeId: 'buckwheat-chicken-noodles',
+    lifestyle: [
+      '晨起晒光 + 吃一顿带蛋白的早餐，给一天定一个平稳的起点。',
+      '番茄钟 45 + 5：一段专注后起身走动、看远处、喝几口温水。',
+      '把待办写成 3 件「今天最重要」，减少大脑反复后台运转。',
+      '每周 2–3 次快走或中等强度运动，促进脑血流与睡眠深度。'
+    ],
+    doctor: '突发脑雾伴剧烈头痛、言语含糊、肢体无力麻木、意识改变或发热，请立即急诊；持续数周或伴明显记忆下降、情绪变化、体重改变，请到神经内科 / 全科检查血常规、B12、铁蛋白、维D、甲功与血糖。'
+  }
+];
+
+window.YS.rhythm = [
+  { time: '07:00', title: '醒来 · 一杯温水', text: '不急着看消息。先喝几口温水，拉开窗帘，让身体慢慢知道「天亮了」。', tag: '起' },
+  { time: '08:00', title: '早餐 · 温热有谷', text: '一碗小米粥、一颗蛋、一点蔬菜。早餐不必丰盛，但要热、要踏实。', tag: '食' },
+  { time: '10:30', title: '上午 · 一小杯茶', text: '玫瑰陈皮、姜枣或 simply 温水。给忙碌的间隙留一个香气。', tag: '歇' },
+  { time: '12:30', title: '午餐 · 好好坐下吃', text: '一主食、一蛋白、两样蔬菜。哪怕只有二十分钟，也离开屏幕好好吃。', tag: '食' },
+  { time: '15:00', title: '午后 · 允许发呆', text: '困了就靠一会儿，或者起身走五分钟。休息不是偷懒，是给身体续电。', tag: '养' },
+  { time: '18:30', title: '晚餐 · 七分饱、软一点', text: '热汤配时蔬，少油少刺激。让肠胃在入夜前可以安心收工。', tag: '食' },
+  { time: '21:30', title: '睡前 · 放下与泡脚', text: '灯调暗，泡脚十分钟，拉伸肩颈。今天已经做得够多了。', tag: '眠' }
+];
+
+window.YS.quotes = [
+  '饿了就吃，困了就睡。幸福有时候就这么简单。',
+  '不用和过去的自己比，把身体慢慢养回来，就已经很好了。',
+  '不急着抵达山顶，半山腰的歪脖子树也值得看一眼。',
+  '药膳不是拿来治病的魔法，是让日子舒服一点点的心意。',
+  '今天吃一碗热粥，就算好好照顾过自己了。',
+  '一天二十四小时，全都还给自己，这份喜悦慢慢就来了。'
+];
+
+/* 药食同源图鉴与汤方食谱数据 */
+window.YS = window.YS || {};
+
+window.YS.categories = ['谷豆', '蔬菜', '果品', '根茎', '花草茶', '蛋白坚果', '调味香辛'];
+
+window.YS.ingredients = [
+  { name: '小米', cat: '谷豆', nature: '甘、咸，凉（煮后平和）', meridian: '脾、胃、肾', effect: '健脾和胃、安神助眠', nutrition: '富含B族维生素与色氨酸，温和好消化', seasons: ['autumn','winter','spring'], for: ['stress','sleep','fatigue','spleen'], how: '煮粥，晚餐一小碗最舒服', caution: '胃寒者趁热吃，别放凉再食' },
+  { name: '粳米', cat: '谷豆', nature: '甘，平', meridian: '脾、胃', effect: '补中益气、养胃生津', nutrition: '温和碳水，病后与胃口差时的基础主食', seasons: ['all'], for: ['fatigue','spleen','gut'], how: '白粥、软饭、米汤', caution: '控糖人群注意份量，可搭配杂粮' },
+  { name: '燕麦', cat: '谷豆', nature: '甘，平', meridian: '脾、胃', effect: '益脾养胃、润肠', nutrition: 'β-葡聚糖与可溶性纤维，饱腹稳血糖', seasons: ['all'], for: ['stress','prolactin','gut','fatigue'], how: '煮粥或隔夜燕麦，温热更好', caution: '麸质敏感者选无麸质燕麦' },
+  { name: '薏苡仁', cat: '谷豆', nature: '甘、淡，凉（炒后偏平）', meridian: '脾、胃、肺', effect: '健脾渗湿、舒筋除痹', nutrition: '膳食纤维与多种B族', seasons: ['summer','late-summer'], for: ['spleen'], how: '炒薏米煮粥、配赤小豆煲汤', caution: '孕妇慎用；脾胃虚寒宜炒用且少量' },
+  { name: '赤小豆', cat: '谷豆', nature: '甘、酸，平', meridian: '心、小肠', effect: '利水消肿、健脾祛湿', nutrition: '植物蛋白、钾与纤维丰富', seasons: ['summer','late-summer'], for: ['spleen'], how: '提前浸泡，配薏米或鲤鱼煮汤', caution: '利水偏强，尿频或体虚者不宜多' },
+  { name: '黑豆', cat: '谷豆', nature: '甘，平', meridian: '脾、肾', effect: '补肾益精、养血明目', nutrition: '花青素、植物蛋白与异黄酮', seasons: ['winter','autumn'], for: ['fatigue','cold'], how: '提前泡发，煲汤、煮粥或打豆浆', caution: '易胀气者少量开始，充分煮烂' },
+  { name: '白扁豆', cat: '谷豆', nature: '甘，微温', meridian: '脾、胃', effect: '健脾化湿、和中消暑', nutrition: '植物蛋白与膳食纤维', seasons: ['late-summer','summer'], for: ['spleen'], how: '必须彻底煮熟，入粥或炖汤', caution: '生扁豆有毒，务必煮透' },
+  { name: '山药', cat: '根茎', nature: '甘，平', meridian: '脾、肺、肾', effect: '补脾养胃、生津益肺、补肾涩精', nutrition: '黏液蛋白与淀粉，温和养胃', seasons: ['all'], for: ['fatigue','spleen','prolactin','dry','immunity'], how: '蒸食、煮粥、煲汤，鲜品最佳', caution: '去皮时戴手套防手痒；湿盛胀满者适量' },
+  { name: '莲子', cat: '谷豆', nature: '甘、涩，平', meridian: '脾、肾、心', effect: '养心安神、健脾止泻', nutrition: '淀粉、钾与莲子心生物碱', seasons: ['summer','autumn'], for: ['sleep','stress','fatigue'], how: '去芯煮羹、配百合小米', caution: '便秘者少食；莲子心偏苦寒，脾胃弱者去芯' },
+  { name: '芡实', cat: '谷豆', nature: '甘、涩，平', meridian: '脾、肾', effect: '益肾固精、健脾除湿', nutrition: '淀粉与多种矿物质', seasons: ['late-summer','autumn','winter'], for: ['spleen','fatigue'], how: '配山药、莲子煮粥', caution: '不易消化，一次别多，便秘者慎用' },
+  { name: '茯苓', cat: '根茎', nature: '甘、淡，平', meridian: '心、肺、脾、肾', effect: '健脾渗湿、宁心安神', nutrition: '多糖与膳食纤维，性平和', seasons: ['late-summer','autumn'], for: ['spleen','sleep'], how: '茯苓粉调粥、与山药陈皮煮水', caution: '宜长期少量，不宜一次大量' },
+  { name: '白萝卜', cat: '蔬菜', nature: '辛、甘，凉（熟后平和）', meridian: '肺、胃', effect: '清热生津、下气宽中、化痰', nutrition: '芥子油、维生素C与膳食纤维', seasons: ['winter','autumn'], for: ['immunity','gut'], how: '炖汤、清炒；剧中是薄片生嚼的小灵感', caution: '脾胃虚寒者熟食为宜；服补气类中药期间先咨询医生' },
+  { name: '胡萝卜', cat: '蔬菜', nature: '甘，平', meridian: '脾、肝、肺', effect: '健脾和胃、养肝明目', nutrition: 'β-胡萝卜素（脂溶性，配少许油更好吸收）', seasons: ['all'], for: ['dry'], how: '炖汤、清炒或蒸熟', caution: '一次别过量，以免皮肤暂时发黄' },
+  { name: '冬瓜', cat: '蔬菜', nature: '甘、淡，凉', meridian: '肺、大肠、小肠', effect: '清热利水、消肿生津', nutrition: '高水分、低热量、含钾', seasons: ['summer','late-summer'], for: ['spleen'], how: '连皮煮水或煲汤，清甜不腻', caution: '脾胃虚寒、易腹泻者少食' },
+  { name: '苦瓜', cat: '蔬菜', nature: '苦，寒', meridian: '心、脾、肺', effect: '清热解暑、明目除烦', nutrition: '苦瓜苷与维生素C', seasons: ['summer'], for: ['stress'], how: '焯水后清炒或酿肉，配姜平衡寒性', caution: '脾胃虚寒、孕妇及低血糖者不宜多' },
+  { name: '南瓜', cat: '蔬菜', nature: '甘，温', meridian: '脾、胃', effect: '补中益气、健脾暖胃', nutrition: '果胶与胡萝卜素，软糯饱腹', seasons: ['late-summer','autumn','winter'], for: ['spleen','fatigue'], how: '蒸块、煮粥、煲汤', caution: '控糖者注意总量，替代部分主食' },
+  { name: '菠菜', cat: '蔬菜', nature: '甘，凉', meridian: '肝、胃、大肠', effect: '养血润燥、舒肝明目', nutrition: '叶酸、镁、维生素B6与铁（草酸较高）', seasons: ['spring','autumn'], for: ['stress','prolactin','dry','fatigue'], how: '沸水焯 30 秒去草酸，再凉拌或煮汤', caution: '肾结石人群遵医嘱控制；不宜与高钙同顿大量生食' },
+  { name: '荠菜', cat: '蔬菜', nature: '甘，平', meridian: '肝、脾', effect: '清肝明目、健脾和胃', nutrition: '钙、维生素C与膳食纤维', seasons: ['spring'], for: ['stress'], how: '包饺子、煮羹、清炒', caution: '野生采摘需确认无污染，过敏体质慎尝' },
+  { name: '春笋', cat: '蔬菜', nature: '甘、微寒', meridian: '胃、肺', effect: '清热化痰、利水通便、开胃', nutrition: '高纤维、低脂，鲜味来自氨基酸', seasons: ['spring'], for: ['gut'], how: '务必焯水去涩，煮饭、炖汤或油焖', caution: '草酸与粗纤维多，胃溃疡、结石与过敏者少食' },
+  { name: '莲藕', cat: '根茎', nature: '生寒、熟温，甘', meridian: '心、脾、胃', effect: '生清热生津，熟健脾开胃、养血', nutrition: '淀粉、膳食纤维与维生素C', seasons: ['autumn','winter'], for: ['dry','fatigue'], how: '秋日煲排骨汤粉糯，或清炒脆藕', caution: '脾胃虚寒选熟藕，少生食' },
+  { name: '丝瓜', cat: '蔬菜', nature: '甘，凉', meridian: '肺、肝、胃', effect: '清热化痰、凉血通络', nutrition: '水分足、热量低', seasons: ['summer','late-summer'], for: ['dry'], how: '清炒、煮汤，配鸡蛋或虾皮', caution: '体寒腹泻时少食' },
+  { name: '秋葵', cat: '蔬菜', nature: '甘，寒', meridian: '肾、膀胱', effect: '清热利湿、润燥', nutrition: '黏液多糖与可溶性纤维', seasons: ['summer','late-summer'], for: ['gut','dry'], how: '整根焯水后蘸酱油或入汤', caution: '脾胃虚寒者适量' },
+  { name: '百合', cat: '根茎', nature: '甘，微寒', meridian: '心、肺', effect: '养阴润肺、清心安神', nutrition: '淀粉与多种生物碱', seasons: ['autumn','summer'], for: ['sleep','stress','dry'], how: '干百合泡发，配银耳雪梨或莲子煮羹', caution: '风寒咳嗽、脾胃虚寒便溏者少食' },
+  { name: '银耳', cat: '根茎', nature: '甘、淡，平', meridian: '肺、胃、肾', effect: '滋阴润肺、养胃生津', nutrition: '银耳多糖，炖出胶质感', seasons: ['autumn','winter'], for: ['dry','sleep'], how: '泡发撕小朵，小火慢炖 40 分钟以上', caution: '现煮现吃，别隔夜久放；控糖者少放冰糖' },
+  { name: '黑木耳', cat: '根茎', nature: '甘，平', meridian: '肺、脾、大肠', effect: '补气养血、润燥通便', nutrition: '膳食纤维、铁与多糖', seasons: ['all'], for: ['gut','fatigue'], how: '泡发后焯水凉拌或炒山药', caution: '泡发不超过 4 小时（冷藏），久泡勿食' },
+  { name: '梨', cat: '果品', nature: '甘、微酸，凉', meridian: '肺、胃', effect: '生津润燥、清热化痰', nutrition: '水分、果糖与膳食纤维', seasons: ['autumn','winter'], for: ['dry','immunity','gut'], how: '秋日蒸梨，或与银耳百合同炖，更温和', caution: '脾胃虚寒者蒸熟吃，别贪生冷' },
+  { name: '苹果', cat: '果品', nature: '甘、酸，平', meridian: '脾、胃', effect: '生津止渴、健脾和胃', nutrition: '果胶与多酚，血糖反应平缓', seasons: ['autumn','winter'], for: ['gut','prolactin'], how: '洗净带皮吃，或蒸苹果暖胃', caution: '胃酸过多者空腹少食' },
+  { name: '金柑', cat: '果品', nature: '甘、酸，温', meridian: '肺、胃', effect: '理气解郁、生津消食', nutrition: '维生素C与果皮芳香油', seasons: ['winter','autumn'], for: ['stress'], how: '连皮洗净泡温水、煮蜂蜜金柑或当小食', caution: '胃酸多者别空腹大量吃；剧里第六集同款' },
+  { name: '香蕉', cat: '果品', nature: '甘，寒', meridian: '肺、大肠', effect: '清热润肠、舒缓情绪', nutrition: '维生素B6、钾与抗性淀粉', seasons: ['all'], for: ['stress','prolactin','gut'], how: '熟透的香蕉配燕麦粥，温和不刺激', caution: '未熟香蕉含鞣酸反而加重便秘；肾功能不全者控钾' },
+  { name: '大枣', cat: '果品', nature: '甘，温', meridian: '脾、胃、心', effect: '补中益气、养血安神、调和药性', nutrition: '糖类、环磷酸腺苷与钾', seasons: ['autumn','winter','spring'], for: ['fatigue','cold','sleep'], how: '掰开配姜枣茶或小米粥，3–5 枚足够', caution: '腹胀、糖尿病与湿热重者少食' },
+  { name: '桂圆', cat: '果品', nature: '甘，温', meridian: '心、脾', effect: '补心脾、益气血、安神', nutrition: '葡萄糖与多种氨基酸', seasons: ['winter','autumn'], for: ['sleep','cold','fatigue'], how: '剥壳煮粥或与红枣泡水，3–5 颗', caution: '上火、口干口疮、感冒发热时暂缓' },
+  { name: '枸杞子', cat: '果品', nature: '甘，平', meridian: '肝、肾、肺', effect: '滋补肝肾、益精明目', nutrition: '玉米黄质、枸杞多糖与类胡萝卜素', seasons: ['autumn','winter'], for: ['dry'], how: '泡水温饮或煲汤最后放，10 粒左右', caution: '感冒发热、脾虚湿滞者暂缓；别当零食一把把吃' },
+  { name: '核桃', cat: '蛋白坚果', nature: '甘，温', meridian: '肾、肺、大肠', effect: '补肾温肺、润肠通便', nutrition: 'ω-3 系 α-亚麻酸、镁与维生素E', seasons: ['winter','autumn'], for: ['stress','prolactin','cold','dry','gut'], how: '每日 2–3 颗，配粥或当加餐', caution: '油脂高，腹泻与控重者适量；坚果过敏禁用' },
+  { name: '腰果 / 杏仁', cat: '蛋白坚果', nature: '甘，平', meridian: '脾、肺', effect: '润肺和胃、补充好脂肪', nutrition: '镁、B6与不饱和脂肪酸', seasons: ['all'], for: ['stress','prolactin','dry'], how: '原味一小把（约 10–15g）', caution: '选无盐无糖；坚果过敏禁用' },
+  { name: '黑芝麻', cat: '蛋白坚果', nature: '甘，平', meridian: '肝、肾、大肠', effect: '补肝肾、润五脏、润肠燥', nutrition: '钙、维生素E、不饱和脂肪与木脂素', seasons: ['autumn','winter'], for: ['dry','gut','fatigue'], how: '炒香磨粉，温水或热粥冲服', caution: '热量高，每日一小勺；便溏者减量' },
+  { name: '栗子', cat: '蛋白坚果', nature: '甘，温', meridian: '脾、胃、肾', effect: '养胃健脾、补肾强筋', nutrition: '淀粉与膳食纤维，可当部分主食', seasons: ['autumn','winter'], for: ['cold','fatigue'], how: '蒸、煮或入鸡汤，5–8 颗', caution: '吃栗子要相应减主食，以免胀气与热量超标' },
+  { name: '生姜', cat: '调味香辛', nature: '辛，微温', meridian: '肺、脾、胃', effect: '解表散寒、温中止呕', nutrition: '姜辣素，温热感来自外周血流', seasons: ['winter','spring','late-summer'], for: ['cold','spleen','immunity'], how: '晨起姜枣茶 2–3 片，或入汤去腥', caution: '阴虚火旺、口干口疮、夜晚不宜多食' },
+  { name: '陈皮', cat: '调味香辛', nature: '辛、苦，温', meridian: '脾、肺', effect: '理气健脾、燥湿化痰', nutrition: '挥发油与黄酮类', seasons: ['spring','late-summer','autumn'], for: ['stress','spleen','gut'], how: '2–3 克温水冲泡，或煲汤时放一小片', caution: '阴虚燥咳、气虚自汗者不宜长期大量' },
+  { name: '玫瑰花', cat: '花草茶', nature: '甘、微苦，温', meridian: '肝、脾', effect: '疏肝解郁、理气和血', nutrition: '芳香挥发油，闻香本身也让人放松', seasons: ['spring'], for: ['stress','prolactin'], how: '3–5 朵温水冲泡，别用滚水久煮', caution: '孕妇、月经过多者慎用；单靠花茶不能治疗疾病' },
+  { name: '菊花', cat: '花草茶', nature: '甘、苦，微寒', meridian: '肺、肝', effect: '疏散风热、平肝明目', nutrition: '黄酮类与挥发油', seasons: ['autumn','summer'], for: ['dry','stress'], how: '3–5 朵配枸杞泡温水', caution: '脾胃虚寒、易腹泻者少饮' },
+  { name: '酸枣仁', cat: '花草茶', nature: '甘、酸，平', meridian: '肝、胆、心', effect: '养心补肝、宁心安神', nutrition: '皂苷与黄酮，传统用于虚烦不眠', seasons: ['autumn','winter'], for: ['sleep','stress'], how: '捣碎后煮水 10–15 分钟，睡前 1 小时温饮', caution: '属食药物质也需适量；孕期、服药中先咨询医生' },
+  { name: '荷叶', cat: '花草茶', nature: '苦，平', meridian: '肝、脾、胃', effect: '清暑化湿、升发清阳', nutrition: '荷叶黄酮与生物碱', seasons: ['summer','late-summer'], for: ['spleen'], how: '干荷叶剪小片煮水或煮粥，清香解腻', caution: '脾胃虚寒、体瘦乏力者不宜长期大量' },
+  { name: '薄荷', cat: '花草茶', nature: '辛，凉', meridian: '肺、肝', effect: '疏散风热、清利头目、疏肝', nutrition: '薄荷醇，清凉感明显', seasons: ['summer','spring'], for: ['stress'], how: '两片鲜叶泡温水，后放避免香气散尽', caution: '哺乳期与部分人对薄荷敏感，泌乳素偏高者观察自身反应' },
+  { name: '山楂', cat: '果品', nature: '酸、甘，微温', meridian: '脾、胃、肝', effect: '消食化积、行气散瘀', nutrition: '有机酸与果胶，助肉食消化', seasons: ['autumn','winter'], for: ['gut'], how: '2–3 片煮水温饮，饭后少量', caution: '胃酸过多、孕期慎用；别空腹吃' },
+  { name: '蜂蜜', cat: '调味香辛', nature: '甘，平', meridian: '脾、肺、大肠', effect: '补中润燥、止痛解毒', nutrition: '果糖与葡萄糖，润喉缓和', seasons: ['autumn','winter'], for: ['dry','gut'], how: '60℃ 以下温水冲服，别用沸水', caution: '1 岁以下婴儿禁用；糖尿病者遵医嘱' },
+  { name: '玉米须', cat: '花草茶', nature: '甘，平', meridian: '肝、胆、膀胱', effect: '利水消肿、清利湿热', nutrition: '钾与黄酮类，日剧中被提及的排水小物', seasons: ['summer','late-summer'], for: ['spleen'], how: '洗净后煮水 10 分钟，当日常温茶', caution: '低血压、肾功能异常或服利尿剂者先咨询医生' },
+  { name: '葱白', cat: '调味香辛', nature: '辛，温', meridian: '肺、胃', effect: '发汗解表、通阳散寒', nutrition: '含硫化合物与挥发油', seasons: ['winter','spring'], for: ['immunity','cold'], how: '受凉初起时与生姜同煮水，趁热温饮', caution: '表虚多汗、阴虚者不宜多' },
+  { name: '鲫鱼 / 鲷鱼', cat: '蛋白坚果', nature: '甘，平', meridian: '脾、胃、大肠', effect: '健脾益气、通乳利水（鲫鱼）；清补鲜甜（鲷鱼）', nutrition: '优质蛋白与不饱和脂肪，脂肪较低', seasons: ['all'], for: ['fatigue','immunity'], how: '剧中用鲷鱼骨熬潮汁；鲫鱼豆腐汤清润好吸收', caution: '鱼类过敏禁用；痛风急性期遵医嘱' },
+  { name: '鸡肉 / 鸡蛋', cat: '蛋白坚果', nature: '甘，温 / 平', meridian: '脾、胃', effect: '温中益气、补精养血', nutrition: '完全蛋白与B族，病后调养的基础', seasons: ['all'], for: ['fatigue','immunity','prolactin'], how: '清炖鸡汤去浮油、蒸蛋羹最温和', caution: '高胆固醇与肾病者按医嘱控制' },
+  { name: '豆腐 / 豆浆', cat: '蛋白坚果', nature: '甘，凉（平）', meridian: '脾、胃、大肠', effect: '补中益气、清热润燥', nutrition: '大豆蛋白、钙与异黄酮', seasons: ['all'], for: ['prolactin','fatigue'], how: '味噌渍豆腐、鲫鱼豆腐汤；剧中的「换个视角」料理', caution: '豆制品不必因泌乳素偏高一刀切禁食，观察自身反应即可' },
+  { name: '桑葚', cat: '果品', nature: '甘、酸，寒', meridian: '心、肝、肾', effect: '滋阴补血、生津润燥', nutrition: '花青素、铁、维C与白藜芦醇', seasons: ['spring','summer'], for: ['hair','menopause','dry'], how: '新鲜洗净少量吃，或干品 10g 煮水温饮、配黑芝麻糊', caution: '脾胃虚寒便溏者少食；未成熟桑葚勿食' },
+  { name: '黑米', cat: '谷豆', nature: '甘，平', meridian: '脾、胃、肾', effect: '滋阴补肾、健脾养血', nutrition: '花青素、B族维生素与铁', seasons: ['autumn','winter'], for: ['hair','fatigue','menopause'], how: '提前浸泡 4 小时，与黑豆、黑芝麻煮粥', caution: '黑米外皮较硬，胃弱者煮软烂；别指望单靠「黑色食物」生发' },
+  { name: '牡蛎', cat: '蛋白坚果', nature: '咸，平', meridian: '肝、胆、肾', effect: '滋阴养血、软坚', nutrition: '锌含量极高，并含优质蛋白与B12', seasons: ['winter','autumn'], for: ['hair','fatigue'], how: '清蒸或入汤，彻底加热熟透，一次 2–3 只', caution: '海鲜过敏禁用；痛风急性期、高尿酸者遵医嘱；务必选新鲜来源' },
+  { name: '南瓜子', cat: '蛋白坚果', nature: '甘，平', meridian: '肝、大肠', effect: '补气健脾、润燥', nutrition: '锌、镁、植物甾醇与不饱和脂肪', seasons: ['all'], for: ['hair','prolactin','stress','mood'], how: '原味烘焙一小把（约 15g），配燕麦或沙拉', caution: '热量较高，控重者适量；坚果种子过敏禁用' },
+  { name: '三文鱼 / 沙丁鱼', cat: '蛋白坚果', nature: '甘，平', meridian: '脾、胃', effect: '补虚养血、活血通络', nutrition: 'EPA/DHA、维生素D与优质蛋白', seasons: ['all'], for: ['hair','mood','menopause','dry'], how: '清蒸、煎烤少油，每周 2 次左右', caution: '鱼类过敏禁用；痛风急性期遵医嘱；尽量选来源可靠的产品' },
+  { name: '亚麻籽', cat: '蛋白坚果', nature: '甘，平', meridian: '肺、大肠', effect: '润燥滑肠、补益', nutrition: 'α-亚麻酸、木脂素与膳食纤维', seasons: ['all'], for: ['menopause','gut','hair'], how: '磨碎后加入燕麦粥、豆浆或酸奶，每日 1 小勺', caution: '整粒不易消化，务必磨碎并多喝水；肠梗阻或服抗凝药者先咨询医生' },
+  { name: '牛奶 / 无糖酸奶', cat: '蛋白坚果', nature: '甘，平', meridian: '肺、胃、大肠', effect: '补虚损、益肺胃、养血', nutrition: '钙、优质蛋白与B12，围绝经期与运动恢复的基础', seasons: ['all'], for: ['menopause','overtraining','sleep','prolactin'], how: '每天 1 杯（约 250–300ml），睡前温饮或练后配香蕉', caution: '乳糖不耐受选无乳糖或酸奶；牛奶蛋白过敏禁用；控脂选低脂' },
+  { name: '纳豆', cat: '蛋白坚果', nature: '甘，平', meridian: '脾、胃', effect: '健脾消食、发酵和胃', nutrition: '大豆蛋白、纳豆激酶与维生素K2', seasons: ['all'], for: ['menopause','gut'], how: '拌温热米饭、加少许酱油与葱花', caution: '服用华法林等抗凝药者慎用维生素K2含量高的食物，先咨询医生' },
+  { name: '蓝莓 / 樱桃', cat: '果品', nature: '甘、酸，平', meridian: '肝、肾', effect: '补益肝肾、生津', nutrition: '花青素与多酚，运动后抗氧化与睡眠节律的小帮手', seasons: ['summer','autumn'], for: ['overtraining','dry','mood'], how: '洗净直接吃，或配无糖酸奶', caution: '控糖者注意份量，一次一小把即可' },
+  { name: '猕猴桃', cat: '果品', nature: '甘、酸，寒', meridian: '脾、胃、肝', effect: '生津润燥、开胃', nutrition: '维生素C含量突出，帮助植物性铁吸收', seasons: ['autumn','winter'], for: ['hair','dry','immunity'], how: '与菠菜、黑米、豆类同餐，提升铁利用率', caution: '胃酸过多者别空腹吃；对猕猴桃过敏者禁用' },
+  { name: '彩椒', cat: '蔬菜', nature: '甘，平', meridian: '脾、胃', effect: '和胃开胃、补充津液', nutrition: '维C与类胡萝卜素，和含铁菜同炒助吸收', seasons: ['all'], for: ['hair','dry','immunity'], how: '快炒或生食，配牛肉、菠菜都合适', caution: '无特殊禁忌，肠胃敏感者熟食更舒服' },
+  { name: '红薯', cat: '根茎', nature: '甘，平', meridian: '脾、胃、大肠', effect: '补中和血、宽肠通便', nutrition: '复合碳水、钾与膳食纤维，运动后补糖原', seasons: ['autumn','winter'], for: ['overtraining','gut','fatigue'], how: '蒸熟替代部分主食，练后配鸡蛋或牛奶', caution: '吃红薯要相应减米饭；胃酸多者别空腹大量吃' },
+  { name: '土豆', cat: '根茎', nature: '甘，平', meridian: '脾、胃', effect: '健脾和胃、补气', nutrition: '钾与淀粉，出汗多时的温和碳水来源', seasons: ['all'], for: ['overtraining','spleen','fatigue'], how: '蒸、煮、炖汤，少油炸', caution: '发芽、发绿土豆含龙葵碱，务必丢弃勿食' },
+  { name: '佛手', cat: '花草茶', nature: '辛、苦，温', meridian: '肝、脾、胃、肺', effect: '疏肝理气、和胃止痛', nutrition: '挥发油与黄酮，香气舒缓', seasons: ['spring','all'], for: ['mood','stress','prolactin'], how: '干片 2–3g 配玫瑰、陈皮温水冲泡', caution: '阴虚火旺、气虚者不宜长期大量；孕期先咨询医生' },
+  { name: '姜黄', cat: '调味香辛', nature: '辛、苦，温', meridian: '脾、肝', effect: '破血行气、通经止痛', nutrition: '姜黄素，运动后恢复期常被研究的抗炎成分', seasons: ['winter','autumn'], for: ['overtraining'], how: '一小撮入汤、炖菜或温牛奶（黄金奶），配黑胡椒与少许油脂', caution: '孕期、胆道疾病、服抗凝药或手术前慎用；可能染黄餐具，别过量' },
+  { name: '小麦胚芽', cat: '谷豆', nature: '甘，平', meridian: '心、脾、肾', effect: '养心益脾、补充谷气', nutrition: '维生素E、B族、锌与优质植物蛋白', seasons: ['all'], for: ['hair','mood','fatigue'], how: '一勺撒入牛奶、燕麦粥或酸奶', caution: '小麦/麸质过敏或乳糜泻者禁用；热量较高适量即可' },
+  { name: '海带 / 紫菜', cat: '蔬菜', nature: '咸，寒', meridian: '肝、胃、肾', effect: '软坚散结、清热利水', nutrition: '碘、膳食纤维与褐藻多糖', seasons: ['all'], for: ['hair'], how: '海带排骨汤、紫菜蛋花汤，少量常吃', caution: '甲亢或需限碘者遵医嘱；脾胃虚寒者不宜大量生冷' },
+  { name: '糙米', cat: '谷豆', nature: '甘，平', meridian: '脾、胃', effect: '健脾和胃、稳中益气', nutrition: 'B族维生素、镁与膳食纤维，升糖比白米平缓', seasons: ['all'], for: ['daytime-sleepy','brain-fog','listless'], how: '提前浸泡 2 小时后与白米 1:1 煮饭或煮粥', caution: '胃弱者先少量、煮软；别一下子全换粗粮' },
+  { name: '荞麦', cat: '谷豆', nature: '甘，平', meridian: '脾、胃、大肠', effect: '健脾消食、下气宽肠', nutrition: '芦丁、B族与低升糖碳水，午餐不易犯困', seasons: ['autumn','all'], for: ['brain-fog','daytime-sleepy','prolactin'], how: '荞麦面配鸡胸与蔬菜，或煮荞麦粥', caution: '荞麦过敏者禁用；脾胃虚寒者别吃冰镇荞麦面' },
+  { name: '鹰嘴豆', cat: '谷豆', nature: '甘，平', meridian: '脾、胃', effect: '健脾和胃、补益', nutrition: '植物蛋白、纤维与B6，饱腹且血糖平稳', seasons: ['all'], for: ['brain-fog','listless','prolactin'], how: '泡发煮熟拌沙拉、打泥或入炖菜', caution: '易胀气者从少量开始、充分煮烂；豆类过敏禁用' },
+  { name: '干香菇（日晒）', cat: '蔬菜', nature: '甘，平', meridian: '脾、胃', effect: '补气健脾、开胃', nutrition: '日晒后含维生素D2，另有香菇多糖与鲜味', seasons: ['autumn','winter','all'], for: ['listless','daytime-sleepy','fatigue'], how: '泡发后蒸蛋、煲汤或煮饭，温水泡菇水可一同入菜', caution: '痛风急性期、高尿酸者控制浓菇汤；对菌菇过敏者禁用' },
+  { name: '牛油果', cat: '果品', nature: '甘，平', meridian: '脾、胃', effect: '润燥和胃、补益', nutrition: '单不饱和脂肪、钾与纤维，饱腹感久', seasons: ['all'], for: ['brain-fog','dry','prolactin'], how: '半个切块拌酸奶、鸡蛋或全麦吐司', caution: '脂肪与热量较高，一次半个即可；乳胶过敏者慎用' },
+  { name: '奇亚籽', cat: '蛋白坚果', nature: '甘，平', meridian: '肺、胃、大肠', effect: '润燥通便、补益', nutrition: 'α-亚麻酸、可溶性纤维与钙', seasons: ['all'], for: ['brain-fog','gut','menopause'], how: '1 小勺泡入牛奶、酸奶或燕麦，静置 10 分钟吸水膨胀', caution: '务必泡开后食用、并多喝水；吞咽困难者慎用；服抗凝药先咨询医生' },
+  { name: '合欢花', cat: '花草茶', nature: '甘，平', meridian: '心、肝', effect: '解郁安神、和血', nutrition: '黄酮与挥发油，传统用于心神不安、郁郁不乐', seasons: ['spring','all'], for: ['sensitivity','mood','sleep'], how: '干花 3–5g 配玫瑰温水冲泡，傍晚或睡前 1 小时饮', caution: '孕期、低血压者先咨询医生；花茶舒缓情绪，不替代心理诊疗' },
+  { name: '洋甘菊', cat: '花草茶', nature: '甘、微苦，微寒', meridian: '肺、肝、脾', effect: '清润安神、和胃', nutrition: '芹菜素等黄酮，温和的睡前代用茶', seasons: ['spring','all'], for: ['sensitivity','sleep','stress'], how: '干花 2–3g 温水焖 5 分钟，可配温牛奶', caution: '对菊科植物（菊花、豚草）过敏者禁用；孕期与服镇静药者先问医生' },
+  { name: '肉桂', cat: '调味香辛', nature: '辛、甘，温', meridian: '肾、脾、心、肝', effect: '温中散寒、补火助阳、引火归元', nutrition: '肉桂醛与多酚，少量用于暖身与香气', seasons: ['winter','autumn'], for: ['sluggish','listless','cold'], how: '一小撮撒入燕麦粥、热牛奶或炖菜，别过量', caution: '阴虚火旺、口舌生疮、孕期慎用；肝病或服抗凝药者先咨询医生，肉桂并非降糖药替代品' },
+  { name: '小茴香', cat: '调味香辛', nature: '辛，温', meridian: '肝、肾、脾、胃', effect: '散寒止痛、理气和胃', nutrition: '茴香脑等挥发油，帮助温中醒脾', seasons: ['winter','late-summer'], for: ['sluggish','spleen','cold'], how: '一小撮入汤、炖肉或炒米茶，香气柔和', caution: '阴虚火旺者少用；孕期用量宜谨慎' },
+  { name: '猪肝 / 鸡肝', cat: '蛋白坚果', nature: '甘、苦，温', meridian: '肝', effect: '补肝明目、养血', nutrition: '血红素铁、B12、叶酸与维生素A，补铁效率高', seasons: ['autumn','winter'], for: ['hair','daytime-sleepy','listless','brain-fog'], how: '焯水后煮汤或快炒，每次 50g 左右、每周 1–2 次', caution: '维生素A含量高，孕妇、备孕期与儿童勿频繁大量吃；高尿酸、高胆固醇者遵医嘱；务必选检疫合格新鲜品并彻底煮熟' }
+];
+
+window.YS.recipes = [
+  {
+    id: 'sora-bean-rice', name: '蚕豆饭', jp: 'そら豆ごはん', drama: true,
+    time: '40 分钟', level: '简单', seasons: ['spring'], conditions: ['fatigue','stress'],
+    story: '《吃饱睡足等幸福》第 2 集，聪子第一次认真做的药膳饭。把煮蚕豆的水留下来煮米，淡淡的绿与豆香，是春天最轻盈的一碗。',
+    ingredients: ['大米 2 合（约 300g）', '带荚蚕豆 10–15 荚（去壳约 150g）', '煮豆汁 约 360ml', '清酒 1 大勺', '粗盐 1 小勺', '昆布 约 5cm'],
+    steps: ['大米淘洗、浸泡 30 分钟后沥干。', '蚕豆剥壳，薄皮划一小口，入 400ml 沸水煮至软，捞出摊凉去皮；留住煮豆汁，不足可加水补足至 360ml。', '米、清酒、粗盐与放凉的煮豆汁入电饭煲轻拌，放上昆布，按常规煮饭。', '煮好取出昆布，拌入去皮蚕豆，焖 5 分钟即可。'],
+    tip: '蚕豆别煮过头，否则去皮易碎；用刚好没过豆子的水煮，豆香才不会变淡。',
+    caution: '蚕豆病患者禁用；对豆类过敏者慎用。'
+  },
+  {
+    id: 'bamboo-rice', name: '竹笋饭', jp: 'たけのこごはん', drama: true,
+    time: '45 分钟', level: '简单', seasons: ['spring'], conditions: ['gut','spleen'],
+    story: '第 7 集团地厨房里的春味。竹笋的清脆与油豆腐的柔和，配一碗出汁煮出的饭，整个人都轻了。',
+    ingredients: ['大米 2 合', '焯水竹笋 150–200g', '油豆腐 半张', '鲣鱼昆布出汁 360ml', '清酒 1 大勺', '淡口酱油 1 大勺', '味醂 半大勺', '盐 半小勺', '木芽或葱花少许'],
+    steps: ['米洗净浸泡后沥干；竹笋切薄片，油豆腐用热水烫去多余油分后切条。', '锅中放入米、出汁、清酒、淡口酱油、味醂与盐拌匀。', '竹笋与油豆腐铺在米上，按常规煮饭。', '盛碗后点缀木芽或葱花。'],
+    tip: '竹笋务必先焯水去涩；没有出汁可用昆布水代替，味道更清。',
+    caution: '竹笋粗纤维较多，胃溃疡、结石人群少食。'
+  },
+  {
+    id: 'chaojiru', name: '鲷鱼潮汁', jp: '潮汁', drama: true,
+    time: '35 分钟', level: '简单', seasons: ['summer','spring'], conditions: ['fatigue','immunity'],
+    story: '第 7 集里那一碗清得透亮的汤。不用浓油赤酱，只用盐、昆布与一点冬葱，鲜味自己会慢慢浮上来。',
+    ingredients: ['鲷鱼骨 250–300g', '盐（腌渍）半大勺', '水 800ml', '清酒 1 大勺', '昆布 10cm 一片', '白萝卜 5cm 段', '冬葱或小葱 3 根', '盐适量'],
+    steps: ['鲷鱼骨切段，撒盐腌 20–30 分钟。', '浇热水至鱼骨发白，沥去热水并冲净血水。', '锅中放鱼骨、水、清酒、昆布，煮开后撇浮沫，加白萝卜条大火煮约 20 分钟。', '以盐轻轻调味，盛碗撒葱花。'],
+    tip: '全程保持清汤，别放酱油；白萝卜切细条更易入味。',
+    caution: '鱼类过敏者禁用；痛风急性期请遵医嘱。'
+  },
+  {
+    id: 'kumquat', name: '蜂蜜渍金柑', jp: '金柑の蜂蜜漬け', drama: true,
+    time: '10 分钟 + 腌渍', level: '极简', seasons: ['winter','autumn'], conditions: ['stress','dry','immunity'],
+    story: '第 6 集里被婉拒回礼的金柑。洗净连皮泡温水、或薄切渍一点蜂蜜，酸甜里有一点点治意。',
+    ingredients: ['金柑 10–15 颗', '蜂蜜 1–2 大勺', '温水适量'],
+    steps: ['金柑用盐轻搓表皮，洗净擦干，对半切或切片去籽。', '放入干净玻璃罐，淋蜂蜜拌匀，冷藏腌 2 小时以上。', '取 1–2 片冲温水，或配热茶、酸奶一起吃。'],
+    tip: '连皮吃最能闻到金柑的清香；蜂蜜别用沸水冲。',
+    caution: '胃酸过多者少量；1 岁以下婴儿禁用蜂蜜；控糖者少放蜂蜜。'
+  },
+  {
+    id: 'tochanage', name: '早春杂蔬汤', jp: 'とっちゃなげ汁', drama: true,
+    time: '25 分钟', level: '简单', seasons: ['spring','winter'], conditions: ['fatigue','spleen','immunity'],
+    story: '早春特别篇里，圆子妈妈教聪子的家常汤——把手边刚摘的蔬菜都放进一锅，汤淡，心却很满。',
+    ingredients: ['当季嫩蔬菜（小松菜、萝卜、葱、豌豆等）200g', '油豆腐或薄豆腐 半块', '昆布出汁 600ml', '淡口酱油 半小勺', '盐少许'],
+    steps: ['昆布出汁小火加热，先放耐煮的根茎类。', '蔬菜切一口大小，陆续下锅，煮至刚变色。', '加豆腐，以淡口酱油与少许盐调味，关火焖 1 分钟。'],
+    tip: '菜别煮烂，留一点清脆的口感；一锅只放当季有的就好。',
+    caution: '无特殊禁忌，按个人过敏情况调整。'
+  },
+  {
+    id: 'miso-tofu', name: '味噌渍豆腐', jp: '味噌漬け豆腐', drama: true,
+    time: '隔夜腌渍', level: '极简', seasons: ['all'], conditions: ['prolactin','fatigue','spleen'],
+    story: '特别篇里「换个视角」的妙招：剩下的味噌别丢，把豆腐腌一晚，竟有了奶油奶酪般的绵密。',
+    ingredients: ['老豆腐或绢豆腐 1 盒', '味噌 3 大勺', '味醂 1 小勺（可选）'],
+    steps: ['豆腐用厨房纸包好压 30 分钟去水。', '味噌加味醂拌匀，厚厚抹在豆腐四周。', '包保鲜膜冷藏腌 6–12 小时。', '吃前轻轻冲掉表面味噌，切块，淋一点橄榄油或配热粥。'],
+    tip: '味噌含盐，冲洗后切块更清爽；搭配温热米饭特别合适。',
+    caution: '高血压、肾病需控盐者请减量或咨询医生。'
+  },
+  {
+    id: 'daikon-head', name: '生白萝卜薄片', jp: '生大根', drama: true,
+    time: '2 分钟', level: '极简', seasons: ['winter','autumn'], conditions: ['immunity'],
+    story: '第 1 集，房东铃奶奶递给头痛的聪子一片生萝卜，教她让辛味「咻—」地穿过鼻子。这是原作者亲身的小经验，也是这段故事温柔的起点。',
+    ingredients: ['新鲜白萝卜 1 小段', '（可选）少许盐或柚子皮'],
+    steps: ['白萝卜洗净，切薄薄一片。', '慢慢咬下一小口，感受辛辣气息从鼻腔散开，配合几次深呼吸。'],
+    tip: '选水分足、辛味明显的萝卜；一次一小片即可，不必勉强。',
+    caution: '这只是剧中的生活小经验，不能治疗头痛或炎症；胃溃疡、胃炎者避免生食；头痛反复或剧烈请就医。'
+  },
+  {
+    id: 'corn-silk-tea', name: '玉米须温茶', jp: 'とうもろこしのひげ茶', drama: true,
+    time: '12 分钟', level: '极简', seasons: ['summer','late-summer'], conditions: ['spleen'],
+    story: '剧里提到玉米与玉米须帮助身体排水。夏天湿气重时，煮一壶淡淡的须茶，温温地喝一下午。',
+    ingredients: ['干玉米须 5g（或新鲜玉米须洗净一小把）', '清水 600ml'],
+    steps: ['玉米须略冲洗，入锅加水。', '大火煮开后转小火 10 分钟，滤出茶汤。', '温饮，可续煮一次。'],
+    tip: '不加糖最清爽；也可与冬瓜皮同煮。',
+    caution: '低血压、肾功能异常、正在服利尿剂或孕期请先咨询医生；别当药长期大量喝。'
+  },
+  {
+    id: 'meatball-soup', name: '肉团子蔬菜汤', jp: '肉団子と野菜のスープ', drama: true,
+    time: '35 分钟', level: '简单', seasons: ['all'], conditions: ['fatigue','immunity','cold'],
+    story: '第 1 集司做的汤，也是最终回聪子自己端上桌的那一碗。薄盐、出汁充足，喝下去从胃暖到指尖。',
+    ingredients: ['猪肉末或鸡肉末 150g', '洋葱碎 少许', '鸡蛋 半个', '淀粉 1 小勺', '胡萝卜、白萝卜、小松菜 适量', '昆布或鸡汤底 700ml', '盐、姜丝少许'],
+    steps: ['肉末加洋葱碎、鸡蛋、淀粉与少许盐拌匀，团成小丸子。', '汤底煮开，下胡萝卜、白萝卜煮软。', '转中小火下肉丸，煮至浮起熟透，再放小松菜。', '加姜丝与少许盐调味即可。'],
+    tip: '肉丸别捏太紧，口感更松软；汤保持清亮，不加浓汤宝也够鲜。',
+    caution: '控盐人群注意盐量；对鸡蛋或肉类过敏者调整。'
+  },
+  {
+    id: 'shanyao-millet', name: '山药小米粥', jp: '山薬小米粥',
+    time: '30 分钟', level: '极简', seasons: ['all'], conditions: ['fatigue','spleen','sleep','prolactin'],
+    story: '最不挑人的一碗底子。胃口不好、熬夜之后、或者只是想被温柔对待的晚上，煮一锅就对了。',
+    ingredients: ['小米 60g', '鲜山药 100g', '清水 700ml', '（可选）大枣 2 枚、枸杞 5 粒'],
+    steps: ['小米淘洗一遍，浸泡 15 分钟；山药去皮切小丁。', '水开后下小米，小火煮 15 分钟，偶尔搅动防粘底。', '加山药丁再煮 10 分钟至软糯，最后放枸杞焖 2 分钟。'],
+    tip: '想更细腻可把山药压成泥融入粥里；晚餐吃最舒服。',
+    caution: '控糖者小米量减半、搭配蛋白质；山药去皮戴手套。'
+  },
+  {
+    id: 'banana-oat-porridge', name: '香蕉燕麦坚果粥', jp: '朝のやさしいお粥',
+    time: '15 分钟', level: '极简', seasons: ['all'], conditions: ['prolactin','stress','gut'],
+    story: '为「压力与激素节律」准备的一碗温和早餐：燕麦稳住血糖，香蕉与坚果提供 B6、镁和一点点甜，不需要复杂的补品。',
+    ingredients: ['燕麦片 40g', '牛奶或无糖豆浆 250ml', '熟香蕉 半根', '核桃 2 颗 / 腰果 5 颗', '（可选）肉桂粉一点点'],
+    steps: ['燕麦加牛奶小火煮 5–8 分钟，边煮边搅至浓稠。', '香蕉压泥或切片铺在粥面，撒碎坚果。', '喜欢的话点一点肉桂粉，趁温热吃。'],
+    tip: '用熟透带斑点的香蕉更甜、更润；想增加蛋白可加一个水煮蛋。',
+    caution: '坚果过敏者去掉坚果；乳糖不耐受换豆浆；控糖者减少香蕉用量。'
+  },
+  {
+    id: 'rose-chenpi', name: '玫瑰陈皮舒缓茶', jp: 'バラと陳皮のお茶',
+    time: '8 分钟', level: '极简', seasons: ['spring','all'], conditions: ['stress','prolactin','spleen'],
+    story: '闷在胸口的一天，给自己泡一杯有香气的温水。玫瑰疏解、陈皮醒脾，香气本身也是让肩膀松下来的开关。',
+    ingredients: ['干玫瑰花 3–4 朵', '陈皮 2g（一小片）', '温水 300ml', '（可选）蜂蜜少许'],
+    steps: ['陈皮用温水快速冲洗，与玫瑰一同放入杯中。', '注入 85℃ 左右温水，盖盖焖 5 分钟。', '可续水 1–2 次；温热慢饮。'],
+    tip: '别用滚水久煮，玫瑰的香气会散；下午喝比睡前更合适。',
+    caution: '孕妇、月经过多者慎用玫瑰；胃酸多者陈皮减量；花茶用于舒缓情绪，不替代医学治疗。'
+  },
+  {
+    id: 'suanzaoren-lianzi', name: '酸枣仁莲子安神汤', jp: '酸棗仁と蓮子の安神湯',
+    time: '35 分钟', level: '简单', seasons: ['autumn','winter'], conditions: ['sleep','stress'],
+    story: '睡前两小时煮一小锅，盛在喜欢的杯子里慢慢喝。让「该休息了」成为一件有仪式感的小事。',
+    ingredients: ['酸枣仁 10g（捣碎）', '干莲子 20g（去芯）', '干百合 10g', '清水 600ml'],
+    steps: ['莲子、百合提前泡 30 分钟；酸枣仁略捣碎装入茶包。', '所有材料入锅，水开后转小火煮 25–30 分钟。', '滤出汤水温饮，睡前 1 小时喝一小碗。'],
+    tip: '味道微酸微甘，不必加糖；连同煮软的莲子百合一起吃也很好。',
+    caution: '孕期、正在服镇静类药物或肝肾疾病者先咨询医生；不要为求效果自行加大酸枣仁用量。'
+  },
+  {
+    id: 'pear-tremella', name: '银耳雪梨百合羹', jp: '銀耳雪梨百合羹',
+    time: '50 分钟', level: '简单', seasons: ['autumn','winter'], conditions: ['dry','sleep','immunity'],
+    story: '秋风吹得喉咙发紧时，慢慢炖一锅。银耳出胶的那一刻，厨房里都是安静的甜香。',
+    ingredients: ['干银耳 半朵', '雪梨 半个', '干百合 8g', '大枣 2 枚', '清水 800ml', '冰糖少许（可省）'],
+    steps: ['银耳泡发 1 小时，去黄根撕小朵；百合泡软；梨去皮切块。', '银耳加水大火煮开，转小火炖 30 分钟至出胶。', '加入梨、百合、大枣再炖 15 分钟，最后按需加一点点冰糖。'],
+    tip: '脾胃虚寒的人趁热喝，梨也可先蒸过再入锅；现做现吃，别隔夜。',
+    caution: '控糖者不加冰糖；风寒咳嗽、痰多清稀者暂缓。'
+  },
+  {
+    id: 'yimi-redbean', name: '赤小豆炒薏米茯苓汤', jp: '除湿の温かいスープ',
+    time: '60 分钟', level: '简单', seasons: ['summer','late-summer'], conditions: ['spleen'],
+    story: '梅雨季身体发沉的时候，把豆子提前泡一晚，慢慢煮到开花。清淡，却很替脾胃分担。',
+    ingredients: ['赤小豆 40g', '炒薏苡仁 30g', '茯苓 10g', '陈皮 1 小片', '清水 1L'],
+    steps: ['赤小豆与炒薏米提前浸泡 4 小时以上（或过夜）。', '所有材料入锅，大火煮开转小火 45–60 分钟，至豆子开花。', '滤出汤水当日常温饮，豆子也可少量同食。'],
+    tip: '炒薏米比生薏米温和；加一小片陈皮，喝起来更香、不腻。',
+    caution: '孕妇慎用薏苡仁；尿频、体虚消瘦者不宜多饮；不建议长期天天当水喝。'
+  },
+  {
+    id: 'ginger-jujube', name: '姜枣桂圆暖茶', jp: '生姜と棗の温かい茶',
+    time: '15 分钟', level: '极简', seasons: ['winter','autumn'], conditions: ['cold','fatigue','sleep'],
+    story: '手凉、肩冷、刚从风里回到家。两片姜、三颗枣，煮出一小杯从掌心暖到胃里的甜。',
+    ingredients: ['生姜 2–3 片', '大枣 3 枚（掰开）', '桂圆 3 颗', '清水 400ml'],
+    steps: ['大枣掰开去核，与姜片、桂圆一同入锅。', '水开后小火煮 10 分钟，倒出温饮。'],
+    tip: '上午到午后喝最合适，晚上少喝姜；怕辣可多放一枚枣。',
+    caution: '口干口疮、发热、阴虚火旺者不宜；糖尿病者注意枣与桂圆的糖分。'
+  },
+  {
+    id: 'lamb-ginger', name: '当归生姜羊肉汤（家庭温和版）', jp: '羊肉の温かい鍋',
+    time: '90 分钟', level: '中等', seasons: ['winter'], conditions: ['cold','fatigue'],
+    story: '古籍里流传很久的冬日温补汤，配白萝卜解腻、，温而不燥。适合真正怕冷、手脚凉的人，不适合「跟着别人补」。',
+    ingredients: ['羊肉 300g', '生姜 5 片', '当归 3g（可选，建议先问中医师）', '白萝卜 半根', '大枣 3 枚', '葱段、料酒、盐少许'],
+    steps: ['羊肉切块冷水下锅，加姜片料酒焯去血沫，温水冲净。', '砂锅加温水，放羊肉、姜片、大枣（及当归），大火煮开转小火炖 60 分钟。', '加白萝卜块再炖 20 分钟，出锅前少许盐与葱花。'],
+    tip: '当归属中药材，非人人适用：孕期、经期量多、湿热或正在服药者请先咨询专业医师；只用生姜羊肉同样温润。',
+    caution: '体质偏热、口舌生疮、痛风、高尿酸、慢性肝病者不宜；冬季进补也要控制肉量与盐。'
+  },
+  {
+    id: 'lotus-rib', name: '莲藕山药排骨汤', jp: '蓮根と山薬のスープ',
+    time: '70 分钟', level: '简单', seasons: ['autumn','winter'], conditions: ['fatigue','dry','spleen'],
+    story: '秋后莲藕粉糯，山药温软。汤色微奶白，是最家常、也最不惹人负担的「补」。',
+    ingredients: ['排骨 300g', '粉藕 200g', '鲜山药 120g', '姜 3 片', '大枣 2 枚', '盐少许'],
+    steps: ['排骨冷水下锅焯去血沫，冲净。', '砂锅加温水与排骨、姜片，小火炖 40 分钟。', '加莲藕块再炖 20 分钟，最后放山药煮 10 分钟，盐调味。'],
+    tip: '山药最后放，能保持粉糯不散；想更清淡可撇去浮油。',
+    caution: '高血脂、痛风者控制汤与肉量；控盐者少放盐。'
+  },
+  {
+    id: 'radish-soup', name: '白萝卜生姜清汤', jp: '大根のあたたかい汁',
+    time: '25 分钟', level: '极简', seasons: ['winter','autumn'], conditions: ['immunity','gut','spleen'],
+    story: '换季时最朴素的一锅：萝卜煮到半透明，撒一点葱花。什么都不加，身体反而安静下来。',
+    ingredients: ['白萝卜 半根', '生姜 3 片', '昆布 一小片（可选）', '葱花、盐少许', '清水 700ml'],
+    steps: ['白萝卜切厚片或滚刀块，姜切片。', '加水与昆布煮开，转小火煮 20 分钟至萝卜透亮。', '加少许盐，撒葱花即可。'],
+    tip: '加几粒虾皮或一小块豆腐，鲜味会更圆润。',
+    caution: '服用人参等补气类中药期间是否适合吃萝卜，请先咨询开方医师。'
+  },
+  {
+    id: 'goji-chrysanthemum', name: '枸杞菊花明目茶', jp: '枸杞と菊の茶',
+    time: '6 分钟', level: '极简', seasons: ['autumn','spring'], conditions: ['dry','stress'],
+    story: '屏幕看了一整天，泡一杯淡淡的花茶。不追求立竿见影，只是给眼睛一个温柔的停顿。',
+    ingredients: ['枸杞子 8–10 粒', '干菊花 3–4 朵', '温水 300ml'],
+    steps: ['枸杞与菊花略冲洗，放入杯中。', '注入 85℃ 温水，焖 5 分钟，温饮。'],
+    tip: '可续水 2 次，最后把枸杞吃掉；下午喝更舒服。',
+    caution: '感冒发热、腹泻时暂缓；对菊科植物过敏者禁用。'
+  },
+  {
+    id: 'sesame-blackbean-paste', name: '黑芝麻黑豆核桃糊', jp: '黒ごま黒豆の温かい糊',
+    time: '35 分钟（含泡发）', level: '简单', seasons: ['autumn','winter','all'], conditions: ['hair','menopause','dry'],
+    story: '为「发为血之余」准备的一碗温和甜糊。黑芝麻、黑豆与核桃磨得细细的，热热地喝下去，先把脾胃照顾好，再谈滋养。',
+    ingredients: ['黑芝麻 2 大勺', '黑豆 40g（提前泡 4 小时）', '核桃 2 颗', '糯米或燕麦 1 小勺（增加稠度）', '清水 500ml', '（可选）少许冰糖或红枣 1 枚'],
+    steps: ['黑豆提前泡发并煮至软烂；黑芝麻小火干炒至微香（别炒焦）。', '把黑豆、黑芝麻、核桃、糯米与清水一同放入破壁机或料理机打成细浆。', '倒入小锅小火慢煮，边煮边搅至浓稠顺滑，约 5–8 分钟。', '按口味加一点点冰糖或去核红枣，趁温热喝。'],
+    tip: '黑芝麻一定要炒香、打细，吸收更好；控糖者不加糖，用红枣的天然甜就够。',
+    caution: '每天一小碗即可，黑芝麻与核桃油脂较高，腹泻或控重者减量；黑色食物是营养补给，不能替代脱发的皮肤科诊疗。'
+  },
+  {
+    id: 'rose-fohand-tea', name: '玫瑰佛手百合饮', jp: 'バラと仏手のやさしい茶',
+    time: '10 分钟', level: '极简', seasons: ['spring','all'], conditions: ['mood','stress','prolactin'],
+    story: '胸口闷、想叹气、又有点浮躁的下午。玫瑰与佛手的香气先舒展开来，百合添一点清润，像给自己留了一扇透气的窗。',
+    ingredients: ['干玫瑰花 3 朵', '佛手干片 2g', '干百合 5g', '陈皮 1 小片（可选）', '温水 350ml'],
+    steps: ['百合用温水快速冲洗，与佛手、陈皮一同入杯。', '注入 85℃ 温水焖 5 分钟，最后放玫瑰再焖 2 分钟，留住花香。', '温热慢饮，可续水 1–2 次。'],
+    tip: '玫瑰后放、别用滚水久煮；情绪紧绷时先闻香再小口喝，比一口闷更放松。',
+    caution: '孕妇、月经过多者慎用玫瑰；阴虚口干明显者减少佛手与陈皮用量；花茶舒缓情绪，不能替代心理或精神科诊疗。'
+  },
+  {
+    id: 'soy-sesame-yam', name: '豆乳黑芝麻山药羹', jp: '豆乳と山薬の温かい羹',
+    time: '25 分钟', level: '简单', seasons: ['autumn','winter','all'], conditions: ['menopause','hair','dry'],
+    story: '围绝经期，，慢慢煮一碗温润的豆乳羹：大豆的温和、山药的软糯、黑芝麻的香，潮热之后胃口不清爽时也很容易入口。',
+    ingredients: ['无糖豆浆 300ml', '鲜山药 100g', '熟黑芝麻粉 1 小勺', '干百合 6g（可选）', '（可选）枸杞 5 粒'],
+    steps: ['山药去皮切小块，百合泡软；上锅蒸 12 分钟至软（或加水煮软）。', '把山药、百合与无糖豆浆放入小锅，小火加热并轻轻搅动至微稠。', '关火后撒入黑芝麻粉与枸杞，拌匀即可温饮。'],
+    tip: '豆浆别大火滚沸以免糊底；想更饱腹可加一小勺燕麦片同煮。',
+    caution: '大豆过敏禁用；服用甲状腺素片者，豆浆与药物间隔至少 4 小时并遵医嘱；更年期症状明显请到妇科 / 更年期门诊评估。'
+  },
+  {
+    id: 'recovery-beef-porridge', name: '山药牛肉鸡蛋恢复粥', jp: '回復のための山薬牛肉粥',
+    time: '35 分钟', level: '简单', seasons: ['all'], conditions: ['overtraining','fatigue'],
+    story: '大强度训练后，最需要的不是再拼一组，而是一碗热乎乎的「碳水 + 蛋白」。牛肉补铁与蛋白，山药养胃，鸡蛋收尾，身体才有原料去修复。',
+    ingredients: ['粳米 60g', '瘦牛肉 80g', '鲜山药 80g', '鸡蛋 1 个', '生姜 2 片', '菠菜或青菜 一小把', '盐、白胡椒少许'],
+    steps: ['牛肉切薄片，用少许盐、姜丝抓匀静置 10 分钟；米淘洗后加水煮成软粥。', '粥快好时放入山药丁煮 8 分钟，再下牛肉片滑散煮 3–4 分钟至熟。', '打入鸡蛋搅成蛋花，放青菜烫软，少许盐与白胡椒调味。'],
+    tip: '练后 30–60 分钟内吃最合适；大量出汗时搭配一点淡盐温水或香蕉补钾。',
+    caution: '牛肉过敏或需限红肉者换鸡胸肉、鱼肉或豆腐；痛风急性期遵医嘱；恢复期仍需保证睡眠与休息日。'
+  },
+  {
+    id: 'pepper-spinach-beef', name: '彩椒菠菜牛肉汤', jp: 'パプリカとほうれん草の牛肉汁',
+    time: '25 分钟', level: '简单', seasons: ['all'], conditions: ['hair','fatigue','dry'],
+    story: '补铁不一定要浓重：牛肉的血红素铁、菠菜的叶酸、彩椒的维C，清清爽爽煮成一锅，是给毛囊与气色的踏实底料。',
+    ingredients: ['瘦牛肉 120g', '菠菜 1 小把', '红彩椒 半个', '姜 2 片', '昆布或清水汤底 600ml', '盐、少量生抽'],
+    steps: ['牛肉切薄片，菠菜焯水 30 秒去草酸，彩椒切细条。', '汤底加姜片煮开，下牛肉片煮至变色，撇去浮沫。', '放彩椒煮 2 分钟，最后放菠菜，少许盐调味即可。'],
+    tip: '菠菜务必焯水；维C怕久煮，彩椒与菠菜后放，和牛肉同餐更利于铁吸收。',
+    caution: '肾结石人群按医嘱控制菠菜；牛肉过敏者换鸡肉或豆腐加维C水果；脱发明显请查铁蛋白与甲功。'
+  },
+  {
+    id: 'cherry-yogurt-bowl', name: '樱桃香蕉酸奶燕麦碗', jp: 'さくらんぼとバナナのヨーグルトボウル',
+    time: '10 分钟', level: '极简', seasons: ['summer','spring','all'], conditions: ['overtraining','mood','sleep'],
+    story: '练完、或者心里乱糟糟的时候， 10 分钟就能端上桌的一碗：酸奶补蛋白与钙，香蕉补钾与碳水，樱桃的酸甜像给神经系统轻轻收了个尾。',
+    ingredients: ['无糖浓酸奶 180g', '燕麦片 30g', '熟香蕉 半根', '樱桃或蓝莓 一小把', '核桃 1 颗（碎）', '（可选）亚麻籽粉 1 小勺'],
+    steps: ['燕麦片用少量温水泡软，或提前一晚冷藏泡成隔夜燕麦。', '碗中铺酸奶与燕麦，摆上香蕉片、洗净的樱桃或蓝莓。', '撒碎核桃与亚麻籽粉，趁凉润但不冰镇时吃。'],
+    tip: '训练后若想更补糖原，可把燕麦用热牛奶煮软再拌酸奶；睡前吃请提前 1 小时。',
+    caution: '乳糖不耐受换无乳糖酸奶或豆浆；坚果过敏去掉核桃；控糖者减少香蕉与果干用量。'
+  },
+  {
+    id: 'brown-rice-yam-porridge', name: '糙米山药姜枣粥', jp: '玄米と山薬の朝粥',
+    time: '45 分钟（含泡米）', level: '简单', seasons: ['autumn','winter','all'], conditions: ['daytime-sleepy','sluggish','listless'],
+    story: '睡不醒、身子发沉的早晨，不靠第二杯咖啡，给自己煮一锅温软的糙米粥。姜两片、枣两枚，清阳慢慢升起来，胃也跟着醒了。',
+    ingredients: ['糙米 30g', '粳米 30g', '鲜山药 80g', '生姜 2 片', '大枣 2 枚', '清水 800ml'],
+    steps: ['糙米提前泡 2 小时（或与粳米一同多煮一会儿）；山药去皮切小丁，大枣掰开。', '水开后下两种米与姜片、大枣，小火煮 30 分钟，偶尔搅动。', '加山药丁再煮 10–12 分钟至软糯，趁温热吃。'],
+    tip: '想更有饱腹与稳血糖，配一颗水煮蛋或一小碟豆腐；糙米与白米 1:1，口感更容易接受。',
+    caution: '控糖者注意粥的总量并搭配蛋白；口干口疮、阴虚火旺者把姜减到 1 片或省略。'
+  },
+  {
+    id: 'yam-lotus-chicken', name: '山药莲子清炖鸡汤', jp: '山薬と蓮子の鶏のスープ',
+    time: '60 分钟', level: '简单', seasons: ['all'], conditions: ['listless','fatigue','daytime-sleepy'],
+    story: '没什么兴致、整个人蔫蔫的时候，一锅不放太多调料的清汤最妥帖。汤色淡，香气轻，喝下去像有人轻轻拍了拍背。',
+    ingredients: ['鸡腿肉或鸡胸肉 200g', '鲜山药 120g', '干莲子 20g（去芯）', '大枣 2 枚', '姜 2 片', '盐少许'],
+    steps: ['鸡肉冷水下锅焯去血沫，温水冲净；莲子提前泡 30 分钟。', '砂锅加温水，放鸡肉、姜片、莲子、大枣，小火炖 40 分钟。', '加山药块再炖 15 分钟，出锅前少许盐调味，撇去浮油。'],
+    tip: '病后或胃口差时先只喝汤与少量鸡肉，第二天再加量；配一碗软米饭就是踏实的一餐。',
+    caution: '痛风急性期、高尿酸者控制浓汤摄入；鸡肉过敏禁用；持续萎靡超过两周请做一次基础检查。'
+  },
+  {
+    id: 'chenpi-fuling-soup', name: '陈皮茯苓小米暖汤', jp: '陳皮と茯苓の温かい汁',
+    time: '30 分钟', level: '极简', seasons: ['late-summer','summer','all'], conditions: ['sluggish','spleen','daytime-sleepy'],
+    story: '闷湿天不想动，煮一锅淡淡的陈皮茯苓小米汤。没有浓重的药味，只有米香与一点橘皮的清气，替脾胃松松绑。',
+    ingredients: ['小米 40g', '茯苓 10g', '陈皮 1 小片', '生姜 1–2 片（可选）', '清水 700ml'],
+    steps: ['小米淘洗，陈皮温水略冲；茯苓掰成小块。', '所有材料入锅，大火煮开转小火 25 分钟，煮至小米开花、汤微稠。', '温热喝，可只饮汤，也可连小米一起吃。'],
+    tip: '饭后觉得沉时喝一小碗最舒服；陈皮别放多，一点香气就够。',
+    caution: '阴虚口干、胃酸多者陈皮减量；孕妇与服利尿剂者用茯苓前先咨询医生。'
+  },
+  {
+    id: 'hehuan-rose-tea', name: '合欢玫瑰安神茶', jp: '合歓の花とバラの茶',
+    time: '8 分钟', level: '极简', seasons: ['spring','all'], conditions: ['sensitivity','mood','sleep'],
+    story: '今天被太多声音、太多消息塞满了。傍晚泡一杯合欢与玫瑰，花香淡淡地散开，给神经系统留一道「可以关上门」的缝。',
+    ingredients: ['合欢花 3g', '干玫瑰花 3 朵', '温水 320ml', '（可选）百合 3g'],
+    steps: ['合欢花与百合用温水快冲，入杯注 85℃ 温水焖 5 分钟。', '最后放玫瑰再焖 2 分钟，留住香气，温热慢饮。'],
+    tip: '适合傍晚或睡前 1 小时；别用滚水久煮，也别当水一整天猛喝。',
+    caution: '孕期、低血压者先咨询医生；对花草过敏者停用；高敏感特质不是疾病，茶饮只是放松仪式。'
+  },
+  {
+    id: 'chamomile-warm-milk', name: '洋甘菊温牛奶', jp: 'カモミールの温かい牛乳',
+    time: '10 分钟', level: '极简', seasons: ['all'], conditions: ['sensitivity','sleep','stress'],
+    story: '容易被惊到、夜里翻来覆去的时候，一杯不冰不烫的洋甘菊热奶，像把房间里的灯调暗了两档。',
+    ingredients: ['干洋甘菊 2g', '牛奶 200ml（或无糖豆奶）', '（可选）蜂蜜少许'],
+    steps: ['牛奶小火加热至微温起泡（别煮沸）。', '关火放入洋甘菊，加盖焖 4–5 分钟，滤出花瓣。', '按需加一点点蜂蜜，睡前 30–60 分钟慢慢喝。'],
+    tip: '温度以「捧着杯不烫手」为宜；乳糖不耐受换无乳糖奶或豆奶。',
+    caution: '对菊科植物过敏者禁用；孕期、服镇静类药物者先咨询医生；1 岁以下婴儿禁蜂蜜。'
+  },
+  {
+    id: 'buckwheat-chicken-noodles', name: '荞麦鸡胸蔬菜面', jp: '蕎麦のやさしいランチ',
+    time: '25 分钟', level: '简单', seasons: ['all'], conditions: ['brain-fog','daytime-sleepy','prolactin'],
+    story: '午后脑雾、饭气一上来就犯困？换一碗荞麦面：低升糖的主食、足够的蛋白与一盘青菜，让下午的思路清亮一点。',
+    ingredients: ['荞麦面 80g', '鸡胸肉 100g', '小松菜或菠菜 一小把', '胡萝卜丝 少许', '昆布酱油或淡口酱油 1 小勺', '葱花、白芝麻少许'],
+    steps: ['鸡胸肉煮熟撕丝（或切薄片烫熟）；蔬菜焯水备用。', '荞麦面按包装煮好，过一下温水沥干，放入碗中。', '摆上鸡丝与蔬菜，淋温热的昆布高汤或少许淡口酱油，撒葱花芝麻。'],
+    tip: '别吃成「纯碳水一碗面」，鸡胸、鸡蛋或豆腐至少选一样；汤温热，不加冰。',
+    caution: '荞麦过敏者改全麦面或米粉；胃寒者煮软热食，别过冰水；控盐者少放酱油。'
+  },
+  {
+    id: 'chickpea-avocado-bowl', name: '鹰嘴豆牛油果能量碗', jp: 'ひよこ豆とアボカドのボウル',
+    time: '15 分钟（不含泡豆）', level: '极简', seasons: ['all'], conditions: ['brain-fog','listless','prolactin'],
+    story: '不想开火、又想让脑子清醒一点时的一碗：鹰嘴豆的蛋白与纤维、牛油果的好脂肪、彩椒的维C，颜色也让人心情亮起来。',
+    ingredients: ['熟鹰嘴豆 100g', '牛油果 半个', '红彩椒 半个', '菠菜或生菜 一小把', '水煮蛋 1 个', '橄榄油、柠檬汁、少许盐'],
+    steps: ['鹰嘴豆提前泡发煮软（或用熟制无盐鹰嘴豆沥干）；蔬菜洗净切块。', '碗中铺绿叶菜，摆鹰嘴豆、牛油果、彩椒与切半的水煮蛋。', '淋少许橄榄油与柠檬汁，撒一点盐即可。'],
+    tip: '肠胃偏弱的人把菠菜与鹰嘴豆略微焯热再拌，吃得温润不凉；当午餐配一小碗糙米饭更顶饱。',
+    caution: '豆类或乳胶过敏者按情况替换；牛油果热量较高，半个足够；胀气者鹰嘴豆从少量开始。'
+  }
+];
+
+/* 上海日常食材扩充：菜场、超市与本帮家常 */
+window.YS = window.YS || {};
+window.YS.categories = window.YS.categories.concat(['河海鲜', '豆制品', '菌菇', '干货腌酿']);
+
+window.YS.ingredients = window.YS.ingredients.concat([
+  /* ===== 河海鲜 · 上海菜场与江南水乡 ===== */
+  { name: '鲈鱼', cat: '河海鲜', nature: '甘，平', meridian: '脾、胃、肝', effect: '补肝肾、益脾胃、安胎气', nutrition: '优质蛋白、Omega-3 与硒，刺少肉嫩', seasons: ['all','spring','autumn'], for: ['fatigue','hair','prolactin','menopause'], how: '清蒸鲈鱼最本帮：姜葱铺底，蒸 8 分钟淋热油与少许蒸鱼豉油；也适合炖豆腐汤', caution: ' 鱼类过敏者禁用；清蒸务必蒸熟，孕妇选全熟' },
+  { name: '草鱼', cat: '河海鲜', nature: '甘，温', meridian: '肝、胃', effect: '暖胃和中、平肝祛风', nutrition: '蛋白质与不饱和脂肪酸，家常大鱼', seasons: ['all'], for: ['fatigue'], how: '红烧草鱼块、草鱼片汤、鱼片粥', caution: '鱼刺较多，给老人孩子吃需仔细挑刺；痛风急性期遵医嘱控量' },
+  { name: '青鱼', cat: '河海鲜', nature: '甘，平', meridian: '脾、胃', effect: '补气养胃、化湿利水', nutrition: '蛋白、锌与硒；上海年菜「熏鱼 / 爆鱼」多用青鱼', seasons: ['winter','autumn'], for: ['fatigue','hair'], how: '爆鱼（熏鱼）复炸后浸卤，或清炖鱼块', caution: '熏鱼油炸且偏甜偏咸，控糖控压者浅尝；鱼胆有毒不可食' },
+  { name: '鳊鱼', cat: '河海鲜', nature: '甘，平', meridian: '脾、胃', effect: '补虚养血、健脾开胃', nutrition: '肉质细嫩、脂肪适中', seasons: ['spring','autumn'], for: ['fatigue','spleen'], how: '清蒸或红烧，配姜葱去腥', caution: '细刺较多，慢食；过敏者禁用' },
+  { name: '带鱼', cat: '河海鲜', nature: '甘，温', meridian: '脾、胃', effect: '补虚暖胃、养血泽肤', nutrition: '深海鱼脂肪含 EPA/DHA，银鳞富含卵磷脂', seasons: ['winter','autumn'], for: ['cold','hair','dry'], how: '红烧带鱼、清蒸带鱼，上海人家常下饭菜', caution: '带鱼银鳞不必大力刮净；油炸版少吃，控血脂者以清蒸为主；海鲜过敏禁用' },
+  { name: '小黄鱼', cat: '河海鲜', nature: '甘，平', meridian: '脾、胃', effect: '健脾开胃、益气补虚', nutrition: '优质蛋白与钙，肉质蒜瓣状易消化', seasons: ['spring','summer','all'], for: ['spleen','fatigue','cold'], how: '雪菜黄鱼汤、黄鱼面、红烧黄鱼，都是上海经典', caution: '黄鱼面汤底常偏咸，雪菜用量要少；鱼刺需留意' },
+  { name: '鲳鱼', cat: '河海鲜', nature: '甘，平', meridian: '脾、胃', effect: '益气养血、柔筋利骨', nutrition: '高蛋白、少刺，含不饱和脂肪酸', seasons: ['autumn','winter','all'], for: ['fatigue','hair'], how: '清蒸鲳鱼放姜丝葱段，或红烧', caution: '鱼胆勿食；海鲜过敏禁用' },
+  { name: '银鱼', cat: '河海鲜', nature: '甘，平', meridian: '脾、胃', effect: '补虚健脾、润肺利水', nutrition: '整体可食，钙与蛋白丰富，软嫩无需挑刺', seasons: ['spring','all'], for: ['fatigue','menopause','hair'], how: '银鱼炒蛋、银鱼羹、银鱼蒸蛋，老人孩子都安心', caution: '太湖银鱼等野生品注意来源；对鱼类过敏者禁用' },
+  { name: '龙利鱼', cat: '河海鲜', nature: '甘，平', meridian: '脾、胃', effect: '益气补虚、易于消化', nutrition: '无肌间刺、低脂高蛋白，超市冷冻常见', seasons: ['all'], for: ['fatigue','overtraining','spleen'], how: '清蒸、番茄龙利鱼汤、香煎少油', caution: '买正规来源的舌鳎 / 龙利鱼，留意配料表别买到巴沙鱼冒充；过敏禁用' },
+  { name: '鳗鱼', cat: '河海鲜', nature: '甘，平', meridian: '脾、肺、肾', effect: '补虚养血、祛湿安神', nutrition: '富含维生素 A、E 与 Omega-3', seasons: ['autumn','winter'], for: ['fatigue','cold','dry'], how: '红烧鳗鱼段、鳗鱼饭，配姜丝平衡滋润', caution: '油脂偏高，每次一小块；糖尿病与高血脂者适量；务必彻底加热' },
+  { name: '墨鱼', cat: '河海鲜', nature: '咸，平', meridian: '肝、肾', effect: '养血滋阴、益气和胃', nutrition: '高蛋白低脂，含牛磺酸与锌', seasons: ['spring','autumn','all'], for: ['hair','fatigue','menopause'], how: '墨鱼仔白灼、墨鱼炖鸡汤、乌贼炒芹菜', caution: '性偏滋腻，脾胃弱者配姜葱；海鲜过敏禁用' },
+  { name: '河虾 / 白虾', cat: '河海鲜', nature: '甘，温', meridian: '肝、肾', effect: '补肾壮阳、益气开胃', nutrition: '优质蛋白、钙与虾青素', seasons: ['spring','summer','all'], for: ['fatigue','cold','hair','menopause'], how: '油爆虾（上海本帮名菜）、白灼河虾、虾仁炒蛋', caution: '油爆虾糖油偏重，浅尝为宜；痛风急性期与虾蟹过敏者禁食' },
+  { name: '基围虾 / 对虾', cat: '河海鲜', nature: '甘，温', meridian: '肝、肾', effect: '补气养血、开胃化痰', nutrition: '低脂高蛋白，含硒与维生素 B12', seasons: ['all'], for: ['fatigue','hair','overtraining'], how: '白灼最清爽，配姜醋；也可虾仁滑蛋、鲜虾粥', caution: '虾线建议挑除；过敏者禁用；不宜与大量维 C 补充剂同顿' },
+  { name: '大闸蟹 / 河蟹', cat: '河海鲜', nature: '咸，寒', meridian: '肝、胃', effect: '清热散血、滋阴舒筋', nutrition: '蟹黄含胆固醇较高，蟹肉高蛋白低脂', seasons: ['autumn'], for: ['dry'], how: '清蒸配姜醋与温黄酒，一顿一只足矣', caution: '性寒，脾胃虚寒、孕妇、经期量多者少吃或不吃；蟹肉务必蒸透，死蟹不可食；痛风与高胆固醇者遵医嘱' },
+  { name: '黄鳝', cat: '河海鲜', nature: '甘，温', meridian: '肝、脾、肾', effect: '补气养血、温阳健骨', nutrition: '铁、锌与优质蛋白较丰富', seasons: ['summer','autumn'], for: ['fatigue','cold','hair'], how: '响油鳝糊（上海名菜，少油少糖版）、鳝丝炒蒜苗、黄鳝炖汤', caution: '务必熟透，死鳝不食；响油鳝糊油糖偏重，控糖控脂者改清炒或炖汤；过敏禁用' },
+  { name: '泥鳅', cat: '河海鲜', nature: '甘，平', meridian: '脾、肝、肾', effect: '补中益气、利水祛湿', nutrition: '肉质细嫩，含铁与多种氨基酸', seasons: ['summer','late-summer'], for: ['fatigue','spleen'], how: '泥鳅炖豆腐、红烧泥鳅，配姜片去腥', caution: '务必彻底煮熟；来源不明的野生泥鳅可能带寄生虫，选正规养殖' },
+  { name: '蛤蜊', cat: '河海鲜', nature: '咸，寒', meridian: '胃、肾', effect: '滋阴润燥、利水软坚', nutrition: '高蛋白低脂，锌与牛磺酸丰富', seasons: ['summer','autumn','all'], for: ['dry','fatigue'], how: '蛤蜊炖蛋、冬瓜蛤蜊汤、葱油花蛤', caution: '吐沙洗净、开口熟透再食；脾胃虚寒与海鲜过敏者少食；痛风急性期避开' },
+  { name: '蛏子', cat: '河海鲜', nature: '咸，寒', meridian: '肝、肾', effect: '滋阴清热、补虚利水', nutrition: '高蛋白、含铁与碘', seasons: ['spring','summer'], for: ['dry','fatigue'], how: '葱油蛏子、蛏子炒蛋，鲜味清亮', caution: '务必养净泥沙并焯熟；性偏寒，配姜葱；甲亢或限碘者遵医嘱' },
+  { name: '螺蛳', cat: '河海鲜', nature: '甘，寒', meridian: '肝、脾、膀胱', effect: '清热利水、明目退黄', nutrition: '高蛋白低脂，江南「清明螺，赛过鹅」', seasons: ['spring'], for: ['spleen','dry'], how: '酱爆螺蛳、紫苏炒螺蛳，配姜蒜紫苏', caution: '必须充分煮熟，不吃生的或未熟透的螺；脾胃虚寒者少食；血吸虫疫水来源禁食' },
+  { name: '海蜇', cat: '河海鲜', nature: '咸，平', meridian: '肝、胃', effect: '清热化痰、消积润肠', nutrition: '胶原蛋白与矿物质，低脂爽脆', seasons: ['summer','autumn'], for: ['dry','gut'], how: '凉拌海蜇配黄瓜丝、米醋与蒜末，上海冷盘常客', caution: '需反复浸泡去明矾与盐分，凉拌现做现吃；脾胃弱者少量；海鲜过敏禁用' },
+  { name: '虾皮', cat: '河海鲜', nature: '咸，温', meridian: '肝、肾', effect: '补钙温阳、开胃提鲜', nutrition: '钙含量高，但钠也不低', seasons: ['all'], for: ['menopause','cold'], how: '紫菜虾皮蛋花汤、撒一点在馄饨汤与粥里提鲜', caution: '钠高，高血压与肾病者只用极少量或改用低盐虾皮；虾过敏禁用' },
+  { name: '开洋 / 金钩虾米', cat: '河海鲜', nature: '甘、咸，温', meridian: '肝、肾', effect: '补肾助阳、开胃下饭', nutrition: '干制海虾，鲜味氨基酸浓缩', seasons: ['all'], for: ['fatigue','cold'], how: '葱油开洋拌面、开洋煨豆腐、开洋白菜，本帮提鲜法宝', caution: '泡发后用量一小撮即可，避免过咸；痛风与虾过敏者慎用' },
+  { name: '海参', cat: '河海鲜', nature: '甘、咸，温', meridian: '肺、肾', effect: '补肾益精、养血润燥', nutrition: '胶原蛋白与黏多糖，脂肪极低', seasons: ['winter','autumn'], for: ['menopause','fatigue','dry'], how: '泡发后与鸡汤、山药或小米同炖，少量常吃', caution: '泡发需规范、彻底加热；海鲜过敏与痛风急性期慎用；别把它当「包治百病」的补品' },
+  { name: '鲍鱼', cat: '河海鲜', nature: '咸，平', meridian: '肝、肾', effect: '滋阴补虚、明目养肝', nutrition: '高蛋白低脂，含牛磺酸', seasons: ['autumn','winter'], for: ['dry','fatigue','menopause'], how: '鲜鲍炖鸡汤、鲍鱼捞饭（少酱汁），一餐 1–2 只', caution: '不宜久煮以免变韧；海鲜过敏禁用；高价不等于必需，按需选择' },
+
+  /* ===== 上海菜场时令蔬菜 ===== */
+  { name: '上海青 / 青菜', cat: '蔬菜', nature: '甘，平', meridian: '肝、脾、胃', effect: '清肝明目、健脾开胃、通便', nutrition: '叶酸、钙、维生素 K 与膳食纤维', seasons: ['all','winter','spring'], for: ['gut','stress','fatigue'], how: '清炒青菜、菜饭、鸡毛菜粉丝汤，上海人一日不可无青菜', caution: '霜打后更甜；易胀气者炒熟吃，别一次生食大量' },
+  { name: '鸡毛菜', cat: '蔬菜', nature: '甘，平', meridian: '肝、脾', effect: '清热润燥、健脾和胃', nutrition: '青菜嫩苗，维生素 C 与叶酸丰富，口感极嫩', seasons: ['spring','summer','autumn'], for: ['gut','dry','spleen'], how: '鸡毛菜粉丝汤、清炒鸡毛菜，大火快炒 30 秒即起锅', caution: '久炒易出水变黄；脾胃寒者配一点姜丝' },
+  { name: '塌棵菜 / 塔菜', cat: '蔬菜', nature: '甘，平', meridian: '肝、脾', effect: '清肝和胃、润燥通便', nutrition: '冬令叶菜，霜后糖分升高，纤维柔嫩', seasons: ['winter','spring'], for: ['gut','stress','dry'], how: '清炒塌棵菜、塌棵菜炒冬笋，是上海冬天的「塌苦菜」滋味', caution: '洗时叶片层层泥沙要冲净；胃寒者熟食' },
+  { name: '草头 / 苜蓿', cat: '蔬菜', nature: '甘，平', meridian: '脾、胃、肝', effect: '清热利湿、健脾和胃', nutrition: '叶酸、维生素 K 与植物皂苷丰富', seasons: ['spring'], for: ['spleen','gut','stress'], how: '酒香草头（淋少许白酒增香）、草头圈子；清炒只需十几秒', caution: '草头极嫩，久炒发黑；痛风者适量，野生采摘需确认无污染' },
+  { name: '马兰头', cat: '蔬菜', nature: '辛，凉', meridian: '肝、胃', effect: '清热解毒、凉血明目', nutrition: '维生素 C、钙与挥发油香气', seasons: ['spring'], for: ['stress','dry'], how: '马兰头拌香干（上海春日经典冷盘），焯水切碎拌香干丁与麻油', caution: '性偏凉，脾胃虚寒者少量配姜；自行采挖需确认无农药污染' },
+  { name: '香椿', cat: '蔬菜', nature: '苦、涩，平', meridian: '脾、胃', effect: '健脾开胃、祛风利湿', nutrition: '芳香挥发油、维生素 C 与硝酸盐（焯水可大幅降低）', seasons: ['spring'], for: ['spleen','daytime-sleepy'], how: '香椿炒蛋、香椿拌豆腐；务必沸水焯 30–60 秒再烹', caution: '亚硝酸盐含量随存放升高，买来即吃、焯水后烹调；过敏体质先少量尝试' },
+  { name: '枸杞头', cat: '蔬菜', nature: '苦、甘，凉', meridian: '肝、肾', effect: '清肝明目、补虚益精', nutrition: '含甜菜碱、维生素与矿物质', seasons: ['spring'], for: ['dry','stress','brain-fog'], how: '清炒枸杞头、枸杞头肉丝汤，江南春味带一点清苦', caution: '性偏凉，脾胃虚寒者配姜蒜；多为春季嫩芽，少见反季节大量吃' },
+  { name: '豌豆苗 / 豆苗', cat: '蔬菜', nature: '甘，平', meridian: '脾、胃', effect: '健脾利湿、清肝明目', nutrition: '维生素 C、胡萝卜素与膳食纤维', seasons: ['winter','spring'], for: ['dry','stress','gut'], how: '清炒豆苗、豆苗肉丝汤、上汤豆苗', caution: '嫩尖易熟，大火快炒保脆；脾胃弱者别吃冰凉生拌' },
+  { name: '菜薹 / 菜苋', cat: '蔬菜', nature: '甘，平', meridian: '肝、脾', effect: '清肝润燥、通利肠胃', nutrition: '纤维柔嫩，含钙与叶酸', seasons: ['spring','autumn'], for: ['gut','dry'], how: '菜薹炒肉丝、清炒菜薹，配一点香菇更鲜', caution: '老茎纤维粗，宜择嫩段；胃弱者炒软一些' },
+  { name: '黄芽菜 / 大白菜', cat: '蔬菜', nature: '甘，平', meridian: '胃、大肠', effect: '养胃生津、清热通便', nutrition: '高水分、低热量、含维 C 与纤维', seasons: ['winter','autumn'], for: ['gut','dry','spleen'], how: '白菜炖豆腐、黄芽菜肉丝汤、上汤娃娃菜，冬日上海餐桌主角', caution: '性偏凉，胃寒者加姜片、炖透；腐烂白菜不可食' },
+  { name: '卷心菜 / 包菜', cat: '蔬菜', nature: '甘，平', meridian: '脾、胃', effect: '健脾和胃、缓急止痛', nutrition: '维 C、膳食纤维与含硫化合物', seasons: ['all','winter'], for: ['gut','spleen'], how: '手撕包菜、卷心菜炒肉丝、罗宋汤里少不了的甜脆', caution: '易胀气者炒软并少量；甲状腺疾病者大量生食前咨询医生' },
+  { name: '莴笋', cat: '蔬菜', nature: '苦、甘，凉', meridian: '胃、大肠', effect: '清热利尿、通利大便', nutrition: '钾与膳食纤维，水分足、热量低', seasons: ['spring','autumn'], for: ['gut','spleen'], how: '莴笋炒肉片、凉拌莴丝、莴笋叶煮汤（叶子别丢）', caution: '性凉，脾胃虚寒者熟食配姜；莴笋叶苦味重可先焯水' },
+  { name: '茭白', cat: '蔬菜', nature: '甘，寒', meridian: '肝、脾', effect: '清热生津、利尿除湿', nutrition: '江南水生蔬菜，低热量、含膳食纤维与钾', seasons: ['spring','summer','autumn'], for: ['spleen','dry','gut'], how: '油焖茭白、茭白炒肉丝、茭白毛豆子，本帮清爽一味', caution: '草酸偏高，建议焯水；脾胃虚寒与结石人群少食；黑心茭白不吃' },
+  { name: '芦笋', cat: '蔬菜', nature: '甘，微寒', meridian: '肺、胃', effect: '清热利湿、润肺止咳', nutrition: '叶酸、膳食纤维与天冬酰胺', seasons: ['spring','summer'], for: ['stress','prolactin','gut'], how: '白灼芦笋淋少许生抽、芦笋炒虾仁', caution: '痛风急性期少吃（嘌呤中等）；脾胃寒者别吃冰镇凉拌' },
+  { name: '空心菜 / 蕹菜', cat: '蔬菜', nature: '甘，寒', meridian: '肝、心、大肠', effect: '清热解毒、凉血通便', nutrition: '钙、镁与纤维丰富', seasons: ['summer'], for: ['gut','stress'], how: '蒜蓉炒空心菜，大火快炒不出水', caution: '性寒，脾胃虚寒与腹泻者少食；来源不明的水生空心菜注意洗净' },
+  { name: '生菜', cat: '蔬菜', nature: '甘，凉', meridian: '胃、大肠', effect: '清热生津、健脾和胃', nutrition: '水分高、热量低，含叶酸与维 K', seasons: ['all'], for: ['gut','dry'], how: '蚝油生菜、生菜包肉、三明治夹菜', caution: '生食务必洗净；胃寒者选蚝油生菜（焯热）' },
+  { name: '芹菜 / 西芹', cat: '蔬菜', nature: '甘、苦，凉', meridian: '肝、胃', effect: '平肝清热、祛风利湿', nutrition: '钾、芹菜素与粗纤维', seasons: ['all','spring'], for: ['stress','mood','gut'], how: '芹菜炒香干、芹菜肉丝、西芹百合炒腰果', caution: '低血压者不宜大量生榨芹菜汁；脾胃虚寒者熟食' },
+  { name: '韭菜', cat: '蔬菜', nature: '辛，温', meridian: '肝、胃、肾', effect: '温中开胃、行气活血、补肾助阳', nutrition: '含硫化合物、膳食纤维与叶酸', seasons: ['spring','autumn','winter'], for: ['cold','fatigue','spleen'], how: '韭菜炒蛋、韭菜肉丝、韭菜盒子，春韭最嫩', caution: '阴虚火旺、口干口苦、胃溃疡或反流者少食；韭菜不易消化，晚间别吃太多' },
+  { name: '韭黄', cat: '蔬菜', nature: '辛，温', meridian: '肝、胃、肾', effect: '温中行气、开胃助阳', nutrition: '避光生长，纤维更柔嫩、辛味较淡', seasons: ['winter','spring'], for: ['cold','spleen'], how: '韭黄炒蛋、韭黄肉丝、韭黄炒虾仁', caution: '同韭菜，阴虚内热与胃弱者适量' },
+  { name: '青蒜 / 蒜苗', cat: '蔬菜', nature: '辛，温', meridian: '脾、胃、肺', effect: '温中消食、行气散寒', nutrition: '大蒜素、维 C 与纤维', seasons: ['winter','spring'], for: ['cold','spleen','immunity'], how: '蒜苗炒肉丝、蒜苗炒香干、回锅肉配青蒜', caution: '阴虚火旺、眼疾与胃黏膜敏感者少食；生蒜对胃刺激更强' },
+  { name: '洋葱', cat: '蔬菜', nature: '辛、甘，温', meridian: '肺、胃', effect: '理气和中、发散风寒', nutrition: '槲皮素、前列腺素 A 与膳食纤维', seasons: ['all'], for: ['cold','immunity','prolactin'], how: '洋葱炒牛肉、洋葱番茄汤、洋葱拌木耳', caution: '易胀气者熟透再吃；胃食管反流者少生食；切前冷藏少流泪' },
+  { name: '番茄', cat: '蔬菜', nature: '酸、甘，微寒', meridian: '肝、脾、胃', effect: '生津止渴、健胃消食、润肺', nutrition: '番茄红素（熟食加油更好吸收）、维 C 与钾', seasons: ['all','summer'], for: ['dry','mood','hair'], how: '番茄炒蛋、番茄牛肉汤、罗宋汤的酸甜底子', caution: '胃酸过多者别空腹吃生番茄；未熟青番茄含龙葵碱不食' },
+  { name: '茄子', cat: '蔬菜', nature: '甘，凉', meridian: '脾、胃、大肠', effect: '清热活血、消肿宽肠', nutrition: '花青素（紫皮）、膳食纤维与钾', seasons: ['summer','autumn'], for: ['gut','stress'], how: '鱼香茄子、少油红烧茄、蒸茄子拌蒜泥', caution: '茄子吸油，本帮做法常偏油，建议先蒸或盐杀水再炒；脾胃寒者配姜蒜' },
+  { name: '黄瓜', cat: '蔬菜', nature: '甘，凉', meridian: '肺、脾、胃', effect: '清热利水、生津止渴', nutrition: '高水分、低热量，含钾与维 C', seasons: ['summer','all'], for: ['dry','gut'], how: '拍黄瓜、黄瓜炒蛋、黄瓜肉片汤', caution: '性凉，脾胃虚寒与腹泻者熟食少吃；腌黄瓜钠高浅尝' },
+  { name: '扁豆', cat: '蔬菜', nature: '甘，微温', meridian: '脾、胃', effect: '健脾化湿、和中消暑', nutrition: '植物蛋白与纤维；上海夏秋家常「扁豆烧肉」', seasons: ['summer','late-summer'], for: ['spleen','sluggish'], how: '扁豆烧肉、清炒扁豆丝，务必焖至完全软熟', caution: '生扁豆含凝集素，未熟透可致中毒，需彻底烧熟；不可生食' },
+  { name: '豇豆', cat: '蔬菜', nature: '甘，平', meridian: '脾、胃', effect: '健脾和胃、利湿补肾', nutrition: '膳食纤维与植物蛋白', seasons: ['summer'], for: ['spleen','gut'], how: '清炒豇豆、豇豆肉末、豇豆焖面', caution: '必须彻底煮熟；消化弱者切短炒软，一次别太多' },
+  { name: '四季豆 / 芸豆', cat: '蔬菜', nature: '甘，平', meridian: '脾、胃', effect: '健脾消食、利水消肿', nutrition: '植物蛋白、钙与纤维', seasons: ['summer','autumn'], for: ['spleen'], how: '干煸四季豆、四季豆炒肉片', caution: '务必煮透至失去生青味，否则可能中毒；集体食堂尤其注意' },
+  { name: '绿豆芽', cat: '蔬菜', nature: '甘，凉', meridian: '胃、大肠', effect: '清热解暑、通利三焦', nutrition: '维 C 与膳食纤维，热量低', seasons: ['summer','spring'], for: ['gut','stress'], how: '豆芽炒粉丝、上汤豆芽、绿豆芽炒韭菜', caution: '性凉，脾胃虚寒者配姜丝快炒；注意选购正规豆芽，别买「化学芽」' },
+  { name: '冬笋', cat: '蔬菜', nature: '甘、微寒', meridian: '胃、肺', effect: '清热化痰、利水开胃', nutrition: '高纤维、低脂，冬令腌笃鲜的灵魂', seasons: ['winter'], for: ['gut','spleen'], how: '腌笃鲜、冬笋烧肉、冬笋炒腊肉，先焯水去涩', caution: '草酸高，焯水后再烹；胃溃疡、结石与过敏者少食' },
+  { name: '香葱 / 小葱', cat: '蔬菜', nature: '辛，温', meridian: '肺、胃', effect: '发汗解表、通阳开胃', nutrition: '挥发油与少量维 C，本帮菜提香关键', seasons: ['all'], for: ['cold','spleen'], how: '葱油拌面、葱油芋艿、葱花提味，葱白与葱绿分开下锅', caution: '阴虚内热、多汗与眼疾者不宜多；葱油热量高，淋一勺即可' },
+  { name: '蒜头', cat: '蔬菜', nature: '辛，温', meridian: '脾、胃、肺', effect: '温中健胃、消食理气、解毒', nutrition: '大蒜素，切开静置片刻再烹更好', seasons: ['all'], for: ['immunity','cold','spleen'], how: '蒜蓉蒸茄子、糖醋蒜、蒜苗炒肉打底', caution: '胃溃疡、反流与服用抗凝药者先咨询医生；空腹生蒜刺激胃' },
+  { name: '紫苏', cat: '蔬菜', nature: '辛，温', meridian: '肺、脾', effect: '解表散寒、行气宽中、解鱼蟹毒', nutrition: '挥发油（紫苏醛）与多酚', seasons: ['summer','autumn'], for: ['cold','spleen'], how: '紫苏炒螺蛳、紫苏煎蛋、蒸鱼垫底去腥', caution: '气虚多汗、阴虚火旺者少用；孕期用紫苏前应咨询医生' },
+  { name: '香菜 / 芫荽', cat: '蔬菜', nature: '辛，温', meridian: '肺、胃', effect: '发表透疹、开胃消食', nutrition: '挥发油与维 C，提香去腥', seasons: ['all'], for: ['spleen','cold'], how: '撒在汤面、蛤蜊汤、羊肉汤上，最后一刻放保香', caution: '香菜过敏者禁用；易口臭或胃热者少放' },
+
+  /* ===== 根茎与江南水生 ===== */
+  { name: '芋艿 / 芋头', cat: '根茎', nature: '甘、辛，平（微滑）', meridian: '脾、胃', effect: '益胃宽肠、软坚散结、补中益气', nutrition: '淀粉与钾，软糯易消化', seasons: ['autumn','winter'], for: ['spleen','fatigue','gut'], how: '葱油芋艿、芋艿排骨汤、中秋吃毛芋艿，上海人家家常', caution: '生芋艿黏液刺激皮肤，去皮戴手套并彻底煮熟；易胀气者适量，替代部分主食' },
+  { name: '茨菰 / 慈姑', cat: '根茎', nature: '苦、甘，微寒', meridian: '肺、肝、脾', effect: '清热润肺、利水消肿', nutrition: '淀粉、钾与微量生物碱，江南冬令水生菜', seasons: ['winter','spring'], for: ['dry','spleen'], how: '慈姑烧肉、慈姑炒青蒜，微苦回甘', caution: '性微寒且略涩，脾胃虚寒者配肉与姜；务必煮熟，孕妇少量' },
+  { name: '荸荠 / 马蹄', cat: '根茎', nature: '甘，寒', meridian: '肺、胃', effect: '清热生津、化痰消积', nutrition: '水分足、含钾与少量淀粉', seasons: ['winter','spring'], for: ['dry','gut','immunity'], how: '马蹄甘蔗水、荸荠炒肉片、炖汤提清甜', caution: '生食须洗净去皮且来源可靠（可能带姜片虫），蒸煮后吃更安心；脾胃寒者熟食' },
+  { name: '菱角', cat: '根茎', nature: '甘，凉', meridian: '脾、胃', effect: '健脾益气、清热解暑', nutrition: '淀粉与膳食纤维，可当部分主食', seasons: ['autumn'], for: ['spleen','fatigue'], how: '清水煮菱角、菱角烧肉、菱角米煮粥', caution: '生菱角可能带姜片虫，务必煮熟；不易消化，一次别贪多' },
+
+  /* ===== 谷豆与主食 ===== */
+  { name: '毛豆', cat: '谷豆', nature: '甘，平', meridian: '脾、胃', effect: '健脾宽中、润燥利水', nutrition: '植物蛋白、叶酸、钾与膳食纤维', seasons: ['summer','all'], for: ['fatigue','prolactin','menopause'], how: '盐水毛豆（上海夏夜标配）、毛豆炒肉丝、毛豆子烧豆腐', caution: '大豆异黄酮无需因泌乳素偏高一刀切禁食，观察自身反应；豆类胀气者少量煮软' },
+  { name: '蚕豆', cat: '谷豆', nature: '甘，平', meridian: '脾、胃', effect: '健脾利湿、益气和中', nutrition: '植物蛋白、叶酸与 B 族，春季当令', seasons: ['spring'], for: ['fatigue','spleen','sluggish'], how: '五香蚕豆、蚕豆饭（剧中也出现过）、葱油蚕豆', caution: 'G6PD 缺乏者（蚕豆病）禁食，留意药物与食物禁忌清单；蚕豆皮难消化，老人孩子去壳；严重过敏禁用' },
+  { name: '豌豆', cat: '谷豆', nature: '甘，平', meridian: '脾、胃', effect: '健脾和胃、利湿消肿', nutrition: '植物蛋白、叶酸与膳食纤维', seasons: ['spring','winter'], for: ['fatigue','spleen'], how: '豌豆炒虾仁、豌豆肉末、豌豆糯米腊肉饭', caution: '吃多易胀气，炒熟煮透；对豆类过敏者禁用' },
+  { name: '玉米', cat: '谷豆', nature: '甘，平', meridian: '脾、胃', effect: '健脾开胃、利湿降浊', nutrition: '膳食纤维、叶黄素与玉米须（另可煮茶）', seasons: ['autumn','summer','all'], for: ['spleen','gut','fatigue'], how: '水煮甜玉米、玉米排骨汤、玉米胡萝卜炒毛豆', caution: '糯玉米升糖较快，控糖者选甜玉米并替代部分主食；嚼细防消化不良' },
+  { name: '糯米', cat: '谷豆', nature: '甘，温', meridian: '脾、胃、肺', effect: '补中益气、暖脾止泻', nutrition: '支链淀粉高，黏糯饱腹', seasons: ['winter','autumn'], for: ['cold','fatigue'], how: '桂花糖藕填米、酒酿圆子、八宝饭、青团', caution: '不易消化，胃弱、胀气、糖尿病者少食；冷糯米点心更难过胃，趁温热吃' },
+  { name: '面粉 / 面条', cat: '谷豆', nature: '甘，平', meridian: '脾、胃', effect: '补中益气、养胃', nutrition: '小麦蛋白与碳水，上海切面、龙须面常见', seasons: ['all'], for: ['fatigue','spleen'], how: '葱油拌面、雪菜肉丝面、大排面、阳春面', caution: '精制面升糖较快，搭配青菜与蛋肉、少油少酱；麸质不耐受者改米粉或荞麦面' },
+  { name: '年糕', cat: '谷豆', nature: '甘，温', meridian: '脾、胃', effect: '补中益气、暖胃健脾', nutrition: '糯米或粳米制，软糯顶饱', seasons: ['winter','spring'], for: ['cold','fatigue'], how: '排骨年糕、青菜肉丝炒年糕、雪菜年糕汤', caution: '黏糯不易消化，老人孩子与胃弱者少量煮软；控糖者注意份量' },
+  { name: '黄豆', cat: '谷豆', nature: '甘，平', meridian: '脾、胃、大肠', effect: '健脾宽中、润燥利水', nutrition: '优质植物蛋白、异黄酮与钙', seasons: ['all'], for: ['menopause','fatigue','hair'], how: '黄豆猪蹄汤、黄豆炖排骨、自制无糖豆浆', caution: '需充分浸泡煮透；易胀气者从少量开始，痛风缓解期遵医嘱适量' },
+  { name: '绿豆', cat: '谷豆', nature: '甘，寒', meridian: '心、胃', effect: '清热解暑、利水消肿', nutrition: '植物蛋白、膳食纤维与钾', seasons: ['summer'], for: ['stress','spleen'], how: '绿豆汤（煮 10 分钟清汤更解暑）、绿豆百合粥', caution: '脾胃虚寒、腹泻与经期量多者少喝冰绿豆汤；服温补中药期间先问医生' },
+
+  /* ===== 上海豆制品 ===== */
+  { name: '香干 / 豆干', cat: '豆制品', nature: '甘，平', meridian: '脾、胃', effect: '补中益气、和胃健脾', nutrition: '浓缩植物蛋白与钙，比嫩豆腐更有嚼劲', seasons: ['all'], for: ['fatigue','menopause','hair'], how: '马兰头拌香干、芹菜炒香干、香干肉丝', caution: '卤制香干钠偏高，选原味或低盐，高血压者控制用量' },
+  { name: '百叶 / 千张', cat: '豆制品', nature: '甘，平', meridian: '脾、胃', effect: '健脾养胃、补虚益气', nutrition: '豆皮折叠压制，蛋白与钙含量高', seasons: ['all','winter'], for: ['fatigue','menopause','hair'], how: '百叶包肉、百叶结烧肉、百叶卷生菜', caution: '百叶结烧肉油盐偏重，家常可做少糖少酱油版；豆过敏禁用' },
+  { name: '油豆腐', cat: '豆制品', nature: '甘，平（油炸偏燥）', meridian: '脾、胃', effect: '健脾和胃、补虚添香', nutrition: '豆腐炸制，吸汤入味，蛋白与脂肪兼有', seasons: ['all','winter'], for: ['fatigue','spleen'], how: '油豆腐粉丝汤、油豆腐塞肉、白菜煨油豆腐', caution: '经油炸且常吸浓汤，油脂与钠偏高，控脂控压者先焯去浮油、汤底清淡' },
+  { name: '素鸡', cat: '豆制品', nature: '甘，平', meridian: '脾、胃', effect: '补虚健脾、和胃益气', nutrition: '卷压豆皮，口感似荤，植物蛋白丰富', seasons: ['all'], for: ['fatigue','menopause'], how: '红烧素鸡（上海素菜馆经典）、素鸡炒青椒', caution: '红烧汁常偏甜偏咸，浅尝为宜；选低钠酱油与少糖' },
+  { name: '腐竹', cat: '豆制品', nature: '甘，平', meridian: '脾、胃', effect: '健脾益胃、补虚润燥', nutrition: '豆浆表面豆皮干制，蛋白密度高', seasons: ['all'], for: ['fatigue','hair','menopause'], how: '腐竹烧肉、凉拌腐竹配黄瓜木耳、腐竹红枣汤', caution: '泡发用温水 2–3 小时、彻底煮透；市售腐竹留意是否添加增白剂，选正规产品' },
+  { name: '油面筋', cat: '豆制品', nature: '甘，平（油炸偏燥）', meridian: '脾、胃', effect: '健脾和胃、补虚提香', nutrition: '小麦面筋油炸而成，吸汁饱满', seasons: ['all','winter'], for: ['fatigue'], how: '油面筋塞肉、三鲜汤（肉皮、油面筋、蛋饺）、面筋白菜', caution: '油炸吸油且塞肉馅偏油，高血脂者少食；搭配清汤与绿叶菜平衡' },
+  { name: '烤麸', cat: '豆制品', nature: '甘，平', meridian: '脾、胃', effect: '补中益气、和胃消食', nutrition: '发酵面筋，多孔吸味，低脂植物蛋白', seasons: ['all'], for: ['fatigue','spleen'], how: '四喜烤麸（配黑木耳、干香菇、黄花菜），上海本帮冷盘代表', caution: '本帮做法糖与油较多，家常可减糖、少油、多放菌菇；务必挤洗去酸味后煮透' },
+  { name: '水面筋 / 面筋', cat: '豆制品', nature: '甘，平', meridian: '脾、胃', effect: '补中益气、健脾和胃', nutrition: '小麦蛋白，低脂、有嚼劲', seasons: ['all'], for: ['fatigue','spleen'], how: '面筋汤、青菜烧面筋、面筋塞肉', caution: '麸质不耐受或乳糜泻者禁用；比油面筋清淡，更推荐' },
+
+  /* ===== 菌菇 ===== */
+  { name: '平菇', cat: '菌菇', nature: '甘，微温', meridian: '脾、胃', effect: '补虚健脾、舒筋活络', nutrition: '优质菌蛋白、多糖与 B 族，平价家常', seasons: ['all','autumn','winter'], for: ['fatigue','immunity','spleen'], how: '平菇炒肉片、平菇鸡蛋汤、平菇烧白菜', caution: '充分煮熟，不食变质或异味菇；菌菇过敏者禁用' },
+  { name: '金针菇', cat: '菌菇', nature: '甘，平', meridian: '脾、胃', effect: '补虚益气、健脾开胃', nutrition: '菌多糖与膳食纤维，口感爽脆', seasons: ['all'], for: ['fatigue','immunity','gut'], how: '金针菇肥牛卷、凉拌金针菇（务必焯熟）、番茄金针菇汤', caution: '必须彻底煮熟，生食有风险；不易嚼烂，胃肠弱者切短煮软；痛风者适量' },
+  { name: '杏鲍菇', cat: '菌菇', nature: '甘，平', meridian: '脾、胃', effect: '健脾开胃、补虚益气', nutrition: '肉质厚实、低脂高纤维，饱腹感好', seasons: ['all'], for: ['fatigue','spleen','prolactin'], how: '手撕杏鲍菇、杏鲍菇炒牛肉、红烧杏鲍菇', caution: '充分加热；对菌类过敏者禁用' },
+  { name: '口蘑 / 双孢菇', cat: '菌菇', nature: '甘，平', meridian: '脾、胃', effect: '补虚健脾、润燥化痰', nutrition: '含硒、B 族（日晒后维生素 D 增加）', seasons: ['all'], for: ['immunity','fatigue','menopause'], how: '口蘑炒肉片、口蘑奶油汤（少奶油版）、烤口蘑', caution: '洗净泥沙、彻底熟透；野生蘑菇切勿自行采食' },
+  { name: '猴头菇', cat: '菌菇', nature: '甘，平', meridian: '脾、胃', effect: '健脾养胃、安神助眠', nutrition: '猴头菇多糖，传统用于胃口弱时的温和食养', seasons: ['all'], for: ['spleen','fatigue','sleep'], how: '泡发后反复挤洗去苦味，与鸡汤、山药同炖', caution: '干品需充分泡发煮烂；菌类过敏禁用；胃病仍以正规诊疗为主' },
+
+  /* ===== 果品 · 上海与江南常见 ===== */
+  { name: '草莓', cat: '果品', nature: '甘、酸，凉', meridian: '脾、胃', effect: '生津止渴、健脾解酒', nutrition: '维 C 与花青素丰富，青浦草莓冬春当家', seasons: ['spring','winter'], for: ['dry','mood'], how: '淡盐水或流水洗净后直接吃，配无糖酸奶', caution: '表面易残留，务必流水冲洗后再去蒂；控糖者一次 5–8 颗；胃寒者别吃冰镇' },
+  { name: '枇杷', cat: '果品', nature: '甘、酸，凉', meridian: '肺、脾', effect: '润肺止咳、生津止渴', nutrition: 'β-胡萝卜素、有机酸与果胶，江南初夏「白玉枇杷」', seasons: ['spring','summer'], for: ['dry','immunity'], how: '鲜食、枇杷银耳羹；枇杷叶需专业炮制，别自行煮叶当茶', caution: '性凉，脾胃虚寒与腹泻者少食；核不可食；糖尿病人控制份量' },
+  { name: '杨梅', cat: '果品', nature: '酸、甘，温', meridian: '肺、胃', effect: '生津止渴、和胃消食', nutrition: '有机酸与花青素，江南夏至风味', seasons: ['summer'], for: ['spleen','dry'], how: '淡盐水浸泡后鲜食，或煮杨梅汤（少糖）', caution: '酸度较高，胃酸多、胃溃疡者空腹别吃；吃后漱口护牙；糖浸杨梅含糖高' },
+  { name: '水蜜桃', cat: '果品', nature: '甘、酸，温', meridian: '肺、大肠', effect: '生津润肠、补气养血', nutrition: '水分足、含果胶与钾，南汇水蜜桃是上海名产', seasons: ['summer'], for: ['dry','gut','fatigue'], how: '常温放软后鲜食，或切块做水果碗', caution: '桃毛易致痒，洗净或削皮；糖尿病者半个为宜；桃仁不可自行食用' },
+  { name: '葡萄', cat: '果品', nature: '甘、酸，平', meridian: '肺、脾、肾', effect: '补气养血、生津利尿', nutrition: '白藜芦醇（主要在皮与籽）与天然糖分', seasons: ['summer','autumn'], for: ['fatigue','dry','hair'], how: '洗净连皮适量吃，或冻成小葡萄作夏日小食', caution: '含糖较高，控糖者一小串即可；胃酸多者别空腹；洗后沥干再放冰箱' },
+  { name: '西瓜', cat: '果品', nature: '甘，寒', meridian: '心、胃、膀胱', effect: '清热解暑、生津利尿', nutrition: '高水分、含钾与番茄红素', seasons: ['summer'], for: ['stress','dry'], how: '常温切块少量吃，别直接对着半个用勺挖', caution: '性寒，脾胃虚寒、腹泻、经期量多与糖尿病者少食；冰镇更伤胃' },
+  { name: '橙子', cat: '果品', nature: '甘、酸，凉', meridian: '肺、胃', effect: '生津止渴、开胃理气', nutrition: '维 C 与类黄酮，冬季常见', seasons: ['winter','spring'], for: ['dry','immunity','cold'], how: '鲜食，或橙皮洗净晒干做陈皮代用（香气较浅）', caution: '一次 1 个足够；胃酸多者别空腹；服用某些他汀类药物期间避免大量西柚，橙子一般无碍但先问医生' },
+  { name: '橘子 / 蜜橘', cat: '果品', nature: '甘、酸，温', meridian: '肺、胃', effect: '理气开胃、生津润肺', nutrition: '维 C 与类胡萝卜素，沪上冬日果盘常客', seasons: ['winter'], for: ['cold','spleen','dry'], how: '常温鲜食，橘皮可制陈皮（需陈放，鲜橘皮不宜泡水）', caution: '吃多易「上火」与皮肤发黄，一天 2–3 个；橘络不必刻意撕净' },
+  { name: '柚子', cat: '果品', nature: '甘、酸，寒', meridian: '肺、胃', effect: '清热生津、理气化痰', nutrition: '维 C、膳食纤维与柚皮苷', seasons: ['autumn','winter'], for: ['dry','gut'], how: '剥瓣鲜食，或蜂蜜柚子茶（少糖）', caution: '正在服他汀、部分降压与抗焦虑药者，避免西柚 / 柚子大量同食，先咨询医生；脾胃寒者少量' },
+  { name: '柠檬', cat: '果品', nature: '酸，平', meridian: '肝、胃', effect: '生津解腻、理气和胃', nutrition: '维 C 与柠檬酸，泡水解腥提神', seasons: ['all'], for: ['dry','brain-fog'], how: '温水中放 1–2 薄片，或挤汁配蒸鱼、蛤蜊', caution: '胃酸过多、胃溃疡者少喝柠檬水；别用滚水久泡以免发苦；喝后漱口' },
+  { name: '柿子', cat: '果品', nature: '甘、涩，寒', meridian: '心、肺、大肠', effect: '润肺生津、清热涩肠', nutrition: 'β-胡萝卜素、果胶与单宁', seasons: ['autumn'], for: ['dry'], how: '完全脱涩熟透后鲜食，或晒柿饼少量', caution: '空腹与大量吃易形成胃柿石，胃弱、糖尿病与术后者慎食；未脱涩青柿不食' },
+  { name: '石榴', cat: '果品', nature: '甘、酸，温', meridian: '肺、肾、大肠', effect: '生津止渴、收敛止泻', nutrition: '多酚与钾，秋日润燥小食', seasons: ['autumn'], for: ['dry','gut'], how: '剥籽鲜食，或榨汁兑温水', caution: '含糖不低，控糖者小半只；便秘者不宜多吃（收敛作用）' },
+  { name: '荔枝', cat: '果品', nature: '甘、酸，温', meridian: '脾、肝', effect: '补脾益肝、养血安神', nutrition: '维 C 与果糖，夏季鲜果', seasons: ['summer'], for: ['fatigue','cold'], how: '饭后少量鲜食，配淡盐水或绿豆汤平衡温性', caution: '「一把荔枝三把火」，空腹大量可致低血糖与上火，一次 5–8 颗；开车前慎食' },
+  { name: '甘蔗', cat: '果品', nature: '甘，寒', meridian: '肺、胃', effect: '清热生津、润燥下气', nutrition: '蔗糖与水分，秋冬与荸荠同煮清甜', seasons: ['winter','autumn'], for: ['dry','immunity'], how: '荸荠甘蔗水：甘蔗段 + 马蹄煮 20 分钟，温热饮', caution: '控糖者少喝；霉变红心甘蔗含神经毒素，绝对不食；脾胃寒者温饮少量' },
+  { name: '白果 / 银杏', cat: '果品', nature: '甘、苦、涩，平（有小毒）', meridian: '肺、肾', effect: '敛肺定喘、止带缩尿', nutrition: '淀粉与微量银杏酸', seasons: ['autumn'], for: ['dry'], how: '去壳去芯，煮熟后少量入粥或炖汤（如白果腐竹粥）', caution: '含氢化白果酸，生食或过量可中毒；成人一次不超过 5–6 粒，儿童、孕妇、婴幼儿不建议食用' },
+  { name: '哈密瓜', cat: '果品', nature: '甘，寒', meridian: '肺、胃', effect: '清热生津、利水润燥', nutrition: '水分、钾与 β-胡萝卜素', seasons: ['summer'], for: ['dry','stress'], how: '常温切块少量吃，配酸奶作下午小食', caution: '含糖高，控糖者浅尝；脾胃虚寒者别吃冰镇' },
+
+  /* ===== 肉禽蛋与坚果 ===== */
+  { name: '猪肉 / 排骨', cat: '蛋白坚果', nature: '甘、咸，平', meridian: '脾、胃、肾', effect: '补中益气、养血润燥', nutrition: '优质完全蛋白、B 族与铁；本帮浓油赤酱常用', seasons: ['all'], for: ['fatigue','hair','overtraining'], how: '莲藕排骨汤、腌笃鲜、清炖排骨汤；红烧肉少糖少油版', caution: '肥肉与浓油赤酱版饱和脂肪、糖盐偏高，选瘦肉与清炖更日常；痛风急性期遵医嘱控肉汤' },
+  { name: '猪蹄', cat: '蛋白坚果', nature: '甘、咸，平', meridian: '胃、肾', effect: '补虚弱、填肾精、健腰膝', nutrition: '胶原蛋白与脂肪，需配合维 C 与优质蛋白', seasons: ['winter','autumn'], for: ['fatigue','dry','menopause'], how: '黄豆猪蹄汤、花生猪蹄汤，炖至软烂撇去浮油', caution: '脂肪与胆固醇偏高，高血脂、肥胖与痛风者少量；吃猪蹄不能替代补钙或关节治疗' },
+  { name: '牛肉 / 牛腩', cat: '蛋白坚果', nature: '甘，平（温）', meridian: '脾、胃', effect: '补脾胃、益气血、强筋骨', nutrition: '血红素铁、锌、肌酸与优质蛋白', seasons: ['all','autumn','winter'], for: ['fatigue','hair','overtraining','menopause'], how: '罗宋汤、番茄牛腩、牛肉粉丝汤、彩椒菠菜牛肉汤', caution: '牛腩脂肪较高，选瘦牛肉炖汤更清爽；痛风与高尿酸者适量，少喝浓肉汤' },
+  { name: '羊肉', cat: '蛋白坚果', nature: '甘，热', meridian: '脾、肾', effect: '温中补虚、益气养血、暖腰膝', nutrition: '高蛋白、铁与左旋肉碱', seasons: ['winter'], for: ['cold','fatigue','menopause'], how: '当归生姜羊肉汤（温和家庭版）、清炖羊肉配白萝卜', caution: '性热，阴虚火旺、发热、口腔溃疡、痛风急性期者不宜；冬令进补也需按体质' },
+  { name: '鸭肉 / 老鸭', cat: '蛋白坚果', nature: '甘、咸，微寒', meridian: '脾、胃、肺、肾', effect: '滋阴养胃、利水消肿、清虚热', nutrition: '脂肪分布较均匀，夏秋清补常选', seasons: ['summer','late-summer','autumn'], for: ['dry','fatigue','menopause'], how: '老鸭冬瓜薏米汤、老鸭笋干汤、酱鸭（浅尝）', caution: '脾胃虚寒、腹泻者少食；酱鸭偏咸偏甜，控压控糖者少量；鸭皮脂肪高' },
+  { name: '鸭蛋 / 咸蛋', cat: '蛋白坚果', nature: '甘、咸，凉（咸蛋偏咸）', meridian: '肺、脾', effect: '滋阴清肺、润燥养血', nutrition: '蛋白、卵磷脂与钙；咸蛋黄脂肪与钠集中', seasons: ['all'], for: ['fatigue','dry'], how: '咸蛋冬瓜汤、咸蛋黄焗南瓜（少油）、皮蛋瘦肉粥', caution: '咸蛋钠高，高血压、肾病与孕妇限盐者少吃或选鲜鸭蛋；务必熟透' },
+  { name: '鹌鹑蛋', cat: '蛋白坚果', nature: '甘，平', meridian: '脾、胃', effect: '补气益血、强筋健骨', nutrition: '卵磷脂、维 B12 与铁，小巧易入菜', seasons: ['all'], for: ['fatigue','hair','brain-fog'], how: '卤鹌鹑蛋（少盐）、鹌鹑蛋肉汤、香菇鹌鹑蛋烧肉', caution: '胆固醇偏高者适量，一般一天 3–5 只；卤制品控制盐分' },
+  { name: '花生', cat: '蛋白坚果', nature: '甘，平', meridian: '脾、肺', effect: '健脾和胃、润肺化痰、养血', nutrition: '不饱和脂肪、植物甾醇、维 E 与烟酸', seasons: ['all','autumn'], for: ['fatigue','hair','dry'], how: '花生炖猪蹄、盐水花生、花生红枣汤；水煮优于油炸', caution: '花生极易霉变产生黄曲霉毒素，发霉发苦立刻丢弃；花生过敏者禁用；胆胰疾病与痛风者控量' },
+  { name: '白芝麻', cat: '蛋白坚果', nature: '甘，平', meridian: '肝、肾、脾', effect: '补肝肾、润五脏、益精血', nutrition: '芝麻素、钙、维 E 与不饱和脂肪', seasons: ['all'], for: ['hair','dry','menopause'], how: '白芝麻糊、撒在葱油拌面与菜饭上、芝麻汤圆馅', caution: '整粒不易消化，建议炒香碾碎；热量高，一天一小勺；芝麻过敏禁用' },
+  { name: '松子', cat: '蛋白坚果', nature: '甘，温', meridian: '肝、肺、大肠', effect: '润肺止咳、润肠通便、养血', nutrition: '不饱和脂肪、维 E 与镁', seasons: ['all','winter'], for: ['dry','gut','hair'], how: '松子玉米、松子仁拌菠菜、坚果混合一小把', caution: '热量高，一天 10–15 粒；坚果过敏者禁用；发哈喇味不食' },
+
+  /* ===== 本帮调味、茶饮与干货腌酿 ===== */
+  { name: '黄酒 / 料酒', cat: '调味香辛', nature: '辛、甘，温', meridian: '肝、胃', effect: '行药势、通血脉、去腥增香', nutrition: '本帮菜灵魂调料，烹调后酒精大部分挥发', seasons: ['all'], for: ['cold'], how: '红烧肉、腌笃鲜、醉虾醉蟹、蒸鱼淋少许', caution: '做菜用量宜少；孕妇、儿童、肝病患者与服头孢 / 甲硝唑等药物期间严禁饮酒；酒酿与醉制品同理' },
+  { name: '米醋', cat: '调味香辛', nature: '酸、苦，温', meridian: '肝、胃', effect: '开胃消食、散瘀止血、解腥', nutrition: '醋酸为主，镇江山珍香醋、上海米醋常见', seasons: ['all'], for: ['spleen','daytime-sleepy'], how: '糖醋小排、醋溜白菜、大闸蟹姜醋碟、凉拌海蜇', caution: '胃酸过多、胃溃疡与反流者少用；本帮糖醋汁别放太多糖' },
+  { name: '菜籽油 / 香油', cat: '调味香辛', nature: '甘，平', meridian: '脾、胃、大肠', effect: '润肠补虚、增香和味', nutrition: '菜籽油单不饱和脂肪较高；芝麻油香气浓，不耐高温久炸', seasons: ['all'], for: ['dry','gut'], how: '本帮炒菜用菜籽油，葱油拌面淋香油，凉拌滴几滴', caution: '每日烹调油控制在 25–30g；香油适合出锅点香，别用来爆炒' },
+  { name: '八角 / 桂皮', cat: '调味香辛', nature: '辛、甘，温', meridian: '脾、胃、肾', effect: '温中散寒、理气开胃', nutrition: '挥发油芳香，红烧炖肉常用', seasons: ['winter','autumn'], for: ['cold','spleen'], how: '红烧肉、百叶结烧肉、卤牛肉各放 1 小颗八角与 1 小段桂皮', caution: '性温燥，阴虚火旺、口干咽痛者少放；用量宜轻，别盖过食材本味；孕妇用香料前咨询医生' },
+  { name: '花椒', cat: '调味香辛', nature: '辛，温', meridian: '脾、胃、肾', effect: '温中止痛、除湿止痒', nutrition: '花椒麻素与挥发油', seasons: ['all'], for: ['cold','spleen'], how: '花椒油拌面、麻辣肉丝少量提味，上海辣肉面重在甜辣非重麻', caution: '阴虚火旺、孕妇与胃黏膜敏感者少食；花椒粉易呛，现磨现用' },
+  { name: '干辣椒 / 辣油', cat: '调味香辛', nature: '辛，热', meridian: '脾、胃', effect: '温中散寒、开胃消食', nutrition: '辣椒素，促进唾液与胃液分泌', seasons: ['winter'], for: ['cold','sluggish'], how: '辣肉面、辣白菜、蘸料点一点', caution: '胃食管反流、胃溃疡、痔疮与阴虚火旺者少食；「辣」不等于「祛湿」，别靠辣治湿气' },
+  { name: '白糖 / 冰糖', cat: '调味香辛', nature: '甘，平', meridian: '脾、肺', effect: '补中益气、润肺生津（调味用宜少）', nutrition: '纯蔗糖，本帮「浓油赤酱」常用，也是甜口汤品调料', seasons: ['all'], for: ['dry'], how: '红烧肉、糖醋小排、桂花糖藕减半放糖；冰糖炖梨润燥', caution: '控糖、肥胖、肥胖与脂肪肝人群尽量少用；日常食养建议逐步减糖，别用甜饮料补糖' },
+  { name: '桂花', cat: '花草茶', nature: '辛、甘，温', meridian: '肺、脾、肾', effect: '化痰散瘀、温中开胃、养颜', nutrition: '芳香挥发油，江南秋日糖桂花与桂花糕的灵魂', seasons: ['autumn','winter'], for: ['mood','spleen','cold'], how: '桂花赤豆汤、桂花糖藕、桂花乌龙茶，撒一点点香气就够', caution: '市售糖桂花含糖高，控糖者用干桂花少量；对花粉过敏者慎用；孕妇先咨询医生' },
+  { name: '茉莉花茶', cat: '花草茶', nature: '辛、甘，凉', meridian: '肝、胃', effect: '理气开郁、清新解腻', nutrition: '茉莉窨制绿茶，上海弄堂与茶馆常见', seasons: ['spring','summer'], for: ['stress','mood','brain-fog'], how: '85℃ 温水冲泡，饭后一小杯，别空腹与睡前喝', caution: '含茶碱与咖啡因，失眠、心悸、胃溃疡与孕期少饮；别用滚水久闷以免发涩' },
+  { name: '绿茶 / 红茶', cat: '花草茶', nature: '苦、甘，凉（红茶偏温）', meridian: '心、胃', effect: '提神清心、消食解腻（红茶温胃）', nutrition: '茶多酚、茶氨酸与咖啡因；上海人饮茶与咖啡皆常', seasons: ['all'], for: ['brain-fog','daytime-sleepy','stress'], how: '上午一杯淡绿茶，胃寒者换温红茶；下午 2 点后尽量不饮浓茶', caution: '失眠、心悸、缺铁性贫血与服药者注意间隔（至少 1–2 小时）；空腹浓茶伤胃；孕妇限咖啡因' },
+  { name: '咖啡', cat: '花草茶', nature: '苦，平（偏燥）', meridian: '心、胃', effect: '提神醒脑、利尿（现代视角）', nutrition: '咖啡因与绿原酸；上海咖啡馆密度极高', seasons: ['all'], for: ['brain-fog','daytime-sleepy'], how: '上午 1 杯、尽量不加糖与奶油，配一点点心别空腹', caution: '咖啡因半衰期约 5 小时，下午 2 点后少喝以免睡不好；泌乳素偏高、焦虑心悸、孕期与胃食管反流者减量或遵医嘱；每日咖啡因建议不超过 400mg（孕期 200mg）' },
+  { name: '粉丝 / 绿豆粉丝', cat: '干货腌酿', nature: '甘，凉', meridian: '胃、大肠', effect: '清热开胃、柔滑易食', nutrition: '绿豆或红薯淀粉制，低脂肪，配汤与蔬菜', seasons: ['all','winter'], for: ['spleen','fatigue'], how: '油豆腐粉丝汤、牛肉粉丝汤、鸡毛菜粉丝汤，沪上弄堂一碗暖', caution: '粉丝主要成分是淀粉，控糖者别当「零碳水」猛吃；泡软后煮透，留意汤底钠含量' },
+  { name: '黄花菜 / 金针菜', cat: '干货腌酿', nature: '甘，平', meridian: '肝、脾', effect: '养血安神、清热利湿', nutrition: '干制品，胡萝卜素与膳食纤维，四喜烤麸常客', seasons: ['all'], for: ['sleep','stress','fatigue'], how: '温水泡发、摘去硬蒂，与木耳香菇同烧或炖鸡汤', caution: '鲜黄花菜含秋水仙碱，务必吃干制品且充分泡发煮熟；一次别过量；对黄花菜过敏禁用' },
+  { name: '雪菜 / 雪里蕻', cat: '干货腌酿', nature: '辛、苦，温（腌后咸）', meridian: '肝、胃', effect: '开胃消食、利湿醒脾', nutrition: '腌芥菜，鲜味浓，是雪菜黄鱼汤与雪菜肉丝面的灵魂', seasons: ['all','spring','winter'], for: ['spleen','daytime-sleepy'], how: '雪菜黄鱼汤、雪菜肉丝面、雪菜毛豆子，先洗去浮盐再下锅', caution: '腌制品钠高，高血压、肾病、胃溃疡与胃癌高风险人群少吃；别把腌菜当主要蔬菜' },
+  { name: '榨菜', cat: '干货腌酿', nature: '辛，温（腌后咸）', meridian: '肺、胃', effect: '开胃下饭、醒脾提味', nutrition: '茎用芥菜腌制，涪陵榨菜常见', seasons: ['all'], for: ['daytime-sleepy','spleen'], how: '榨菜肉丝面、清粥配一小撮，提味即可', caution: '含盐量高，控压控钠者少食；反复腌制的咸菜不宜常大量吃' },
+  { name: '乳腐 / 腐乳', cat: '干货腌酿', nature: '咸、甘，平', meridian: '脾、胃', effect: '开胃助食、调味提鲜', nutrition: '发酵豆腐，B 族与氨基酸态氮，上海「南乳红烧肉」', seasons: ['all'], for: ['spleen'], how: '乳腐空心菜、南乳红烧肉（半块提味即可）、粥配少许', caution: '盐分高，高血压、肾病者限量；发酵食品注意正规品牌与密封保存，霉变杂菌不可食' },
+  { name: '酒酿 / 醪糟', cat: '干货腌酿', nature: '甘、辛，温', meridian: '肺、脾、胃', effect: '补气养血、暖胃活血、通乳', nutrition: '糯米发酵，含少量酒精、B 族与有机酸', seasons: ['winter','spring'], for: ['cold','fatigue','spleen','menopause'], how: '酒酿圆子、酒酿水潽蛋、酒酿馒头，清晨或产后少量温热食', caution: '含酒精，孕妇、婴幼儿、肝病患者与服头孢类药期间禁食；糖尿病者控糖；别空腹大量吃' },
+  { name: '梅干菜', cat: '干货腌酿', nature: '酸、咸，平', meridian: '肝、脾、胃', effect: '开胃消食、解腻提香', nutrition: '芥菜 / 雪里蕻晒干腌制，梅干菜扣肉常见', seasons: ['all','winter'], for: ['spleen'], how: '梅干菜烧肉、梅干菜饼，泡洗去沙与浮盐', caution: '钠高且可能含亚硝酸盐，务必泡洗干净、熟透，浅尝不宜常大量吃；控压者少食' },
+  { name: '酱瓜 / 酱菜', cat: '干货腌酿', nature: '咸、甘，平', meridian: '胃', effect: '开胃佐粥、醒脾提味', nutrition: '酱制瓜条，上海人家早饭配粥的经典', seasons: ['all'], for: ['daytime-sleepy'], how: '白粥配一小碟酱瓜，或酱瓜肉末炒毛豆', caution: '盐分与添加糖常偏高，高血压、肾病与控糖者少吃；腌制品不替代新鲜蔬菜' }
+]);
+
+/* 上海本帮与家常食养汤方 */
+window.YS = window.YS || {};
+window.YS.recipes = window.YS.recipes.concat([
+  {
+    id: 'yanduxian', name: '腌笃鲜', jp: '筍と豚肉のゆで汁',
+    time: '70 分钟', level: '家常', seasons: ['spring','winter'], conditions: ['fatigue','spleen','cold','sluggish'],
+    story: '上海人一听到「腌笃鲜」，舌根就先润了。小火「笃」着咸肉、鲜肉与春笋，汤白味厚，是春天把人从湿冷里慢慢唤回来的那一锅。',
+    ingredients: ['春笋或冬笋 2 支（焯水切滚刀）', '鲜五花肉 250g', '咸肉 80g（先泡洗去浮盐）', '百叶结 8 个（可选）', '姜 2 片、清水 1200ml'],
+    steps: ['鲜肉切块冷水下锅焯去血沫；笋切块沸水焯 2 分钟去涩。', '砂锅放鲜肉、咸肉、姜片与清水，大火煮开转小火笃 40 分钟。', '下笋块与百叶结再笃 20–25 分钟，尝味后决定要不要加盐，通常咸肉已够。'],
+    tip: '咸肉先泡 20 分钟并少切一点，整锅汤就不必额外加盐；配一碗白饭，蔬菜另炒一盘青菜更平衡。',
+    caution: '咸肉钠高，高血压、肾病与痛风急性期者少喝浓汤、少吃咸肉，可改全鲜肉版本；笋草酸高，务必焯水，胃溃疡与结石者少食。'
+  },
+  {
+    id: 'xuecai-huangyu-soup', name: '雪菜黄鱼汤', jp: '雪菜と小黄魚の汁',
+    time: '25 分钟', level: '家常', seasons: ['spring','all'], conditions: ['fatigue','spleen','cold','mood','daytime-sleepy'],
+    story: '一碗奶白的雪菜黄鱼汤，是上海弄堂里最踏实的开胃法。雪菜的咸鲜把黄鱼衬得清淡又暖，没胃口的时候喝两口，胃就慢慢醒过来。',
+    ingredients: ['小黄鱼 2 条（处理干净）', '雪菜 60g（洗净切碎、挤去多余盐分）', '姜 3 片、葱 1 根', '豆腐 150g（可选）', '清水 700ml'],
+    steps: ['黄鱼两面煎至微黄（少油），下姜片与沸水，大火滚出奶白汤色。', '转中火下雪菜与豆腐，煮 8–10 分钟至鱼肉熟透。', '撒葱花，先尝汤再决定是否补一点点盐。'],
+    tip: '用滚水冲汤更容易出奶白色；雪菜本身很咸，几乎不用再放盐；配一碗软饭最舒服。',
+    caution: '雪菜为腌制品，钠偏高，控压控钠者只用一小撮并多喝清水；鱼类过敏者禁用；鱼刺给老人孩子吃前仔细挑净。'
+  },
+  {
+    id: 'jiucao-caotou', name: '酒香草头', jp: '酒香の苜蓿炒め',
+    time: '8 分钟', level: '极简', seasons: ['spring'], conditions: ['stress','spleen','gut','mood'],
+    story: '春天的草头嫩得掐得出水。热锅快炒，沿锅边淋一小勺白酒，香气「腾」一下起来，是上海人把春天吃进嘴里的方式。',
+    ingredients: ['草头 / 苜蓿 250g', '蒜末 少许', '白酒或黄酒 1 小勺', '盐 极少、植物油 1 小勺'],
+    steps: ['草头洗净沥干，择去老梗。', '热锅少油爆香蒜末，大火倒入草头快速翻炒 20–30 秒。', '沿锅边淋一小勺白酒，加极少盐立刻起锅，保持翠绿。'],
+    tip: '炒久了会发黑出水，宁可略生一点也别过火；白酒只是提香，怕酒味可省略；痛风者适量吃嫩芽。',
+    caution: '自行采摘须确认无农药与污染，建议买正规菜场货；孕妇与服头孢类药物期间不淋酒；脾胃虚寒者配蒜、少量吃。'
+  },
+  {
+    id: 'malantou-gan', name: '马兰头拌香干', jp: '馬蘭頭と香干の和え物',
+    time: '12 分钟', level: '极简', seasons: ['spring'], conditions: ['stress','dry','menopause','mood'],
+    story: '清明前后的马兰头，带一点清苦与野香。切碎拌上香干丁，滴几滴麻油，是上海春日饭桌上最安静、也最让人惦记的一小碟。',
+    ingredients: ['马兰头 200g', '香干 2 块', '麻油 半小勺', '盐 少许、（可选）少许白糖提鲜'],
+    steps: ['马兰头沸水焯 30 秒，捞出过凉、挤干水分切细。', '香干焯水后切小丁。', '两者拌匀，加极少盐与半小勺麻油，可点一两滴米醋。'],
+    tip: '挤干水分才不会淡而无味；麻油点到为止，别把清香压住；配清粥或作为清淡一盘很合适。',
+    caution: '马兰头性偏凉，脾胃虚寒者少量并配温热主食；野采需确认来源无污染；香干选低盐原味，控压者少盐。'
+  },
+  {
+    id: 'xiangchun-egg', name: '香椿炒蛋', jp: '椿の芽と卵の炒め物',
+    time: '12 分钟', level: '极简', seasons: ['spring'], conditions: ['spleen','fatigue','daytime-sleepy','hair'],
+    story: '香椿只在春头露几天面。焯过水后切成细末，和鸡蛋一起炒成金黄，配一碗新米粥，是「春天真的来了」的信号。',
+    ingredients: ['香椿嫩芽 80g', '鸡蛋 2 个', '盐 少许、植物油 1 小勺'],
+    steps: ['香椿沸水焯 30–60 秒（去大部分亚硝酸盐），过凉挤干切碎。', '鸡蛋打散，拌入香椿末与极少盐。', '热锅少油滑炒至蛋液刚凝固即起锅。'],
+    tip: '焯水这一步不能省；香椿买来当天吃，久放亚硝酸盐会升高；鸡蛋别炒老，嫩一点更和胃。',
+    caution: '对香椿或花粉类过敏者先少量尝试；孕妇与儿童少量；有甲状腺疾病者大量生食前咨询医生；别把香椿当长期大量蔬菜。'
+  },
+  {
+    id: 'congyou-noodle', name: '葱油开洋拌面', jp: '葱油と干し海老の和え麺',
+    time: '20 分钟', level: '家常', seasons: ['all'], conditions: ['fatigue','spleen','listless','daytime-sleepy'],
+    story: '弄堂里最香的一碗，往往是最简单的。小葱慢熬成焦香葱油，开洋泡软提鲜，拌进刚出锅的细面。累得不想开火时，十几分钟就能把自己照顾好。',
+    ingredients: ['细切面 150g', '小葱 1 把（葱白葱绿分开）', '开洋 1 小撮（温水泡软）', '生抽 1 小勺、老抽 少许、香油 几滴'],
+    steps: ['冷锅下油与葱白，最小火慢熬 8–10 分钟至微焦，再下葱绿与开洋炸香，离火。', '面条沸水下锅煮至刚熟，沥干趁热拌入 1 勺葱油与生抽老抽。', '铺上葱酥与开洋，配一碗清汤或烫青菜。'],
+    tip: '葱油一次可多熬一点装罐冷藏，平日拌面、拌豆腐都方便；酱油别多，一顿一小勺就够鲜。',
+    caution: '葱油与开洋钠、油脂偏高，高血压、痛风与控脂者少放葱油与开洋，多加烫青菜；虾过敏者去掉开洋；麸质不耐受改米粉。'
+  },
+  {
+    id: 'youdoufu-fensi', name: '油豆腐粉丝汤', jp: '揚げ豆腐と春雨の汁',
+    time: '18 分钟', level: '极简', seasons: ['all','winter'], conditions: ['fatigue','spleen','cold','sluggish'],
+    story: '上海「单档」里的那碗热汤：油豆腐吸饱了汤，粉丝滑溜溜，撒一把青蒜或鸡毛菜。天冷或没胃口时捧着碗，整个人都松下来。',
+    ingredients: ['油豆腐 8 个', '绿豆粉丝 1 小把（温水泡软）', '鸡毛菜或青菜 1 把', '清汤或清水 700ml', '（可选）肉末小丸子几颗'],
+    steps: ['清汤煮开，下油豆腐煮 6–8 分钟让它吸味。', '下泡软的粉丝与（可选）小肉丸煮 3–4 分钟。', '最后放青菜烫熟，极少盐调味，撒葱花或青蒜。'],
+    tip: '油豆腐下锅前可用温水略冲去浮油；汤底用清汤而非浓肉汤，晚上喝也不腻。',
+    caution: '粉丝主要是淀粉，控糖者控制粉丝量、多放青菜与蛋白；油豆腐吸油，控脂者少食；汤别太咸，痛风者避免浓肉汤底。'
+  },
+  {
+    id: 'sixi-kaofu', name: '四喜烤麸', jp: '四喜焼き麸',
+    time: '35 分钟（不含泡发）', level: '家常', seasons: ['all'], conditions: ['fatigue','sleep','stress','spleen'],
+    story: '上海年夜饭与素菜馆里的老面孔。烤麸吸足了香菇、木耳、黄花菜的香，甜咸温润。减一点糖、少一点油，就是平日里很舒服的一道家常冷盘。',
+    ingredients: ['干烤麸 150g', '干香菇 4 朵、黑木耳 一小把、黄花菜 15g', '花生 一小把（可选）', '生抽 1 大勺、老抽 半勺、冰糖 1 小粒、香油 几滴'],
+    steps: ['烤麸温水泡发，反复挤洗 3–4 遍去酸味，切块焯水挤干；香菇木耳黄花菜泡发洗净，黄花菜摘硬蒂。', '少油煸香香菇，下烤麸与木耳、黄花菜、花生略炒。', '加生抽、老抽、冰糖与半碗泡香菇水，小火焖 15 分钟收汁，淋几滴香油，放温后吃更入味。'],
+    tip: '烤麸挤洗去酸味是关键；冰糖只需一小粒提和味，别做成甜腻版；一次做一小盘，冷藏 2 天内吃完。',
+    caution: '黄花菜务必用干品并充分泡发煮熟；麸质不耐受者禁用烤麸；花生过敏者去掉花生；控糖者可省去冰糖、靠香菇自带鲜甜。'
+  },
+  {
+    id: 'jiuniang-yuanzi', name: '酒酿圆子', jp: '甘酒と白玉団子',
+    time: '15 分钟', level: '极简', seasons: ['winter','spring'], conditions: ['cold','fatigue','spleen','menopause'],
+    story: '冬夜里一碗冒着热气的酒酿圆子，米香混着一点微醺的甜。上海人把它当点心，也当温柔的夜宵，捧在手心就暖到胃里。',
+    ingredients: ['小圆子 80g', '酒酿 3 大勺', '鸡蛋 1 个（可选）', '清水 500ml', '（可选）干桂花 少许'],
+    steps: ['清水煮开下小圆子，煮至浮起透明。', '转小火倒入酒酿搅匀，煮 2–3 分钟（别久滚以免酒香散尽）。', '打散鸡蛋淋成蛋花，撒一点干桂花即可；按口味极少加糖或不加。'],
+    tip: '酒酿最后放、小火温热就够；圆子选无馅小圆子更清爽；早晨或冷天当点心比睡前大量吃更妥。',
+    caution: '酒酿含酒精，孕妇、婴幼儿、肝病患者及服头孢 / 甲硝唑等药物期间禁食；糖尿病与控糖者少食或不加糖；糯米不易消化，胃弱者少量温吃。'
+  },
+  {
+    id: 'guihua-tangou', name: '桂花糖藕', jp: '桂花と甘い蓮根',
+    time: '90 分钟', level: '家常', seasons: ['autumn','winter'], conditions: ['dry','spleen','fatigue','mood'],
+    story: '秋风一起，上海熟食铺的桂花糖藕就上市了。糯米塞进藕孔，小火慢煨到琥珀色，切片淋一点糖桂花，甜得克制，香气很长。',
+    ingredients: ['粉藕 1 节（约 400g）', '糯米 80g（泡 2 小时）', '红枣 3 枚、冰糖 1 小勺', '干桂花 少许'],
+    steps: ['藕洗净切去一端，把泡好的糯米用筷子慢慢塞满藕孔，盖回藕头用牙签固定。', '入锅加清水没过，放红枣，小火煮 60–75 分钟至藕软糯。', '加极少冰糖再煮 10 分钟，放凉切片，撒干桂花与少许糖汁。'],
+    tip: '选短粗粉藕更易塞米也更糯；冰糖减半也足够香；一次切几片当点心，别当正餐主食。',
+    caution: '糯米与藕淀粉多，控糖者、胃弱胀气者少量；市售糖藕糖分较高，自制可减糖；牙签固定处切片时注意安全。'
+  },
+  {
+    id: 'laoya-donggua-soup', name: '老鸭冬瓜薏米汤', jp: '鴨と冬瓜の清湯',
+    time: '80 分钟', level: '家常', seasons: ['summer','late-summer','autumn'], conditions: ['dry','spleen','sluggish','fatigue'],
+    story: '上海人暑天讲「清补」，不猛补。老鸭配冬瓜与炒薏米炖一锅，汤色清亮、不油不燥，闷热没胃口时喝一碗，身体像被轻轻擦干。',
+    ingredients: ['老鸭半只（去皮减油）', '冬瓜 300g（连皮洗净）', '炒薏米 25g', '姜 2 片、陈皮 1 小片', '清水 1500ml'],
+    steps: ['鸭块冷水下锅焯去血沫，撇净浮油。', '加姜片、陈皮、炒薏米与清水，大火煮开转小火炖 50 分钟。', '下冬瓜块再炖 20 分钟，最后只加极少盐。'],
+    tip: '鸭皮脂肪多，炖前可去掉大半；薏米先干锅小火炒至微黄更平和；冬瓜连皮清热利水效果更好（务必洗净）。',
+    caution: '鸭肉性微寒，脾胃虚寒腹泻者加姜、少喝；薏苡仁孕妇慎用；痛风急性期少喝肉汤；控压者控制盐量。'
+  },
+  {
+    id: 'luosong-tang', name: '家常罗宋汤', jp: '上海風ルーロンスープ',
+    time: '55 分钟', level: '家常', seasons: ['autumn','winter','all'], conditions: ['fatigue','immunity','cold','spleen'],
+    story: '从老上海西餐桌上走进弄堂厨房的一锅红汤。番茄、卷心菜、土豆与牛肉慢慢炖软，酸甜开胃，是秋冬里很踏实的全家一碗。',
+    ingredients: ['牛腩或瘦牛肉 200g', '番茄 2 个、洋葱 半个', '卷心菜 150g、土豆 1 个、胡萝卜 半根', '番茄酱 1 大勺（可选）、清水 1000ml'],
+    steps: ['牛肉切块焯水；洋葱切丝，少油炒软，下番茄块炒出沙与汁。', '加牛肉、番茄酱与清水，小火炖 30 分钟。', '下土豆、胡萝卜、卷心菜再炖 20 分钟至软，极少盐调味；番茄酱可不加，靠番茄本身酸甜。'],
+    tip: '番茄多放一点就不需要番茄酱与糖；蔬菜切大块更有口感；配一小碗米饭或全麦面包，别再额外加糖。',
+    caution: '传统罗宋汤常加黄油、面粉与糖，家常版可省去以控油控糖；牛肉与浓汤嘌呤偏高，痛风急性期少喝；胃酸多者番茄量减半。'
+  },
+  {
+    id: 'congyou-yunai', name: '葱油芋艿', jp: '葱油の里芋',
+    time: '25 分钟', level: '极简', seasons: ['autumn','winter'], conditions: ['spleen','fatigue','gut','cold'],
+    story: '芋艿粉糯，小葱熬出的香气一裹，就成了上海人中秋前后最惦记的一盘。既不费事，也把秋天的温润吃进了肚子里。',
+    ingredients: ['小芋艿 400g', '小葱 1 把', '植物油 1 小勺、生抽 半小勺、盐 极少'],
+    steps: ['芋艿戴手套刮皮切块，蒸或水煮 15–18 分钟至筷子能轻松穿透。', '少油小火熬香葱段，下芋艿轻轻翻拌，让葱香裹匀。', '加极少盐与半小勺生抽，撒葱花出锅。'],
+    tip: '芋艿蒸比煮更粉、不水塌；刮皮时黏液会让手发痒，务必戴手套；当菜吃时相应减少半碗饭。',
+    caution: '芋艿必须彻底煮熟，生品黏液刺激口腔与皮肤；淀粉高，控糖者控制份量；易胀气者少量，配姜丝更和胃。'
+  },
+  {
+    id: 'qingzheng-luyu', name: '清蒸鲈鱼', jp: '鯖魚の蒸し物',
+    time: '20 分钟', level: '极简', seasons: ['all'], conditions: ['hair','fatigue','prolactin','menopause','overtraining'],
+    story: '不浓油、不赤酱，一条鲈鱼铺上姜葱，上锅蒸八分钟。肉嫩得刚好，淋一勺热油与少许豉油，是上海人家最常端上桌的「好好吃一顿」。',
+    ingredients: ['鲈鱼 1 条（约 500g）', '姜 3 片、葱 2 根', '蒸鱼豉油 1 小勺、植物油 1 小勺'],
+    steps: ['鲈鱼处理干净，两面划浅刀，鱼身下垫葱段与姜片，水开后上锅蒸 8–9 分钟。', '倒掉盘中腥水，拣去旧葱姜，铺新葱丝。', '淋 1 小勺蒸鱼豉油，浇一勺热油激出葱香即可。'],
+    tip: '水开再上锅、按鱼大小 8–10 分钟即可，蒸过头肉会老；豉油沿盘边淋，别直接浇在鱼身上；配清炒时蔬。',
+    caution: '鱼类过敏者禁用；务必蒸至全熟（鱼眼突出、鱼肉离骨）；豉油含钠，控压者减量；痛风急性期遵医嘱控鱼量。'
+  },
+  {
+    id: 'gali-zhengdan', name: '蛤蜊炖蛋', jp: 'あさりと卵の蒸し物',
+    time: '20 分钟', level: '极简', seasons: ['summer','all'], conditions: ['dry','fatigue','overtraining','hair'],
+    story: '蛋羹嫩得像一小块温润的布丁，蛤蜊的鲜味悄悄渗进去。夏天的上海厨房不想开大火，这一碗蒸出来，清淡又补足了蛋白。',
+    ingredients: ['鸡蛋 2 个', '蛤蜊 8–10 只（吐净沙）', '温水 约 220ml（蛋液的 1.5 倍）', '葱花 少许、生抽 几滴、香油 几滴'],
+    steps: ['蛤蜊沸水焯至刚开口，取肉与汤汁（汤放温），洗净泥沙。', '鸡蛋打散加温水与极少盐，过筛倒入碗中，盖保鲜膜扎孔。', '中小火蒸 10 分钟，摆蛤蜊肉再蒸 3–4 分钟，出锅点几滴生抽与香油。'],
+    tip: '蛋液过筛、盖膜、中小火是嫩滑三要件；蛤蜊汤放温再兑蛋液，别把蛋烫成蛋花。',
+    caution: '蛤蜊必须吐净沙且彻底煮熟，开口不闭的死蛤丢掉；海鲜过敏者改纯炖蛋；痛风急性期与脾胃虚寒者少食。'
+  },
+  {
+    id: 'baiye-bao', name: '百叶包肉', jp: '湯葉の肉巻き',
+    time: '40 分钟', level: '家常', seasons: ['winter','autumn','all'], conditions: ['fatigue','hair','menopause','overtraining'],
+    story: '薄薄一层百叶裹住肉馅，卷成小卷码进砂锅，加白菜与清汤慢慢煨。咬开有汤汁，是上海人家饭桌上不张扬却很顶饱的一道。',
+    ingredients: ['百叶 / 千张 3 张', '猪肉糜 200g（三分肥七分瘦）', '姜末、葱花 少许', '青菜或白菜 200g、清汤 600ml'],
+    steps: ['肉糜加姜葱、极少盐与一点清水顺一个方向拌上劲。', '百叶裁成小方块，包入肉馅卷紧，接口可用少许面糊或肉馅粘住。', '砂锅铺白菜，码上百叶包，加清汤小火煨 20–25 分钟至熟透。'],
+    tip: '用瘦肉糜、清汤代替红烧浓汁，油脂与盐都能降下来；一次多做几个冷冻，忙时下白菜汤里很方便。',
+    caution: '肉馅务必彻底煮熟；豆制品与猪肉过敏者按情况替换；控压控脂者少放酱油与肥肉，汤不额外加盐。'
+  },
+  {
+    id: 'cigu-shaorou', name: '慈姑烧肉', jp: 'くわいと豚肉の煮物',
+    time: '55 分钟', level: '家常', seasons: ['winter'], conditions: ['dry','spleen','fatigue','cold'],
+    story: '慈姑微苦回甘，吸了肉汁变得温润，是江南冬天才有的味道。老一辈上海人说「冬吃慈姑」，配几块瘦肉慢慢烧，清淡不腻。',
+    ingredients: ['慈姑 250g（去皮切半）', '瘦五花肉 200g', '姜 2 片、八角 1 小颗', '生抽 1 小勺、老抽 少许、清水 500ml'],
+    steps: ['肉块焯水后与姜、八角入锅，少油略煸，加生抽老抽与热水小火炖 25 分钟。', '下慈姑块再炖 20 分钟至软糯入味，收汁即可，不必另外加糖。'],
+    tip: '慈姑先焯 1 分钟可减轻涩味；选偏瘦的肉、少放糖，保留慈姑本身的清苦回甘；配一盘绿叶菜。',
+    caution: '慈姑性微寒且略涩，脾胃虚寒者配姜与温热主食；孕妇少量；彻底煮熟，发芽发绿慈姑不食；控压者酱油减量。'
+  },
+  {
+    id: 'yinyu-chaodan', name: '银鱼炒蛋', jp: 'シラウオと卵の炒め物',
+    time: '12 分钟', level: '极简', seasons: ['spring','all'], conditions: ['fatigue','hair','menopause','brain-fog','overtraining'],
+    story: '银鱼通体莹白、不用挑刺，和鸡蛋一炒就是一盘柔软的春色。给老人、孩子，或累到不想嚼东西的日子，都特别体贴。',
+    ingredients: ['银鱼 120g（洗净沥干）', '鸡蛋 3 个', '葱花 少许、盐 极少、植物油 1 小勺'],
+    steps: ['鸡蛋打散，加极少盐与葱花；银鱼用厨房纸吸干水分。', '热锅少油先滑炒蛋液至半凝固盛出。', '余油轻炒银鱼 1 分钟，倒回鸡蛋翻匀，刚熟即起锅。'],
+    tip: '银鱼沥干才不溅油、不腥；蛋别炒老；配一碗糙米饭与烫青菜就是很完整的一餐。',
+    caution: '选正规来源的银鱼并彻底加热；鱼类 / 海鲜过敏者禁用；高胆固醇者鸡蛋按医嘱适量。'
+  },
+  {
+    id: 'huangdou-zhuti', name: '黄豆猪蹄汤', jp: '大豆と豚足のスープ',
+    time: '110 分钟（不含泡豆）', level: '家常', seasons: ['winter','autumn'], conditions: ['dry','fatigue','menopause','hair'],
+    story: '黄豆提前泡一夜，和猪蹄小火慢慢煨到汤微稠。上海人冬日爱这一碗的温厚，不过如今更懂撇净浮油、少放盐，补得清爽些。',
+    ingredients: ['猪蹄 1 只（斩块）', '黄豆 60g（提前泡发）', '姜 3 片、葱 1 根', '（可选）花生 20g、清水 1500ml'],
+    steps: ['猪蹄冷水下锅焯透，洗净浮沫；黄豆泡发洗净。', '砂锅放猪蹄、黄豆、姜葱与清水，大火煮开转小火炖 90 分钟。', '撇去表面浮油，最后加极少盐；撒葱花。'],
+    tip: '炖好后放凉一会儿，浮油更容易撇净；黄豆充分煮烂更好消化；配一盘清炒绿叶菜解腻。',
+    caution: '猪蹄脂肪与胆固醇较高，高血脂、肥胖、痛风急性期与胰腺疾病者少食或只喝少量清汤；豆类胀气者黄豆减量；吃胶原不等于直接补皮肤胶原。'
+  },
+  {
+    id: 'baiqi-ganzhe', name: '荸荠甘蔗水', jp: 'くわいとサトウキビの煮出し',
+    time: '25 分钟', level: '极简', seasons: ['winter','autumn'], conditions: ['dry','immunity','gut'],
+    story: '秋冬暖气房里嗓子发干时，上海人爱煮一壶荸荠甘蔗水。清清淡淡的甜，不腻不药气，温热喝下去，喉咙和胃口都润了。',
+    ingredients: ['荸荠 / 马蹄 6–8 个（去皮切半）', '甘蔗 2 小段（去皮切块）', '（可选）红枣 2 枚、清水 800ml'],
+    steps: ['荸荠与甘蔗洗净去皮切块。', '入锅加清水，大火煮开转小火煮 20 分钟。', '滤出汤水温热饮用，煮软的荸荠也可一起吃。'],
+    tip: '不用另外加糖，甘蔗与荸荠本身已够清甜；当作秋冬下午的温热饮品，别当水大量灌。',
+    caution: '含天然糖分，糖尿病与控糖者少喝；霉变红心甘蔗绝对不可使用；脾胃虚寒者温热少量；生荸荠可能带姜片虫，务必煮熟。'
+  },
+  {
+    id: 'shanghai-caifan', name: '上海青菜咸肉菜饭', jp: '青菜と塩豚の炊き込みご飯',
+    time: '35 分钟', level: '家常', seasons: ['winter','autumn','all'], conditions: ['fatigue','spleen','gut','cold'],
+    story: '霜打过的青菜甜，配一点咸肉丁与粳米一起焖。揭开锅盖那一下，饭粒油润、菜香扑面，是上海人心里最朴素的一碗「家里味道」。',
+    ingredients: ['粳米 2 杯', '上海青或矮脚青菜 250g', '咸肉 40g（切小丁、泡洗）', '姜末 少许、清水 比平时略少一点'],
+    steps: ['米淘洗后按平时略少的水量入锅；青菜洗净切粗丝，沥干。', '少油煸香咸肉丁与姜末，下青菜大火炒至微微塌软（不必炒熟透）。', '把菜铺在米上，按煮饭键；焖好后拌匀，先尝咸淡再决定是否补味。'],
+    tip: '青菜先煸去一部分水，饭才不会湿烂；咸肉只需一点点提香，也能换鲜肉丁；配一碗清淡汤与煎蛋更均衡。',
+    caution: '咸肉钠高，高血压、肾病者改用少量鲜肉或纯素菜饭；腊味腌制食品不宜常大量吃；控糖者注意米饭份量，可掺三分之一糙米。'
+  },
+  {
+    id: 'jimaocai-fensi', name: '鸡毛菜粉丝汤', jp: '若菜と春雨の汁',
+    time: '12 分钟', level: '极简', seasons: ['all','spring','summer'], conditions: ['gut','dry','fatigue','sluggish','daytime-sleepy'],
+    story: '下班回家不想开火，烧一锅水，下泡软的粉丝与一把鸡毛菜，滴几滴香油。十分钟端上桌，清爽得像给忙乱的一天按了暂停。',
+    ingredients: ['鸡毛菜 150g', '绿豆粉丝 1 小把（温水泡软）', '清汤或清水 600ml', '（可选）虾皮一小撮、鸡蛋 1 个', '香油 几滴、盐 极少'],
+    steps: ['清汤煮开，下泡软粉丝煮 3 分钟。', '下鸡毛菜烫 30–60 秒至变翠绿，可同时淋入蛋花。', '极少盐调味，滴几滴香油出锅。'],
+    tip: '鸡毛菜最后下、别久煮；想更顶饱可加一个水煮蛋或几块豆腐；汤底清，晚饭喝也不负担。',
+    caution: '粉丝是淀粉，控糖者减量、多放菜与蛋白；虾皮钠高，控压者不加；痛风者用清汤而非浓肉汤。'
+  },
+  {
+    id: 'fanqie-jidan-mian', name: '番茄鸡蛋面', jp: 'トマトと卵の麺',
+    time: '15 分钟', level: '极简', seasons: ['all'], conditions: ['fatigue','spleen','mood','daytime-sleepy','dry'],
+    story: '不知道吃什么的时候，上海人家里常端出这一碗。番茄炒出红汁，鸡蛋嫩嫩地裹着汤，面条吸了酸甜，简单却总能把人安抚下来。',
+    ingredients: ['切面 120g', '番茄 1–2 个', '鸡蛋 2 个', '葱花 少许、盐 极少、清水 550ml'],
+    steps: ['鸡蛋打散炒至半凝固盛出；番茄切块少油炒出沙与汁。', '加清水煮开，下面条煮至将熟，倒回鸡蛋同煮 1 分钟。', '极少盐调味，撒葱花；可另加一把青菜。'],
+    tip: '番茄去皮口感更柔；想稳血糖就少喝汤、多配青菜与鸡蛋，面条煮得偏硬一点；别加太多糖提酸甜。',
+    caution: '胃酸过多或胃食管反流者番茄减量、别吃太急；麸质不耐受改米粉；控压者控制汤里盐量。'
+  },
+  {
+    id: 'xiaren-wandou', name: '虾仁炒豌豆', jp: '海老とグリンピースの炒め物',
+    time: '15 分钟', level: '极简', seasons: ['spring','all'], conditions: ['fatigue','hair','overtraining','mood','prolactin'],
+    story: '青翠的豌豆配粉白的虾仁，大火一翻就出了锅。清爽、高蛋白，颜色亮得像把好心情也一起端上了桌。',
+    ingredients: ['鲜虾仁 150g（或河虾仁）', '豌豆 150g', '胡萝卜丁 少许（可选）', '姜丝 少许、盐 极少、植物油 1 小勺'],
+    steps: ['虾仁去虾线，用厨房纸吸干；豌豆沸水焯 2 分钟保持翠绿。', '热锅少油滑炒虾仁至刚变色盛出。', '下豌豆与胡萝卜丁翻炒，倒回虾仁，极少盐调味即起锅。'],
+    tip: '虾仁别炒老，变色就盛；豌豆焯过水再炒更稳；配一小碗糙米饭就是轻负担的一餐。',
+    caution: '虾类过敏者改用鸡胸丁或豆腐丁；豆类胀气者豌豆减量；痛风急性期遵医嘱控海鲜与豆类。'
+  }
+]);
+
+/* 吃饱睡足等幸福 · 药膳手帖 交互逻辑（iOS Safari 兼容） */
+(function () {
+  'use strict';
+  var YS = window.YS;
+  var $ = function (s, root) { return (root || document).querySelector(s); };
+  var $$ = function (s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
+
+  var STORE_FAV = 'ys_fav_v1';
+  var STORE_DIARY = 'ys_diary_v1';
+  var MOODS = ['松弛', '有点累', '紧绷', '睡得香', '闷闷的', '暖暖的'];
+
+  function readStore(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function writeStore(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var state = {
+    season: seasonByMonth(new Date().getMonth() + 1),
+    favs: readStore(STORE_FAV, {}),
+    diaries: readStore(STORE_DIARY, []),
+    foodCat: '全部',
+    foodQuery: '',
+    recipeFilter: '全部',
+    globalQuery: '',
+    todayIdx: 0,
+    mood: '松弛'
+  };
+
+  /* 工具 */
+  function seasonByMonth(m) {
+    if (m >= 2 && m <= 4) return 'spring';
+    if (m >= 5 && m <= 6) return 'summer';
+    if (m >= 7 && m <= 8) return 'late-summer';
+    if (m >= 9 && m <= 10) return 'autumn';
+    return 'winter';
+  }
+  function getSeason(id) {
+    for (var i = 0; i < YS.seasons.length; i++) if (YS.seasons[i].id === id) return YS.seasons[i];
+    return YS.seasons[0];
+  }
+  function getRecipe(id) {
+    for (var i = 0; i < YS.recipes.length; i++) if (YS.recipes[i].id === id) return YS.recipes[i];
+    return null;
+  }
+  function getCondition(id) {
+    for (var i = 0; i < YS.conditions.length; i++) if (YS.conditions[i].id === id) return YS.conditions[i];
+    return null;
+  }
+  function icon(name) { return '<svg><use href="#i-' + (name || 'leaf') + '"/></svg>'; }
+  function favKey(type, id) { return type + ':' + id; }
+  function isFav(type, id) { return !!state.favs[favKey(type, id)]; }
+  function toggleFav(type, id, label) {
+    var k = favKey(type, id);
+    if (state.favs[k]) { delete state.favs[k]; toast('已从收藏移除'); }
+    else { state.favs[k] = { type: type, id: id, label: label, time: Date.now() }; toast('收进手账啦'); }
+    writeStore(STORE_FAV, state.favs);
+    updateFavButtons();
+    renderFavList();
+  }
+  function heartSvg(on) {
+    return '<svg fill="' + (on ? 'currentColor' : 'none') + '"><use href="#i-heart"/></svg>';
+  }
+  function favBtn(type, id, label, cls) {
+    return '<button class="' + (cls || 'fav-mark') + (isFav(type, id) ? ' on' : '') + '" data-fav-type="' + type + '" data-fav-id="' + esc(id) + '" data-fav-label="' + esc(label) + '" aria-label="收藏">' + heartSvg(isFav(type, id)) + '</button>';
+  }
+  function updateFavButtons() {
+    $$('[data-fav-type]').forEach(function (btn) {
+      var on = isFav(btn.getAttribute('data-fav-type'), btn.getAttribute('data-fav-id'));
+      btn.classList.toggle('on', on);
+      var svg = btn.querySelector('svg');
+      if (svg) svg.setAttribute('fill', on ? 'currentColor' : 'none');
+    });
+  }
+  var toastTimer;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1900);
+  }
+
+  /* 导航 */
+  function go(page) {
+    $$('.page').forEach(function (p) { p.classList.remove('active'); });
+    var target = $('#page-' + page);
+    if (target) target.classList.add('active');
+    $$('.tab').forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-tab') === page); });
+    window.scrollTo(0, 0);
+    if (page === 'diary') { renderDiary(); renderFavList(); }
+    if (page === 'search') renderSearch();
+    if (page === 'assistant') { var log = $('#chat-log'); log.scrollTop = log.scrollHeight; }
+  }
+  function applySeasonTheme(id) {
+    var s = getSeason(id);
+    var r = document.documentElement.style;
+    r.setProperty('--season', s.color);
+    r.setProperty('--season-soft', s.soft);
+    r.setProperty('--season-accent', s.accent);
+  }
+
+  /* 首页 */
+  function seasonRecipes() {
+    return YS.recipes.filter(function (r) { return r.seasons.indexOf(state.season) >= 0 || r.seasons.indexOf('all') >= 0; });
+  }
+  function renderDramaStrip() {
+    var list = YS.recipes.filter(function (r) { return r.drama; });
+    $('#drama-strip').innerHTML = list.map(function (r) {
+      return '<div class="list-card" role="button" tabindex="0" style="flex:0 0 215px;min-height:118px" data-open-recipe="' + esc(r.id) + '">' +
+        '<div class="li-top"><span class="stamp clay">剧中同款</span>' + favBtn('recipe', r.id, r.name) + '</div>' +
+        '<div class="li-title">' + esc(r.name) + '</div>' +
+        '<div class="li-sub">' + esc(r.jp || r.seasons.join(' · ')) + '</div>' +
+        '<div class="li-desc">' + esc(r.story) + '</div></div>';
+    }).join('');
+  }
+  function renderRhythm() {
+    $('#rhythm-preview').innerHTML = YS.rhythm.map(function (x) {
+      return '<div class="rhythm-item"><div class="rhythm-time">' + esc(x.time) + ' · ' + esc(x.tag) + '</div>' +
+        '<div class="rhythm-title">' + esc(x.title) + '</div><div class="rhythm-text">' + esc(x.text) + '</div></div>';
+    }).join('');
+  }
+
+  /* 四季 */
+  function renderSeasonTabs() {
+    $('#season-tabs').innerHTML = YS.seasons.map(function (s) {
+      return '<button class="chip dot' + (s.id === state.season ? ' active' : '') + '" data-season="' + s.id + '" style="--c:' + s.color + '">' +
+        esc(s.name) + ' · ' + esc(s.label.split('·')[1].trim()) + '</button>';
+    }).join('');
+  }
+  function renderSeasonPanel() {
+    var s = getSeason(state.season);
+    var rec = getRecipe(s.recipeId);
+    var good = s.good.map(function (g) {
+      return '<li><b>' + esc(g[0]) + '</b><em>' + esc(g[1]) + '</em></li>';
+    }).join('');
+    var limit = s.limit.map(function (x) {
+      return '<li><b>' + esc(x[0]) + '</b> · ' + esc(x[1]) + '</li>';
+    }).join('');
+    var terms = s.terms.map(function (t) {
+      return '<div class="term"><b>' + esc(t[0]) + '</b><p>' + esc(t[1]) + '</p></div>';
+    }).join('');
+    $('#season-panel').innerHTML =
+      '<div class="season-banner" data-kanji="' + esc(s.name) + '">' +
+      '<span class="stamp">当季 · ' + esc(s.period) + '</span>' +
+      '<h2 style="margin-top:10px">' + esc(s.label) + '</h2>' +
+      '<div class="season-jp">' + esc(s.jp) + ' · ' + esc(s.months) + '</div>' +
+      '<p class="season-mood">' + esc(s.mood) + '</p>' +
+      '<p class="season-basis">' + esc(s.basis) + '</p></div>' +
+      '<div class="pair-grid">' +
+      '<div class="pair-box"><h4>' + icon('leaf') + ' 宜常端上桌</h4><ul class="food-list">' + good + '</ul></div>' +
+      '<div class="pair-box"><h4 style="color:var(--clay)">' + icon('pot') + ' 少一点更好</h4><ul class="avoid-list">' + limit + '</ul>' +
+      '<div class="dashed"></div><div class="hand">当季一盏茶</div>' +
+      '<div style="font-size:13px;margin-top:4px"><b style="font-family:var(--serif)">' + esc(s.tea[0]) + '</b><br><span style="color:var(--ink-soft);font-size:12px">' + esc(s.tea[1]) + '</span></div></div>' +
+      '</div>' +
+      '<div class="drama-quote">「' + esc(s.dramaNote) + '」</div>' +
+      (rec ? '<div class="card" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px">' +
+        '<div><span class="stamp wood">这一季推荐</span><div class="li-title" style="margin-top:6px">' + esc(rec.name) + '</div>' +
+        '<div class="li-sub">' + esc(rec.time) + ' · ' + esc(rec.story.slice(0, 38)) + '…</div></div>' +
+        '<button class="link-btn" data-open-recipe="' + esc(rec.id) + '">看做法 ' + icon('arrow') + '</button></div>' : '') +
+      '<div class="sec-head" style="margin-top:22px"><div><h3 style="font-size:16px">顺着节气慢慢吃</h3></div></div>' +
+      '<div class="terms-grid">' + terms + '</div>';
+  }
+
+  /* 调理 */
+  function renderConditions() {
+    $('#condition-grid').innerHTML = YS.conditions.map(function (c) {
+      return '<button class="cond-card" data-open-condition="' + esc(c.id) + '">' +
+        '<div class="cond-ico">' + icon(c.icon) + '</div>' +
+        '<div style="flex:1;min-width:0"><div class="li-title">' + esc(c.title) + '</div>' +
+        '<div class="li-sub">' + esc(c.subtitle) + '</div>' +
+        '<div class="li-tags">' + c.tags.slice(0, 3).map(function (t, i) {
+          return '<span class="tag' + (i === 0 ? '' : ' alt') + '">' + esc(t) + '</span>';
+        }).join('') + '</div></div></button>';
+    }).join('');
+  }
+
+  /* 图鉴 */
+  function renderFoodCats() {
+    var cats = ['全部'].concat(YS.categories);
+    $('#food-cats').innerHTML = cats.map(function (c) {
+      return '<button class="chip' + (state.foodCat === c ? ' active' : '') + '" data-food-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+  function renderIngredients() {
+    var q = state.foodQuery.trim().toLowerCase();
+    var list = YS.ingredients.filter(function (x) {
+      if (state.foodCat !== '全部' && x.cat !== state.foodCat) return false;
+      if (!q) return true;
+      return [x.name, x.cat, x.nature, x.meridian, x.effect, x.nutrition, x.how].join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+    $('#food-count').textContent = '收录 ' + YS.ingredients.length + ' 味 · 当前显示 ' + list.length + ' 味';
+    if (!list.length) { $('#ingredient-grid').innerHTML = '<div class="empty">没有找到这味食材，换个词试试吧</div>'; return; }
+    $('#ingredient-grid').innerHTML = list.map(function (x, i) {
+      return '<button class="ing-card" data-open-ing="' + esc(x.name) + '">' +
+        '<div class="ing-head"><div><span class="ing-name">' + esc(x.name) + '</span> <span class="ing-nature">' + esc(x.nature.split('，')[0]) + '</span></div>' +
+        '<span class="ing-cat">' + esc(x.cat) + '</span></div>' +
+        '<div class="ing-effect">' + esc(x.effect) + '</div>' +
+        '<div class="li-tags">' + '<span class="tag">' + esc(x.nutrition.slice(0, 16)) + '…</span></div></button>';
+    }).join('');
+  }
+
+  /* 食谱 */
+  var RECIPE_FILTERS = [
+    { id: '全部', label: '全部' },
+    { id: 'drama', label: '剧中同款' },
+    { id: 'spring', label: '春' }, { id: 'summer', label: '夏' },
+    { id: 'late-summer', label: '长夏' }, { id: 'autumn', label: '秋' },
+    { id: 'winter', label: '冬' },
+    { id: 'prolactin', label: '激素平衡' },
+    { id: 'sleep', label: '安神好眠' },
+    { id: 'hair', label: '掉发养护' },
+    { id: 'mood', label: '情绪平稳' },
+    { id: 'menopause', label: '更年期' },
+    { id: 'overtraining', label: '运动恢复' },
+    { id: 'daytime-sleepy', label: '醒来有精神' },
+    { id: 'sensitivity', label: '舒缓敏感' },
+    { id: 'brain-fog', label: '脑雾清醒' }
+  ];
+  function renderRecipeFilters() {
+    $('#recipe-filters').innerHTML = RECIPE_FILTERS.map(function (f) {
+      return '<button class="chip' + (state.recipeFilter === f.id ? ' active' : '') + '" data-recipe-filter="' + esc(f.id) + '">' + esc(f.label) + '</button>';
+    }).join('');
+  }
+  function renderRecipes() {
+    var f = state.recipeFilter;
+    var list = YS.recipes.filter(function (r) {
+      if (f === '全部') return true;
+      if (f === 'drama') return r.drama;
+      return r.seasons.indexOf(f) >= 0 || r.conditions.indexOf(f) >= 0;
+    });
+    if (!list.length) { $('#recipe-grid').innerHTML = '<div class="empty">这一栏暂时没有方子</div>'; return; }
+    $('#recipe-grid').innerHTML = list.map(function (r) {
+      return '<div class="recipe-card" role="button" tabindex="0" data-open-recipe="' + esc(r.id) + '">' +
+        '<div class="recipe-top"><div><div class="recipe-name">' + esc(r.name) + '</div>' +
+        (r.jp ? '<div class="recipe-jp">' + esc(r.jp) + '</div>' : '') + '</div>' +
+        '<div style="display:flex;align-items:center;gap:2px">' + (r.drama ? '<span class="stamp clay">剧中</span>' : '') + favBtn('recipe', r.id, r.name) + '</div></div>' +
+        '<div class="li-desc">' + esc(r.story) + '</div>' +
+        '<div class="recipe-info"><span>' + esc(r.time) + '</span><span>' + esc(r.level) + '</span></div></div>';
+    }).join('');
+  }
+
+  /* 详情抽屉 */
+  var overlay = $('#overlay'), sheet = $('#sheet'), sheetBody = $('#sheet-body');
+  function openSheet(kicker, html) {
+    $('#sheet-kicker').textContent = kicker;
+    sheetBody.innerHTML = html;
+    sheetBody.scrollTop = 0;
+    overlay.classList.add('show');
+    sheet.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    overlay.classList.remove('show');
+    sheet.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  function openRecipe(id) {
+    var r = getRecipe(id); if (!r) return;
+    var seasons = r.seasons.map(function (s) { return s === 'all' ? '四季' : getSeason(s).name; }).join('、');
+    var html =
+      '<h2 class="sheet-title">' + esc(r.name) + '</h2>' +
+      '<div class="sheet-sub">' + (r.jp ? esc(r.jp) + ' · ' : '') + esc(r.time) + ' · ' + esc(r.level) + ' · 适合 ' + esc(seasons) + '</div>' +
+      (r.drama ? '<div style="margin-top:10px"><span class="stamp clay">剧中同款灵感</span></div>' : '') +
+      '<div class="drama-quote" style="margin-top:14px">' + esc(r.story) + '</div>' +
+      '<div class="sheet-section"><h4>材料</h4><ul class="ing-list">' + r.ingredients.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="sheet-section"><h4>做法</h4><ol class="step-list">' + r.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+      '<div class="sheet-section"><h4>温柔小提示</h4><div class="info-row">' + esc(r.tip) + '</div></div>' +
+      '<div class="sheet-section"><h4>食用注意</h4><div class="info-row" style="color:var(--clay)">' + esc(r.caution) + '</div></div>' +
+      '<div class="sheet-actions"><button class="btn-main" data-fav-toggle="recipe" data-fav-id="' + esc(r.id) + '" data-fav-label="' + esc(r.name) + '">' + heartSvg(isFav('recipe', r.id)) + ' 收进手账</button>' +
+      '<button class="btn-sub" data-sheet-close>慢慢来</button></div>';
+    openSheet('汤方食谱', html);
+  }
+  function openIngredient(name) {
+    var x = null;
+    for (var i = 0; i < YS.ingredients.length; i++) if (YS.ingredients[i].name === name) x = YS.ingredients[i];
+    if (!x) return;
+    var seasons = (x.seasons.indexOf('all') >= 0 ? ['四季'] : x.seasons.map(function (s) { return getSeason(s).name; })).join('、');
+    var conds = x.for.map(function (cid) { var c = getCondition(cid); return c ? c.title.split(' · ')[0] : ''; }).filter(Boolean);
+    var html =
+      '<h2 class="sheet-title">' + esc(x.name) + '</h2>' +
+      '<div class="sheet-sub">' + esc(x.cat) + ' · ' + esc(x.nature) + ' · 归 ' + esc(x.meridian) + '经</div>' +
+      '<div class="sheet-section"><h4>传统食养</h4><div class="info-row">' + esc(x.effect) + '</div></div>' +
+      '<div class="sheet-section"><h4>现代营养一眼</h4><div class="info-row">' + esc(x.nutrition) + '</div></div>' +
+      '<div class="sheet-section"><h4>怎么吃更舒服</h4><div class="info-row">' + esc(x.how) + '</div></div>' +
+      '<div class="sheet-section"><h4>适合季节与状态</h4><div class="eat-grid">' +
+      '<div class="eat-item"><b>季节</b><span>' + esc(seasons) + '</span></div>' +
+      '<div class="eat-item"><b>状态</b><span>' + esc(conds.join('、') || '日常调养') + '</span></div></div></div>' +
+      '<div class="sheet-section"><h4>留意这些</h4><div class="info-row" style="color:var(--clay)">' + esc(x.caution) + '</div></div>' +
+      '<p class="hand" style="margin-top:16px">性味归经与传统功效来自中医食养文献，作日常参考，不作疾病治疗承诺。</p>' +
+      '<div class="sheet-actions"><button class="btn-main" data-fav-toggle="ingredient" data-fav-id="' + esc(x.name) + '" data-fav-label="' + esc(x.name) + '">' + heartSvg(isFav('ingredient', x.name)) + ' 收进手账</button>' +
+      '<button class="btn-sub" data-sheet-close>好啦</button></div>';
+    openSheet('药食同源图鉴', html);
+  }
+  function openCondition(id) {
+    var c = getCondition(id); if (!c) return;
+    var why = c.why.map(function (w) { return '<div class="info-row"><b>' + esc(w[0]) + '</b>' + esc(w[1]) + '</div>'; }).join('');
+    var eat = c.eat.map(function (e) { return '<div class="eat-item"><b>' + esc(e[0]) + '</b><span>' + esc(e[1]) + '</span></div>'; }).join('');
+    var avoid = c.avoid.map(function (e) { return '<div class="eat-item avoid"><b>' + esc(e[0]) + '</b><span>' + esc(e[1]) + '</span></div>'; }).join('');
+    var life = c.lifestyle.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
+    var rec = getRecipe(c.recipeId);
+    var html =
+      '<h2 class="sheet-title">' + esc(c.title) + '</h2>' +
+      '<div class="sheet-sub">' + esc(c.subtitle) + '</div>' +
+      '<div class="li-tags" style="margin-top:10px">' + c.tags.map(function (t) { return '<span class="tag alt">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<p class="sheet-p" style="margin-top:14px">' + esc(c.intro) + '</p>' +
+      (c.important ? '<div class="alert-box" style="margin-top:14px"><b>先读这一句</b>' + esc(c.important) + '</div>' : '') +
+      '<div class="sheet-section"><h4>为什么会这样</h4>' + why + '</div>' +
+      '<div class="sheet-section"><h4>可以温和地吃这些</h4><div class="eat-grid">' + eat + '</div></div>' +
+      '<div class="sheet-section"><h4>这些先少一点</h4><div class="eat-grid">' + avoid + '</div></div>' +
+      (rec ? '<div class="sheet-section"><h4>推荐的一碗</h4><div class="card-flat" style="display:flex;justify-content:space-between;align-items:center;gap:10px">' +
+        '<div><div class="li-title">' + esc(rec.name) + '</div><div class="li-sub">' + esc(rec.time) + ' · ' + esc(rec.tip.slice(0, 34)) + '…</div></div>' +
+        '<button class="link-btn" data-open-recipe="' + esc(rec.id) + '">看做法 ' + icon('arrow') + '</button></div></div>' : '') +
+      '<div class="sheet-section"><h4>生活里的小照顾</h4><ol class="step-list">' + life + '</ol></div>' +
+      '<div class="alert-box"><b>什么时候该看医生</b>' + esc(c.doctor) + '</div>' +
+      '<div class="sheet-actions"><button class="btn-main" data-fav-toggle="condition" data-fav-id="' + esc(c.id) + '" data-fav-label="' + esc(c.title) + '">' + heartSvg(isFav('condition', c.id)) + ' 收进手账</button>' +
+      '<button class="btn-sub" data-sheet-close>我知道了</button></div>';
+    openSheet('身心调理', html);
+  }
+
+  /* 全局搜索 */
+  function renderSearch() {
+    var q = state.globalQuery.trim().toLowerCase();
+    var box = $('#search-results');
+    if (!q) {
+      box.innerHTML = '<div class="empty">' + icon('sparkle') + '试试搜「泌乳素」「压力」「银耳」「小米」</div>' +
+        '<div class="hscroll" style="justify-content:center;flex-wrap:wrap">' +
+        ['山药', '压力', '银耳', '失眠', '鲈鱼', '上海青', '腌笃鲜', '掉发', '更年期', '运动过量'].map(function (k) {
+          return '<button class="chip" data-quick-query="' + k + '">' + k + '</button>';
+        }).join('') + '</div>';
+      return;
+    }
+    var cs = YS.conditions.filter(function (c) { return [c.title, c.subtitle, c.intro, c.tags.join(' ')].join(' ').toLowerCase().indexOf(q) >= 0; });
+    var rs = YS.recipes.filter(function (r) { return [r.name, r.jp, r.story, r.ingredients.join(' ')].join(' ').toLowerCase().indexOf(q) >= 0; });
+    var is = YS.ingredients.filter(function (x) { return [x.name, x.cat, x.nature, x.effect, x.nutrition].join(' ').toLowerCase().indexOf(q) >= 0; });
+    var html = '';
+    if (cs.length) html += '<div class="result-group"><h4>身心状态 · ' + cs.length + '</h4><div class="grid">' + cs.map(function (c) {
+      return '<button class="cond-card" data-open-condition="' + esc(c.id) + '"><div class="cond-ico">' + icon(c.icon) + '</div><div><div class="li-title">' + esc(c.title) + '</div><div class="li-sub">' + esc(c.subtitle) + '</div></div></button>';
+    }).join('') + '</div></div>';
+    if (rs.length) html += '<div class="result-group"><h4>汤方食谱 · ' + rs.length + '</h4><div class="grid">' + rs.map(function (r) {
+      return '<div class="recipe-card" role="button" tabindex="0" data-open-recipe="' + esc(r.id) + '"><div class="recipe-name">' + esc(r.name) + '</div><div class="li-desc">' + esc(r.story) + '</div></button>';
+    }).join('') + '</div></div>';
+    if (is.length) html += '<div class="result-group"><h4>食材图鉴 · ' + is.length + '</h4><div class="grid">' + is.map(function (x) {
+      return '<button class="ing-card" data-open-ing="' + esc(x.name) + '"><div class="ing-head"><span class="ing-name">' + esc(x.name) + '</span><span class="ing-cat">' + esc(x.cat) + '</span></div><div class="ing-effect">' + esc(x.effect) + '</div></button>';
+    }).join('') + '</div></div>';
+    box.innerHTML = html || '<div class="empty">暂时没有找到，换个说法试试？</div>';
+  }
+
+  /* 手账 */
+  function renderDiary() {
+    $('#mood-row').innerHTML = MOODS.map(function (m) {
+      return '<button class="chip' + (state.mood === m ? ' active' : '') + '" data-mood="' + esc(m) + '">' + esc(m) + '</button>';
+    }).join('');
+    if (!state.diaries.length) {
+      $('#diary-list').innerHTML = '<div class="empty">' + icon('note') + '还没有记录。今天吃的一碗热粥，也值得被记下来。</div>';
+      return;
+    }
+    $('#diary-list').innerHTML = state.diaries.map(function (d) {
+      return '<div class="diary-item"><div class="diary-head"><span class="stamp">' + esc(d.mood) + '</span><span class="diary-date">' + esc(d.date) + '</span>' +
+        '<button class="del-btn" data-del-diary="' + esc(d.id) + '" aria-label="删除">' + icon('trash') + '</button></div>' +
+        '<div class="diary-text">' + esc(d.text) + '</div></div>';
+    }).join('');
+  }
+  function renderFavList() {
+    var favs = Object.keys(state.favs).map(function (k) { return state.favs[k]; }).sort(function (a, b) { return b.time - a.time; });
+    $('#fav-count').textContent = '共 ' + favs.length + ' 项';
+    if (!favs.length) { $('#fav-list').innerHTML = '<div class="empty">' + icon('heart') + '点一下小爱心，把喜欢的方子和食材收在这里</div>'; return; }
+    $('#fav-list').innerHTML = '<div class="grid">' + favs.map(function (f) {
+      var openAttr = f.type === 'recipe' ? 'data-open-recipe' : (f.type === 'ingredient' ? 'data-open-ing' : 'data-open-condition');
+      var typeLabel = f.type === 'recipe' ? '食谱' : (f.type === 'ingredient' ? '食材' : '状态');
+      return '<div class="list-card" role="button" tabindex="0" ' + openAttr + '="' + esc(f.id) + '">' +
+        '<div class="li-top"><span class="stamp wood">' + typeLabel + '</span>' + favBtn(f.type, f.id, f.label) + '</div>' +
+        '<div class="li-title">' + esc(f.label) + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  /* 事件委托 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var el;
+    function closest(sel) { return t.closest ? t.closest(sel) : null; }
+
+    if ((el = closest('[data-goto]'))) { go(el.getAttribute('data-goto')); return; }
+    if ((el = closest('.tab'))) { go(el.getAttribute('data-tab')); return; }
+    if ((el = closest('[data-season]'))) {
+      state.season = el.getAttribute('data-season');
+      applySeasonTheme(state.season);
+      renderSeasonTabs(); renderSeasonPanel(); renderToday();
+      return;
+    }
+    if ((el = closest('[data-food-cat]'))) {
+      state.foodCat = el.getAttribute('data-food-cat');
+      renderFoodCats(); renderIngredients(); return;
+    }
+    if ((el = closest('[data-recipe-filter]'))) {
+      state.recipeFilter = el.getAttribute('data-recipe-filter');
+      renderRecipeFilters(); renderRecipes(); return;
+    }
+    if ((el = closest('[data-mood]'))) { state.mood = el.getAttribute('data-mood'); renderDiary(); return; }
+    if ((el = closest('[data-quick-query]'))) {
+      state.globalQuery = el.getAttribute('data-quick-query');
+      $('#global-search').value = state.globalQuery;
+      renderSearch(); return;
+    }
+    if ((el = closest('[data-fav-toggle]'))) {
+      toggleFav(el.getAttribute('data-fav-toggle'), el.getAttribute('data-fav-id'), el.getAttribute('data-fav-label'));
+      var svg = el.querySelector('svg'); if (svg) svg.setAttribute('fill', isFav(el.getAttribute('data-fav-toggle'), el.getAttribute('data-fav-id')) ? 'currentColor' : 'none');
+      return;
+    }
+    if ((el = closest('[data-fav-type]'))) {
+      e.stopPropagation();
+      toggleFav(el.getAttribute('data-fav-type'), el.getAttribute('data-fav-id'), el.getAttribute('data-fav-label'));
+      return;
+    }
+    if ((el = closest('[data-open-recipe]'))) { openRecipe(el.getAttribute('data-open-recipe')); return; }
+    if ((el = closest('[data-open-ing]'))) { openIngredient(el.getAttribute('data-open-ing')); return; }
+    if ((el = closest('[data-open-condition]'))) { openCondition(el.getAttribute('data-open-condition')); return; }
+    if ((el = closest('[data-del-diary]'))) {
+      var did = el.getAttribute('data-del-diary');
+      state.diaries = state.diaries.filter(function (d) { return d.id !== did; });
+      writeStore(STORE_DIARY, state.diaries);
+      renderDiary(); toast('已删除这条小记'); return;
+    }
+    if ((el = closest('[data-sheet-close],#sheet-close')) || el === overlay) { closeSheet(); return; }
+    if ((el = closest('#btn-shuffle'))) { state.todayIdx++; renderToday(); return; }
+    if ((el = closest('#hero-go'))) { document.getElementById('today-section').scrollIntoView({ behavior: 'smooth' }); return; }
+    if ((el = closest('#btn-search'))) { go('search'); setTimeout(function () { $('#global-search').focus(); }, 220); return; }
+    if ((el = closest('#btn-assistant'))) { go('assistant'); return; }
+    if ((el = closest('#btn-diary'))) { go('diary'); return; }
+    if ((el = closest('#ask-from-today'))) {
+      var tname = $('#today-card .today-name').firstChild ? $('#today-card .today-name').firstChild.textContent.trim() : '';
+      go('assistant');
+      $('#chat-input').value = tname ? '今天推荐的「' + tname + '」适合我吗？' : '今天推荐的一膳适合我吗？';
+      $('#chat-input').focus();
+      return;
+    }
+    if ((el = closest('#assistant-settings'))) { openAssistantSettings(); return; }
+    if ((el = closest('#ai-toggle'))) {
+      el.classList.toggle('active');
+      el.textContent = el.classList.contains('active') ? '已开启' : '未开启（点击开启）';
+      return;
+    }
+    if ((el = closest('[data-save-ai]'))) {
+      var enabled = $('#ai-toggle').classList.contains('active');
+      var base = $('#ai-baseurl').value.trim();
+      var key = $('#ai-key').value.trim();
+      var model = $('#ai-model').value.trim() || 'gpt-4o-mini';
+      if (enabled && (!/^https?:\/\//.test(base) || !key)) { toast('请填写有效的 API 地址与密钥'); return; }
+      stateChat.aiCfg = { enabled: enabled, baseUrl: base, apiKey: key, model: model };
+      writeStore(STORE_AI, stateChat.aiCfg);
+      renderChat(); closeSheet(); toast('助手设置已保存');
+      return;
+    }
+    if ((el = closest('[data-chat-prompt]'))) { sendChat(el.getAttribute('data-chat-prompt')); return; }
+    if ((el = closest('#chat-send'))) { sendChat($('#chat-input').value); return; }
+    if ((el = closest('#chat-clear'))) {
+      stateChat.logs = []; writeStore(STORE_CHAT, stateChat.logs); renderChat(); toast('对话已清空'); return;
+    }
+    if ((el = closest('#go-disclaimer'))) { go('about'); return; }
+    if ((el = closest('#save-diary'))) {
+      var text = $('#diary-text').value.trim();
+      if (!text) { toast('写一句今天吃过的东西吧'); return; }
+      var now = new Date();
+      state.diaries.unshift({
+        id: String(now.getTime()),
+        date: now.getFullYear() + '.' + (now.getMonth() + 1) + '.' + now.getDate(),
+        mood: state.mood,
+        text: text
+      });
+      if (state.diaries.length > 100) state.diaries.length = 100;
+      writeStore(STORE_DIARY, state.diaries);
+      $('#diary-text').value = '';
+      renderDiary(); toast('记下啦，今天也辛苦了'); return;
+    }
+  });
+
+  $('#food-search').addEventListener('input', function (e) { state.foodQuery = e.target.value; renderIngredients(); });
+  $('#global-search').addEventListener('input', function (e) { state.globalQuery = e.target.value; renderSearch(); });
+  $('#chat-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat($('#chat-input').value); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (e.key === 'Enter' || e.key === ' ') {
+      var card = e.target.closest ? e.target.closest('[role="button"][data-open-recipe],[role="button"][data-open-ing],[role="button"][data-open-condition]') : null;
+      if (card) {
+        e.preventDefault();
+        if (card.hasAttribute('data-open-recipe')) openRecipe(card.getAttribute('data-open-recipe'));
+        else if (card.hasAttribute('data-open-ing')) openIngredient(card.getAttribute('data-open-ing'));
+        else openCondition(card.getAttribute('data-open-condition'));
+      }
+    }
+  });
+
+  /* 下滑关闭抽屉 */
+  var touchY = 0;
+  sheet.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+  sheet.addEventListener('touchend', function (e) {
+    var dy = e.changedTouches[0].clientY - touchY;
+    if (dy > 85 && sheetBody.scrollTop <= 2) closeSheet();
+  }, { passive: true });
+
+  /* ============ 今日一膳 · 每日自动更新 ============ */
+  var STORE_CHAT = 'ys_chat_v1';
+  var STORE_AI = 'ys_ai_cfg_v1';
+  function dateKey(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function dayNum(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+  function solarTerm(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    var table = [
+      [1,5,'小寒','温补潜藏，早睡晚起'], [1,20,'大寒','渐渐转清淡，为春天留余地'],
+      [2,4,'立春','省酸增甘，尝一口春鲜'], [2,19,'雨水','湿气渐起，山药小米暖脾胃'],
+      [3,5,'惊蛰','梨与百合润一润'], [3,20,'春分','寒热平分，饭菜求平衡'],
+      [4,4,'清明','荠菜春笋尝鲜，清淡为上'], [4,20,'谷雨','薏米赤小豆，替梅雨铺路'],
+      [5,5,'立夏','尝新果喝清茶，养心安神'], [5,21,'小满','苦菜冬瓜，清热不寒凉'],
+      [6,5,'芒种','薏米扁豆，忙着祛湿'], [6,21,'夏至','一碗温热面，别贪凉'],
+      [7,7,'小暑','莲子百合羹，睡得安稳些'], [7,22,'大暑','绿豆汤温喝，补水补气'],
+      [8,7,'立秋','先健脾，再谈贴秋膘'], [8,23,'处暑','早晚转凉，姜枣茶温一温'],
+      [9,7,'白露','露重湿凉，少食生冷'], [9,23,'秋分','润燥与健脾并重'],
+      [10,8,'寒露','脚踝别受凉，黑芝麻糊暖起来'], [10,23,'霜降','柿子栗子应季，补而不燥'],
+      [11,7,'立冬','补冬但不猛补，温软为先'], [11,22,'小雪','山药燕麦粥，暖胃不燥'],
+      [12,7,'大雪','羊肉萝卜汤，温中散寒'], [12,21,'冬至','一碗热汤，团圆也养身']
+    ];
+    var cur = table[0];
+    for (var i = 0; i < table.length; i++) {
+      if (m > table[i][0] || (m === table[i][0] && day >= table[i][1])) cur = table[i];
+    }
+    return cur;
+  }
+  function dailyRecipeFor(d) {
+    var list = seasonRecipes();
+    if (!list.length) list = YS.recipes;
+    return list[((dayNum(d) % list.length) + list.length) % list.length];
+  }
+  function renderToday() {
+    var now = new Date();
+    var term = solarTerm(now);
+    var list = seasonRecipes();
+    var idx = (((dayNum(now) + state.todayIdx) % list.length) + list.length) % list.length;
+    var r = list[idx];
+    var d = now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 · 节气「' + term[2] + '」';
+    $('#today-date').textContent = d + ' · ' + term[3];
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+    $('#today-countdown').textContent = '明日 00:00 自动换新一碗';
+    $('#today-card').innerHTML =
+      '<div class="today-top"><span class="today-label">今日的一碗 · ' + esc(getSeason(state.season).label) + '</span>' +
+      '<div class="today-actions">' +
+      '<button class="mini-btn" id="btn-shuffle">' + icon('refresh') + '换一碗</button>' +
+      favBtn('recipe', r.id, r.name, 'mini-btn' + (isFav('recipe', r.id) ? ' saved' : '')) +
+      '</div></div>' +
+      '<div class="today-name">' + esc(r.name) + (r.jp ? '<small>' + esc(r.jp) + '</small>' : '') + '</div>' +
+      '<p class="today-story">' + esc(r.story) + '</p>' +
+      '<div class="today-meta"><span class="meta-pill">' + esc(r.time) + '</span><span class="meta-pill">' + esc(r.level) + '</span>' +
+      '<span class="meta-pill">' + esc(term[2]) + ' · ' + esc(term[3]) + '</span>' +
+      (r.drama ? '<span class="meta-pill">剧中同款</span>' : '') + '</div>' +
+      '<div class="today-foot"><span class="hand">「好好吃饭，就是好好生活。」</span>' +
+      '<button class="link-btn" data-open-recipe="' + esc(r.id) + '">看做法 ' + icon('arrow') + '</button></div>';
+  }
+  function renderWeekStrip() {
+    var now = new Date();
+    var wd = ['日','一','二','三','四','五','六'];
+    var html = '';
+    for (var i = -1; i <= 3; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      var r = dailyRecipeFor(d);
+      var t = solarTerm(d);
+      html += '<div class="week-cell' + (i === 0 ? ' today' : '') + (i < 0 ? ' dim' : '') + '" data-open-recipe="' + esc(r.id) + '" role="button" tabindex="0">' +
+        '<div class="week-day">' + (i === 0 ? '今日 · ' : (i === 1 ? '明日 · ' : (i === -1 ? '昨日 · ' : ''))) + (d.getMonth() + 1) + '/' + d.getDate() + ' 周' + wd[d.getDay()] + '</div>' +
+        '<div class="week-name">' + esc(r.name) + '</div>' +
+        (i === 0 ? '<div class="week-day" style="margin-top:2px">' + esc(t[2]) + '</div>' : '') +
+        '</div>';
+    }
+    $('#week-strip').innerHTML = html;
+  }
+
+  /* ============ 药膳小助手 ============ */
+  var SYMPTOM_MAP = [
+    { id:'prolactin', keys:['泌乳素','催乳素','高泌乳','溢乳','闭经','催乳','PRL','垂体'] },
+    { id:'hair', keys:['掉发','脱发','发际线','头发少','发缝','生发','掉头发','发质'] },
+    { id:'mood', keys:['情绪不稳','情绪波动','易怒','想哭','暴躁','烦躁','心情差','情绪化','崩溃','委屈'] },
+    { id:'menopause', keys:['更年期','围绝经','潮热','盗汗','绝经','雌激素','烘热'] },
+    { id:'overtraining', keys:['运动过量','练太多','过度训练','越练越累','健身累','跑多了','练完累','运动恢复'] },
+    { id:'daytime-sleepy', keys:['嗜睡','白天困','睡不醒','犯困','总困','打鼾','饭气','没精神'] },
+    { id:'listless', keys:['萎靡','提不起劲','提不起兴趣','没劲','蔫','没兴致','低能量','没动力','提不起精神'] },
+    { id:'sluggish', keys:['疏懒','懒得动','不想动','发沉','身体沉','头重','沉重','懒散'] },
+    { id:'sensitivity', keys:['敏感','易受惊','受惊','过载','高敏感','玻璃心','容易被吵','怕吵'] },
+    { id:'brain-fog', keys:['脑雾','记不住','想不清','注意力','走神','脑子不清','健忘','专注'] },
+    { id:'stress', keys:['压力','焦虑','紧绷','紧张','心慌','肩颈','放松','减压','绷着'] },
+    { id:'sleep', keys:['失眠','睡不着','入睡','多梦','易醒','睡眠差','睡不好','熬夜'] },
+    { id:'fatigue', keys:['疲惫','乏力','累','疲劳','气血不足','虚','没力气','体力差'] },
+    { id:'spleen', keys:['湿气','腹胀','胃口差','没胃口','消化不良','舌苔','便溏','祛湿'] },
+    { id:'cold', keys:['手脚冰凉','怕冷','宫寒','痛经','经期','小腹冷','暖身'] },
+    { id:'dry', keys:['眼干','皮肤干','口干','咽干','干燥','润燥','喉咙干'] },
+    { id:'gut', keys:['便秘','排便','肠道','不通畅','拉不出'] },
+    { id:'immunity', keys:['感冒','咳嗽','咽喉','喉咙痛','免疫力','换季易感','鼻塞'] }
+  ];
+  var QUICK_PROMPTS = ['我最近压力很大', '上海现在吃什么', '腌笃鲜怎么做', '掉发变多了', '泌乳素偏高吃什么', '白天总是犯困', '睡不着怎么办', '更年期潮热', '运动后越练越累', '现在这个季节吃什么'];
+  var stateChat = {
+    logs: readStore(STORE_CHAT, []),
+    aiCfg: readStore(STORE_AI, { enabled:false, baseUrl:'', apiKey:'', model:'gpt-4o-mini' }),
+    topics: []
+  };
+  function urgentCheck(text) {
+    if (/自伤|自杀|不想活|轻生/.test(text)) return '如果此刻有伤害自己的念头，请立刻联系身边可信赖的人，或拨打当地心理危机干预热线 / 120，你不需要一个人扛。';
+    if (/突然说话不清|一边手脚|中风|半身无力|剧烈头痛|胸痛|呼吸困难|意识模糊/.test(text)) return '描述里出现了需要紧急排查的信号，请立即就医或拨打 120，不要先用食养等待观察。';
+    if (/绝经后出血|阴道大量出血/.test(text)) return '绝经后出血或异常大量出血需要先到妇科排查子宫内膜病变，请勿自行服用调经或激素类保健品。';
+    return '';
+  }
+  function detectTopics(text) {
+    var hits = [];
+    for (var i = 0; i < SYMPTOM_MAP.length; i++) {
+      var m = SYMPTOM_MAP[i], score = 0;
+      for (var j = 0; j < m.keys.length; j++) if (text.indexOf(m.keys[j]) >= 0) score++;
+      if (score) hits.push({ id: m.id, score: score });
+    }
+    hits.sort(function (a, b) { return b.score - a.score; });
+    return hits.slice(0, 3).map(function (h) { return h.id; });
+  }
+  function matchIngredient(text) {
+    var sorted = YS.ingredients.slice().sort(function (a, b) { return b.name.length - a.name.length; });
+    for (var i = 0; i < sorted.length; i++) {
+      var n = sorted[i].name.split(' / ')[0];
+      if (n.length >= 2 && text.indexOf(n) >= 0) return sorted[i];
+    }
+    return null;
+  }
+  function matchRecipe(text) {
+    for (var i = 0; i < YS.recipes.length; i++) if (text.indexOf(YS.recipes[i].name) >= 0) return YS.recipes[i];
+    return null;
+  }
+  function actionBtns(items) {
+    return '<div class="chat-actions">' + items.join('') + '</div>';
+  }
+  function btnOpen(type, id, label) {
+    var attr = type === 'recipe' ? 'data-open-recipe' : (type === 'ingredient' ? 'data-open-ing' : 'data-open-condition');
+    return '<button class="chat-action" ' + attr + '="' + esc(id) + '">' + esc(label) + ' ' + icon('arrow') + '</button>';
+  }
+  function conditionReply(c, mode) {
+    var lines = [];
+    lines.push('<div class="chat-line"><b>' + esc(c.title) + '</b>：' + esc(c.intro.slice(0, 78)) + (c.intro.length > 78 ? '…' : '') + '</div>');
+    if (c.important && (mode === 'all' || mode === 'doctor')) {
+      lines.push('<div class="chat-line" style="color:var(--clay)"><b>先记住这一句</b>：' + esc(c.important) + '</div>');
+    }
+    if (mode === 'why') {
+      c.why.forEach(function (w) { lines.push('<div class="chat-line"><b>' + esc(w[0]) + '</b>：' + esc(w[1]) + '</div>'); });
+    } else {
+      if (mode === 'all' || mode === 'eat') {
+        lines.push('<div class="chat-line"><b>可以温和地吃</b><ul class="mini-list">' +
+          c.eat.slice(0, 5).map(function (e) { return '<li><b>' + esc(e[0]) + '</b> · ' + esc(e[1]) + '</li>'; }).join('') + '</ul></div>');
+      }
+      if (mode === 'all' || mode === 'avoid') {
+        lines.push('<div class="chat-line"><b>这些先少一点</b>：' + c.avoid.slice(0, 3).map(function (a) { return esc(a[0]); }).join('、') + '</div>');
+      }
+      if (mode === 'all') {
+        lines.push('<div class="chat-line"><b>生活里的小照顾</b>：' + esc(c.lifestyle[0]) + '</div>');
+      }
+    }
+    if (mode === 'all' || mode === 'doctor') {
+      lines.push('<div class="chat-line" style="font-size:12px;color:var(--clay)"><b>何时看医生</b>：' + esc(c.doctor) + '</div>');
+    }
+    var acts = [];
+    var rec = getRecipe(c.recipeId);
+    if (rec && (mode === 'all' || mode === 'eat')) acts.push(btnOpen('recipe', rec.id, '推荐一碗：' + rec.name));
+    acts.push(btnOpen('condition', c.id, '读完整专题'));
+    lines.push(actionBtns(acts));
+    return lines.join('');
+  }
+  function localReply(text) {
+    var urgent = urgentCheck(text);
+    if (urgent) return '<div class="chat-line"><b>先停一下，这一句很重要</b></div><div class="chat-line">' + esc(urgent) + '</div>' +
+      '<div class="disclaimer">站内食养建议仅作日常参考，不能替代急诊或专科诊疗。</div>';
+    var lower = text.toLowerCase();
+    var mode = 'all';
+    if (/为什么|原因|怎么回事|机制/.test(text)) mode = 'why';
+    else if (/不能吃|忌口|少吃|避免|不要吃什么/.test(text)) mode = 'avoid';
+    else if (/看医生|就医|检查|做什么检查|什么时候去/.test(text)) mode = 'doctor';
+
+    // 食材提问
+    var ing = matchIngredient(lower);
+    if (ing && (/怎么吃|吃法|功效|作用|好不好|适合|是什么|有什么用|能不能吃|图鉴/.test(text) || detectTopics(text).length === 0)) {
+      var related = YS.recipes.filter(function (r) { return r.ingredients.join(' ').indexOf(ing.name.split(' / ')[0]) >= 0; }).slice(0, 2);
+      var acts = related.map(function (r) { return btnOpen('recipe', r.id, r.name); });
+      acts.push(btnOpen('ingredient', ing.name, '看图鉴详情'));
+      return '<div class="chat-line"><b>' + esc(ing.name) + '</b> · ' + esc(ing.nature) + '，归 ' + esc(ing.meridian) + '经</div>' +
+        '<div class="chat-line">' + esc(ing.effect) + '；' + esc(ing.nutrition) + '</div>' +
+        '<div class="chat-line"><b>怎么吃</b>：' + esc(ing.how) + '</div>' +
+        '<div class="chat-line" style="color:var(--clay)"><b>留意</b>：' + esc(ing.caution) + '</div>' +
+        actionBtns(acts) + '<div class="disclaimer">药食同源也有禁忌，日常食用请适量，不替代诊疗。</div>';
+    }
+    // 食谱提问
+    var rec = matchRecipe(text);
+    if (rec && /怎么做|做法|材料|食谱|的做法/.test(text)) {
+      return '<div class="chat-line"><b>' + esc(rec.name) + '</b> 需要 ' + esc(rec.time) + '，' + esc(rec.level) + '</div>' +
+        '<div class="chat-line"><b>材料</b>：' + esc(rec.ingredients.slice(0, 5).join('、')) + (rec.ingredients.length > 5 ? ' 等' : '') + '</div>' +
+        '<div class="chat-line"><b>小提示</b>：' + esc(rec.tip) + '</div>' +
+        actionBtns([btnOpen('recipe', rec.id, '看完整做法')]) +
+        '<div class="disclaimer">' + esc(rec.caution) + '</div>';
+    }
+    // 上海本地 / 本帮菜场提问
+    if (/上海|本帮|弄堂|菜场|沪上|腌笃鲜|烤麸|酒酿/.test(text) && !detectTopics(text).length) {
+      var s0 = getSeason(state.season);
+      var shFeatured = ['上海青 / 青菜','鸡毛菜','塌棵菜 / 塔菜','草头 / 苜蓿','马兰头','香椿','枸杞头','豌豆苗 / 豆苗','黄芽菜 / 大白菜','卷心菜 / 包菜','莴笋','茭白','芦笋','番茄','茄子','扁豆','豇豆','冬笋','香葱 / 小葱','青蒜 / 蒜苗','芋艿 / 芋头','茨菰 / 慈姑','荸荠 / 马蹄','菱角','鲈鱼','草鱼','青鱼','带鱼','小黄鱼','鲳鱼','银鱼','河虾 / 白虾','大闸蟹 / 河蟹','黄鳝','蛤蜊','螺蛳','毛豆','蚕豆','豌豆','玉米','年糕','香干 / 豆干','百叶 / 千张','油豆腐','素鸡','油面筋','烤麸','平菇','金针菇','杏鲍菇','口蘑 / 双孢菇','草莓','枇杷','杨梅','水蜜桃','葡萄','西瓜','橘子 / 蜜橘','柚子','甘蔗','猪肉 / 排骨','牛肉 / 牛腩','鸭肉 / 老鸭'];
+      var localEat = YS.ingredients.filter(function (i) {
+        return shFeatured.indexOf(i.name) >= 0 && i.seasons.indexOf(s0.id) >= 0;
+      }).sort(function (a, b) {
+        return (a.seasons.indexOf('all') >= 0 ? 1 : 0) - (b.seasons.indexOf('all') >= 0 ? 1 : 0);
+      }).slice(0, 10).map(function (i) { return i.name.split(' / ')[0]; });
+      var shIds = ['yanduxian','xuecai-huangyu-soup','congyou-noodle','youdoufu-fensi','sixi-kaofu','jiuniang-yuanzi','shanghai-caifan','qingzheng-luyu','laoya-donggua-soup','guihua-tangou','baiqi-ganzhe','congyou-yunai','jimaocai-fensi'];
+      var picks = shIds.map(getRecipe).filter(function (r) {
+        return r && (r.seasons.indexOf(s0.id) >= 0 || r.seasons.indexOf('all') >= 0);
+      }).slice(0, 2);
+      var acts = picks.map(function (r) { return btnOpen('recipe', r.id, '本帮一碗：' + r.name); });
+      acts.push(btnOpen('ingredient', '上海青 / 青菜', '看看上海青'));
+      return '<div class="chat-line"><b>上海此刻的菜场</b> · ' + esc(s0.label) + '，' + esc(s0.principle) + '</div>' +
+        '<div class="chat-line"><b>当季常见好食材</b>：' + esc(localEat.join('、')) + '</div>' +
+        '<div class="chat-line"><b>本帮吃法小提醒</b>：浓油赤酱、腌菜与咸肉少一点，多用清蒸、白灼、炖汤；河鲜与绿叶菜轮换，一碗汤里少放盐就很舒服。</div>' +
+        actionBtns(acts) + '<div class="disclaimer">腌腊含盐、酒酿与黄酒含酒精，控压、控糖、孕期与服药期间请按医嘱调整。</div>';
+    }
+    // 季节提问
+    if (/季节|当季|现在吃|节气|春天|夏天|秋天|冬天|长夏|换季吃什么/.test(text) && !detectTopics(text).length) {
+      var s = getSeason(state.season);
+      if (/春天/.test(text)) s = getSeason('spring');
+      else if (/夏天/.test(text)) s = getSeason('summer');
+      else if (/秋天/.test(text)) s = getSeason('autumn');
+      else if (/冬天/.test(text)) s = getSeason('winter');
+      else if (/长夏|梅雨/.test(text)) s = getSeason('late-summer');
+      var sr = getRecipe(s.recipeId);
+      return '<div class="chat-line"><b>' + esc(s.label) + '</b> · ' + esc(s.principle) + '</div>' +
+        '<div class="chat-line">' + esc(s.mood) + '</div>' +
+        '<div class="chat-line"><b>当季宜吃</b>：' + s.good.slice(0, 6).map(function (g) { return esc(g[0]); }).join('、') + '</div>' +
+        '<div class="chat-line"><b>少一点</b>：' + s.limit.map(function (x) { return esc(x[0]); }).join('、') + '</div>' +
+        '<div class="chat-line"><b>一盏茶</b>：' + esc(s.tea[0]) + ' — ' + esc(s.tea[1]) + '</div>' +
+        actionBtns([btnOpen('recipe', sr.id, '这一季推荐：' + sr.name), btnOpen('condition', 'spleen', '脾虚湿重怎么吃')]);
+    }
+    // 状态提问（含多轮上下文）
+    var topics = detectTopics(text);
+    if (!topics.length && stateChat.topics.length && /吃什么|吃啥|推荐|那|它|这个|怎么吃|还有呢|具体/.test(text)) topics = stateChat.topics.slice(0, 1);
+    if (topics.length) {
+      stateChat.topics = topics;
+      var parts = ['<div class="chat-line">听你说起这些，我们先从温和的一餐一汤开始，慢慢来。</div>'];
+      topics.slice(0, 2).forEach(function (id) {
+        var c = getCondition(id);
+        if (c) parts.push(conditionReply(c, mode));
+      });
+      if (topics.length > 2) parts.push('<div class="chat-line">如果同时有好几种不适，建议先照顾最影响睡眠和胃口的那一项；拿不准时请让医生帮你一起判断。</div>');
+      parts.push('<div class="disclaimer">以上为日常食养参考，不替代诊断与药物；症状持续、加重或影响生活请及时就医。</div>');
+      return parts.join('');
+    }
+    stateChat.topics = [];
+    return '<div class="chat-line">我听懂了你想找点让身体舒服些的吃法，不过还想再确认一下方向～</div>' +
+      '<div class="chat-line">可以告诉我：是<b>睡眠、情绪、压力</b>，还是<b>掉发、经期与激素、消化、冷热、运动恢复</b>？也可以直接问某味食材或当季吃什么。</div>' +
+      actionBtns([btnOpen('condition', 'stress', '压力大'), btnOpen('condition', 'sleep', '睡不好'), btnOpen('condition', 'hair', '掉发变多')]) +
+      '<div class="disclaimer">如出现明显或持续不适，请优先到医院就诊。</div>';
+  }
+  function formatLLM(text) {
+    var safe = esc(text).replace(/\n/g, '<br>');
+    return '<div class="chat-line">' + safe + '</div><div class="disclaimer">由你配置的大模型生成，请结合站内资料与医生建议判断，不替代诊疗。</div>';
+  }
+  function systemPrompt() {
+    var conds = YS.conditions.map(function (c) { return c.title + '（' + c.tags.join('/') + '）'; }).join('；');
+    var seasons = YS.seasons.map(function (s) { return s.label + '：' + s.principle; }).join('；');
+    var ingNames = YS.ingredients.map(function (i) { return i.name; }).slice(0, 90).join('、');
+    return '你是「吃饱睡足等幸福」药膳手帖里的温柔食养伙伴，风格像日剧里安静可靠的厨房朋友：简短、体贴、不贩卖焦虑。' +
+      '请基于以下站内知识库回答，不编造不存在的食谱或剂量；图鉴共 ' + YS.ingredients.length + ' 味食材，覆盖上海菜场常见河海鲜、时令蔬菜、豆制品与本帮干货，另有 ' + YS.recipes.length + ' 道食谱。\n【身心状态】' + conds + '\n【四季原则】' + seasons + '\n【常见食材】' + ingNames + '\n' +
+      '回答时尽量给出：一句温和共情、宜吃食材与理由、少吃项、可尝试的一碗（优先从站内食谱中选）、日常照顾、以及何时就医。' +
+      '重要边界：食养不能替代诊断与药物；泌乳素偏高、胶原病、绝经后出血、明显脱发、持续情绪低落或自伤念头等必须建议就医；' +
+      '不推荐何首乌等高风险偏方，不建议自行停换药或大剂量补充剂；孕妇、服药者与慢病患者提醒先咨询医生。每次回答控制在 220 字以内。';
+  }
+  function callLLM(text) {
+    var cfg = stateChat.aiCfg;
+    var base = String(cfg.baseUrl || '').replace(/\/+$/, '');
+    var url = /\/chat\/completions$/.test(base) ? base : (base + '/chat/completions');
+    var history = stateChat.logs.slice(-6).map(function (m) { return { role: m.role, content: m.text || '' }; });
+    history.push({ role: 'user', content: text });
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
+      body: JSON.stringify({ model: cfg.model || 'gpt-4o-mini', temperature: 0.6, messages: [{ role: 'system', content: systemPrompt() }].concat(history) })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (json) {
+      var content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+      if (!content) throw new Error('empty');
+      return formatLLM(content);
+    });
+  }
+  function renderChat() {
+    var log = $('#chat-log');
+    if (!stateChat.logs.length) {
+      log.innerHTML = '<div class="msg"><div class="msg-ico">薬</div><div class="msg-bubble">' +
+        '<div class="chat-line">你好呀，我是小团地里的药膳伙伴。</div>' +
+        '<div class="chat-line">说说最近身体的感觉吧——<b>睡得怎么样、胃口如何、情绪紧不紧、哪个季节最容易不舒服</b>，我陪你一起找一碗合适的。</div>' +
+        '<div class="chat-line">比如「最近压力大又睡不好」「上海现在吃什么」或「掉发变多了」。</div>' +
+        '<div class="disclaimer">默认基于站内 ' + YS.conditions.length + ' 个状态专题、' + YS.ingredients.length + ' 味食材与 ' + YS.recipes.length + ' 道食谱作答（含上海菜场常见食材与本帮家常）；也可以在「设置」里接入自己的大模型。</div>' +
+        '</div></div>';
+    } else {
+      log.innerHTML = stateChat.logs.map(function (m) {
+        return '<div class="msg ' + (m.role === 'user' ? 'user' : '') + '">' +
+          '<div class="msg-ico">' + (m.role === 'user' ? '我' : '薬') + '</div>' +
+          '<div class="msg-bubble">' + m.html + '</div></div>';
+      }).join('');
+    }
+    log.scrollTop = log.scrollHeight;
+    $('#chat-quick').innerHTML = QUICK_PROMPTS.map(function (q) {
+      return '<button class="chip" data-chat-prompt="' + esc(q) + '">' + esc(q) + '</button>';
+    }).join('');
+    $('#assistant-mode-label').textContent = stateChat.aiCfg.enabled && stateChat.aiCfg.baseUrl && stateChat.aiCfg.apiKey
+      ? '大模型模式 · ' + (stateChat.aiCfg.model || 'gpt-4o-mini') + '（密钥仅存本机）'
+      : '站内知识库模式 · 有据可查、无需联网';
+  }
+  function sendChat(text) {
+    text = String(text || '').trim();
+    if (!text) return;
+    $('#chat-input').value = '';
+    stateChat.logs.push({ role: 'user', text: text, html: esc(text) });
+    stateChat.logs.push({ role: 'assistant', text: '', html: '<span class="typing"><i></i><i></i><i></i></span>' });
+    if (stateChat.logs.length > 40) stateChat.logs = stateChat.logs.slice(-40);
+    writeStore(STORE_CHAT, stateChat.logs);
+    renderChat();
+    var useLLM = stateChat.aiCfg.enabled && stateChat.aiCfg.baseUrl && stateChat.aiCfg.apiKey;
+    if (useLLM) {
+      callLLM(text).then(function (html) {
+        stateChat.logs[stateChat.logs.length - 1] = { role: 'assistant', text: html.replace(/<[^>]+>/g, ' '), html: html };
+      }).catch(function (err) {
+        stateChat.logs[stateChat.logs.length - 1] = { role: 'assistant', text: '', html: '<div class="chat-line">大模型暂时没连上（' + esc(err.message || '网络或配置问题') + '），我先用站内知识库陪你吧。</div>' + localReply(text) };
+      }).then(function () {
+        writeStore(STORE_CHAT, stateChat.logs);
+        renderChat();
+      });
+    } else {
+      setTimeout(function () {
+        stateChat.logs[stateChat.logs.length - 1] = { role: 'assistant', text: '', html: localReply(text) };
+        writeStore(STORE_CHAT, stateChat.logs);
+        renderChat();
+      }, 380);
+    }
+  }
+  function openAssistantSettings() {
+    var cfg = stateChat.aiCfg;
+    openSheet('助手设置', '<h2 class="sheet-title">对话模式</h2>' +
+      '<p class="sheet-p">默认使用站内知识库作答，无需联网、立即可用，回答均可追溯到本页专题。若想自由提问，可接入你自己的 OpenAI 兼容大模型接口。</p>' +
+      '<div class="setting-field"><label>使用大模型模式</label>' +
+      '<button class="chip' + (cfg.enabled ? ' active' : '') + '" id="ai-toggle">' + (cfg.enabled ? '已开启' : '未开启（点击开启）') + '</button></div>' +
+      '<div class="setting-field"><label>API Base URL（需支持 /chat/completions）</label>' +
+      '<input class="field" id="ai-baseurl" type="url" placeholder="https://api.openai.com/v1" value="' + esc(cfg.baseUrl || '') + '"></div>' +
+      '<div class="setting-field"><label>API Key</label>' +
+      '<input class="field" id="ai-key" type="password" placeholder="sk-..." value="' + esc(cfg.apiKey || '') + '" autocomplete="off"></div>' +
+      '<div class="setting-field"><label>模型名</label>' +
+      '<input class="field" id="ai-model" type="text" placeholder="gpt-4o-mini" value="' + esc(cfg.model || 'gpt-4o-mini') + '"></div>' +
+      '<p class="setting-note">密钥仅保存在你这台设备的浏览器中，不会上传到本站服务器；由你的设备直接向所选接口发起请求，可能产生第三方费用。若接口不允许跨域或密钥失效，助手会自动回退到站内知识库模式。</p>' +
+      '<div class="sheet-actions"><button class="btn-main" data-save-ai>保存设置</button><button class="btn-sub" data-sheet-close>返回</button></div>');
+  }
+
+  /* 初始化 */
+  applySeasonTheme(state.season);
+  renderToday();
+  renderWeekStrip();
+  renderDramaStrip();
+  renderRhythm();
+  renderSeasonTabs();
+  renderSeasonPanel();
+  renderConditions();
+  renderFoodCats();
+  renderIngredients();
+  renderRecipeFilters();
+  renderRecipes();
+  renderDiary();
+  renderFavList();
+  renderSearch();
+  renderChat();
+
+  /* 跨零点自动更新今日一膳与季节主题 */
+  var lastDateKey = dateKey(new Date());
+  setInterval(function () {
+    var now = new Date(), k = dateKey(now);
+    if (k !== lastDateKey) {
+      lastDateKey = k;
+      state.season = seasonByMonth(now.getMonth() + 1);
+      state.todayIdx = 0;
+      applySeasonTheme(state.season);
+      renderSeasonTabs(); renderSeasonPanel(); renderToday(); renderWeekStrip();
+      toast('新的一天，今日一膳已自动换好');
+    }
+  }, 30000);
+})();
+
+</script>
 </body>
 </html>
